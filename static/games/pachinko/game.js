@@ -340,7 +340,8 @@ export default {
       { x: 240, y: 628, w: 44, pay: 10 }, { x: 318, y: 612, w: 40, pay: 5 },
     ];
 
-    let balls = [], sparks = [];
+    let balls = [], sparks = [], floaters = [], confetti = [], pocketFlashes = [];
+    let feverTextT = 0;
     let power = 0.34, holding = false, lastFire = 0;
     let mode = "normal"; // normal | fever | rush | jitan
     let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0;
@@ -364,25 +365,59 @@ export default {
       $("pk-machine").classList.toggle("fever", mode === "fever" || mode === "rush");
     }
 
+    // 發射軌道：左側直軌 + 頂部圓弧擋板。鋼珠先沿軌道高速上行，
+    // 力道不足爬不到頂會滾回發射區（退珠），力道決定離軌角度。
+    const RAIL = { x: 34, topY: 128, cx: 116, cy: 128, r: 82, startY: H - 64 };
     function fire() {
       if (!me || me.balls <= 0) { flash("沒鋼珠了，按補充鋼珠"); holding = false; return; }
       me.balls--; saveMe(); applyMe();
-      // 把手力道決定離軌位置：弱=左落、適中=盤面上方、強=越過頂部走右通道
       balls.push({
-        x: 34, y: H - 70,
-        vx: 30 + power * 300, vy: -(700 + power * 620),
+        x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0,
+        rail: true, railV: 560 + power * 1150, // 沿軌道速度
+        exitAngle: Math.PI - (0.25 + power * 2.45), // 力道越強離軌越靠右
         trail: [], slowTime: 0, done: false,
       });
       sfx.launch();
       lastFire = performance.now();
     }
+    function stepRail(b, dt) {
+      // 重力沿軌道切線的分量讓珠子減速
+      b.railV -= 880 * dt;
+      if (b.y > RAIL.topY + 2) {
+        b.y -= b.railV * dt; b.x = RAIL.x;
+        if (b.railV <= 0) { // 爬不到頂，滾回發射區退珠
+          b.y += 260 * dt;
+          if (b.y >= RAIL.startY) { b.done = true; b.y = H + 40; me.balls++; saveMe(); applyMe(); }
+        }
+        return;
+      }
+      // 圓弧段：角度由 π（左）往 0（右）推進
+      const ang = Math.atan2(b.y - RAIL.cy, b.x - RAIL.cx);
+      const newAng = ang - (b.railV / RAIL.r) * dt;
+      if (newAng <= b.exitAngle) {
+        // 離軌：切線方向拋入盤面
+        const a = b.exitAngle;
+        b.x = RAIL.cx + Math.cos(a) * RAIL.r;
+        b.y = RAIL.cy + Math.sin(a) * RAIL.r;
+        b.vx = Math.sin(a) * b.railV * 0.55;
+        b.vy = -Math.cos(a) * b.railV * 0.28 + 40;
+        b.rail = false;
+        return;
+      }
+      b.x = RAIL.cx + Math.cos(newAng) * RAIL.r;
+      b.y = RAIL.cy + Math.sin(newAng) * RAIL.r;
+    }
 
-    function award(n, label) {
+    function award(n, label, fx, fy) {
       me.balls += n;
       sessionScore += n;
       if (sessionScore > me.best) me.best = sessionScore;
       saveMe(); applyMe();
       sfx.score();
+      if (fx !== undefined) {
+        floaters.push({ x: fx, y: fy, text: "+" + n, life: 1 });
+        pocketFlashes.push({ x: fx, y: fy + 10, life: 1 });
+      }
       if (label) flash(`${label} +${n}`);
     }
 
@@ -410,7 +445,7 @@ export default {
       }
     }
     function onHeso() {
-      award(3);
+      award(3, null, HESO.x, HESO.y - 8);
       const result = drawLottery();
       if (spin) {
         if (holds.length < 4) holds.push(result);
@@ -426,7 +461,13 @@ export default {
         mode = "fever";
         feverRounds = digit % 2 === 1 ? 10 : 5;
         feverRoundBalls = 0; feverTotal = 0;
-        shake = 16; sfx.fever();
+        shake = 18; sfx.fever(); feverTextT = 2.6;
+        for (let i = 0; i < 130; i++) {
+          const a = Math.random() * Math.PI * 2, v = 130 + Math.random() * 380;
+          confetti.push({ x: W / 2, y: 300, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 190,
+            rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(),
+            color: ["#ffd700","#ff4081","#00e5ff","#76ff03","#ff9100"][i % 5] });
+        }
         lcdFace = "🎉"; lcdMsg = `大当たり！${digit}${digit}${digit} 右打ち！`;
         flash(`🎉 大當 ${digit}${digit}${digit}！右打！`);
         saveMe(); applyMe();
@@ -460,6 +501,7 @@ export default {
       const GRAV = 980;
       for (const wm of windmills) { wm.a += wm.v * dt; wm.v *= (1 - 1.6 * dt); }
       for (const b of balls) {
+        if (b.rail) { stepRail(b, dt); b.trail.push({x:b.x,y:b.y}); if (b.trail.length>8) b.trail.shift(); continue; }
         b.vy += GRAV * dt;
         b.vx *= (1 - 0.1 * dt);
         b.x += b.vx * dt; b.y += b.vy * dt;
@@ -523,7 +565,7 @@ export default {
           } else if (mode === "fever" && Math.abs(b.x - ATTACKER.x) < ATTACKER.w / 2 &&
                      b.y > ATTACKER.y - 8 && b.y < ATTACKER.y + 30) {
             b.done = true; b.y = H + 40;
-            feverTotal += 15; award(15);
+            feverTotal += 15; award(15, null, ATTACKER.x, ATTACKER.y - 10);
             if (++feverRoundBalls >= 10) {
               feverRoundBalls = 0;
               if (--feverRounds <= 0) endFever();
@@ -536,13 +578,13 @@ export default {
               const w = tulipOpen ? 46 : 24;
               if (Math.abs(b.x - t.x) < w / 2 && b.y > t.y && b.y < t.y + 24) {
                 b.done = true; b.y = H + 40;
-                if (t.x > W / 2 && (mode === "rush" || mode === "jitan")) { award(1); onHeso(); }
-                else award(10, "チューリップ");
+                if (t.x > W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, t.x, t.y - 16); onHeso(); }
+                else award(10, "チューリップ", t.x, t.y - 16);
               }
             }
             for (const p of generalPockets) {
               if (!b.done && Math.abs(b.x - p.x) < p.w / 2 && b.y > p.y && b.y < p.y + 24) {
-                b.done = true; b.y = H + 40; award(p.pay);
+                b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8);
               }
             }
           }
@@ -550,6 +592,13 @@ export default {
       }
       balls = balls.filter((b) => b.y < H + 30);
       sparks = sparks.filter((s) => (s.life -= dt * 3.2) > 0);
+      floaters = floaters.filter((f) => { f.y -= 42 * dt; return (f.life -= dt * 0.9) > 0; });
+      pocketFlashes = pocketFlashes.filter((f) => (f.life -= dt * 2.4) > 0);
+      confetti = confetti.filter((c) => {
+        c.vy += 620 * dt; c.x += c.vx * dt; c.y += c.vy * dt; c.rot += c.vr * dt;
+        return (c.life -= dt * 0.55) > 0 && c.y < H + 20;
+      });
+      if (feverTextT > 0) feverTextT -= dt;
       if (spin) {
         spin.t += dt;
         if (spin.t >= spin.dur) finishSpin();
@@ -587,15 +636,58 @@ export default {
       }
       g.fillStyle = theme.accent; g.font = "bold 21px sans-serif"; g.textAlign = "center";
       g.fillText("パチンコ PACHINKO", W / 2, 66);
+      // 立體金屬外框
+      const metal = g.createLinearGradient(0, 0, W, H);
+      metal.addColorStop(0, "#8d99ae"); metal.addColorStop(0.25, "#e8edf2");
+      metal.addColorStop(0.5, "#5c677d"); metal.addColorStop(0.75, "#dbe2ea"); metal.addColorStop(1, "#7d8597");
+      g.strokeStyle = metal; g.lineWidth = 10;
+      g.strokeRect(9, 71, W - 18, H - 100);
+      // 螺絲
+      for (const [sx, sy] of [[18,80],[W-18,80],[18,H-38],[W-18,H-38]]) {
+        const sg = g.createRadialGradient(sx-1.5, sy-1.5, 0.5, sx, sy, 5);
+        sg.addColorStop(0, "#fff"); sg.addColorStop(1, "#4a5568");
+        g.fillStyle = sg; g.beginPath(); g.arc(sx, sy, 4.5, 0, Math.PI*2); g.fill();
+        g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = 1.2;
+        g.beginPath(); g.moveTo(sx-3, sy); g.lineTo(sx+3, sy); g.stroke();
+      }
+      // 左右跑馬燈 LED 燈條
+      const feverLights = mode === "fever" || mode === "rush";
+      for (let i = 0; i < 22; i++) {
+        const y = 96 + i * ((H - 150) / 21);
+        for (const x of [9, W - 9]) {
+          const hue = feverLights ? (now / 4 + i * 24) % 360 : null;
+          const breathe = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(now / 700 + i * 0.7));
+          g.beginPath(); g.arc(x, y, 3.6, 0, Math.PI * 2);
+          g.fillStyle = feverLights ? `hsl(${hue} 100% 62%)` : theme.neon;
+          g.globalAlpha = feverLights ? 1 : breathe;
+          g.shadowColor = g.fillStyle; g.shadowBlur = feverLights ? 14 : 8;
+          g.fill(); g.shadowBlur = 0; g.globalAlpha = 1;
+        }
+      }
       // 盤面玻璃區
       g.strokeStyle = theme.neon; g.lineWidth = 3;
       g.shadowColor = theme.neon; g.shadowBlur = mode === "fever" ? 24 : 10;
       g.strokeRect(14, 76, W - 28, H - 110);
       g.shadowBlur = 0;
       // 左軌道與右通道
+      // 金屬發射軌道（雙管 + 高光）
+      for (const [off, col, lw] of [[-9,"#98a4b5",5],[9,"#98a4b5",5],[-9,"rgba(255,255,255,.85)",1.6],[9,"rgba(255,255,255,.5)",1.6]]) {
+        g.strokeStyle = col; g.lineWidth = lw;
+        g.beginPath();
+        g.moveTo(RAIL.x + off, H - 40);
+        g.lineTo(RAIL.x + off, RAIL.topY);
+        g.arc(RAIL.cx, RAIL.cy, RAIL.r + off, Math.PI, -0.35, false);
+        g.stroke();
+      }
+      // 彈簧發射器
+      g.strokeStyle = theme.accent; g.lineWidth = 3;
+      g.beginPath();
+      for (let i = 0; i <= 6; i++) {
+        const yy = H - 58 + i * 5, xx = RAIL.x + (i % 2 ? 7 : -7);
+        i === 0 ? g.moveTo(xx, yy) : g.lineTo(xx, yy);
+      }
+      g.stroke();
       g.strokeStyle = "rgba(220,235,245,.75)"; g.lineWidth = 3;
-      g.beginPath(); g.moveTo(46, H - 40); g.lineTo(46, 120);
-      g.quadraticCurveTo(46, 82, 110, 82); g.stroke();
       g.beginPath(); g.moveTo(W - 46, 330); g.lineTo(W - 46, ATTACKER.y); g.stroke();
       g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.4)";
       g.font = "bold 15px sans-serif"; g.fillText("◀ 左打", 74, 104);
@@ -610,10 +702,15 @@ export default {
       g.strokeStyle = theme.neon2; g.lineWidth = 3; g.stroke();
       g.font = "64px sans-serif"; g.fillText(lcdFace, W / 2, LCD.y + 86);
       // 轉輪數字
+      const stopOrder = [0.42, 0.68, 0.97]; // 左 → 右 → 中
       const digits = spin
         ? spin.digits.map((d, i) => {
-            const stopAt = spin.dur * (0.45 + i * 0.24);
-            return spin.t < stopAt ? 1 + Math.floor(Math.random() * 9) : d;
+            const stopAt = spin.dur * stopOrder[i];
+            if (spin.t >= stopAt) return d;
+            // 最後一格接近停下時放慢滾動製造懸念
+            const slow = i === 2 && spin.t > spin.dur * 0.8;
+            const tick = slow ? 260 : 70;
+            return 1 + (Math.floor(now / tick + i * 3) % 9);
           })
         : [7, 7, 7];
       digits.forEach((d, i) => {
@@ -635,9 +732,21 @@ export default {
       g.fillStyle = "rgba(255,255,255,.65)"; g.font = "11px sans-serif";
       g.fillText("保留", W / 2 + 78, LCD.y + LCD.h + 24);
 
-      // 釘子
-      g.fillStyle = theme.pin;
-      for (const pin of pins) { g.beginPath(); g.arc(pin.x, pin.y, PIN_R, 0, Math.PI * 2); g.fill(); }
+      // 釘子：徑向漸層 + 投影的立體金屬釘（sprite 快取）
+      if (!draw._pinSprite || draw._pinColor !== theme.pin) {
+        const c = document.createElement("canvas"); c.width = c.height = 16;
+        const cg = c.getContext("2d");
+        cg.fillStyle = "rgba(0,0,0,.35)";
+        cg.beginPath(); cg.ellipse(9, 10, 4.4, 3.4, 0, 0, Math.PI * 2); cg.fill();
+        const pg = cg.createRadialGradient(6, 6, 0.5, 8, 8, 5);
+        pg.addColorStop(0, "#ffffff"); pg.addColorStop(0.45, theme.pin); pg.addColorStop(1, "#3d4756");
+        cg.fillStyle = pg;
+        cg.beginPath(); cg.arc(8, 8, 4.2, 0, Math.PI * 2); cg.fill();
+        cg.fillStyle = "rgba(255,255,255,.95)";
+        cg.beginPath(); cg.arc(6.4, 6.2, 1.3, 0, Math.PI * 2); cg.fill();
+        draw._pinSprite = c; draw._pinColor = theme.pin;
+      }
+      for (const pin of pins) g.drawImage(draw._pinSprite, pin.x - 8, pin.y - 8);
       // 風車
       for (const wm of windmills) {
         g.save(); g.translate(wm.x, wm.y); g.rotate(wm.a);
@@ -694,18 +803,88 @@ export default {
       g.fillStyle = "rgba(255,255,255,.5)"; g.font = "11px sans-serif";
       g.fillText("アウト（回收）", 120, H - 12);
 
-      // 鋼珠
+      // 洞口閃光圈
+      for (const f of pocketFlashes) {
+        g.globalAlpha = f.life;
+        g.strokeStyle = theme.accent; g.lineWidth = 3;
+        g.shadowColor = theme.accent; g.shadowBlur = 16;
+        g.beginPath(); g.arc(f.x, f.y, 12 + (1 - f.life) * 30, 0, Math.PI * 2); g.stroke();
+        g.shadowBlur = 0;
+      }
+      g.globalAlpha = 1;
+      // Fever 大入賞口指引箭頭
+      if (mode === "fever") {
+        const bob = Math.sin(now / 180) * 6;
+        g.fillStyle = theme.accent; g.font = "bold 26px sans-serif";
+        g.shadowColor = theme.accent; g.shadowBlur = 14;
+        g.fillText("▼", ATTACKER.x, ATTACKER.y - 26 + bob);
+        g.fillText("▼", ATTACKER.x - 44, ATTACKER.y - 26 - bob);
+        g.fillText("▼", ATTACKER.x + 44, ATTACKER.y - 26 - bob);
+        g.shadowBlur = 0;
+      }
+      // 鋼珠：鉻金屬徑向漸層 + 高光 + 投影
       for (const b of balls) {
         b.trail.forEach((t, i) => {
-          g.globalAlpha = (i / b.trail.length) * 0.3;
-          g.fillStyle = theme.neon;
+          g.globalAlpha = (i / b.trail.length) * 0.35;
+          g.fillStyle = (mode === "fever" || mode === "rush") ? "#ffd700" : theme.neon;
           g.beginPath(); g.arc(t.x, t.y, BALL_R * 0.7, 0, Math.PI * 2); g.fill();
         });
         g.globalAlpha = 1;
-        const bg = g.createRadialGradient(b.x - 2, b.y - 2, 1, b.x, b.y, BALL_R);
-        bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.5, theme.ball); bg.addColorStop(1, "#7c8798");
+        g.fillStyle = "rgba(0,0,0,.35)";
+        g.beginPath(); g.ellipse(b.x + 2, b.y + 3, BALL_R * 0.9, BALL_R * 0.7, 0, 0, Math.PI * 2); g.fill();
+        const bg = g.createRadialGradient(b.x - 2.4, b.y - 2.6, 0.6, b.x, b.y, BALL_R);
+        bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.35, theme.ball);
+        bg.addColorStop(0.75, "#9fb2c8"); bg.addColorStop(1, "#46536a");
         g.fillStyle = bg;
         g.beginPath(); g.arc(b.x, b.y, BALL_R, 0, Math.PI * 2); g.fill();
+        g.fillStyle = "rgba(255,255,255,.95)";
+        g.beginPath(); g.arc(b.x - 2.2, b.y - 2.6, 1.7, 0, Math.PI * 2); g.fill();
+      }
+      // 浮動得分文字
+      g.font = "bold 19px sans-serif"; g.textAlign = "center";
+      for (const f of floaters) {
+        g.globalAlpha = Math.max(0, f.life);
+        g.fillStyle = "#ffe74c";
+        g.shadowColor = "#ff9100"; g.shadowBlur = 10;
+        g.fillText(f.text, f.x, f.y);
+        g.shadowBlur = 0;
+      }
+      g.globalAlpha = 1;
+      // 彩帶粒子
+      for (const c of confetti) {
+        g.save(); g.translate(c.x, c.y); g.rotate(c.rot);
+        g.globalAlpha = Math.min(1, c.life);
+        g.fillStyle = c.color;
+        g.fillRect(-4, -2, 8, 4);
+        g.restore();
+      }
+      g.globalAlpha = 1;
+      // 玻璃斜向反光
+      const glass = g.createLinearGradient(0, 0, W, H);
+      glass.addColorStop(0, "rgba(255,255,255,.13)");
+      glass.addColorStop(0.28, "rgba(255,255,255,.03)");
+      glass.addColorStop(0.45, "rgba(255,255,255,0)");
+      glass.addColorStop(0.72, "rgba(255,255,255,.06)");
+      glass.addColorStop(1, "rgba(255,255,255,0)");
+      g.fillStyle = glass;
+      g.beginPath();
+      g.moveTo(60, 76); g.lineTo(230, 76); g.lineTo(90, H - 34); g.lineTo(14, H - 34);
+      g.closePath(); g.fill();
+      // FEVER 巨大發光字（縮放彈跳）
+      if (feverTextT > 0) {
+        const t = 2.6 - feverTextT;
+        const scale = t < 0.35 ? 0.4 + (t / 0.35) * 0.75 : 1.15 - Math.min(0.15, (t - 0.35) * 0.3);
+        g.save();
+        g.translate(W / 2, 330); g.scale(scale, scale);
+        g.globalAlpha = Math.min(1, feverTextT);
+        g.font = "bold 40px sans-serif"; g.textAlign = "center";
+        g.fillStyle = "#ffd700";
+        g.shadowColor = "#ff4081"; g.shadowBlur = 30;
+        g.fillText("★ FEVER! ★", 0, 0);
+        g.font = "bold 24px sans-serif"; g.fillStyle = "#fff";
+        g.fillText("大獎模式", 0, 38);
+        g.restore();
+        g.globalAlpha = 1;
       }
       g.restore();
     }
