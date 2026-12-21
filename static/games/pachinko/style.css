@@ -217,3 +217,15 @@
 .pk-machine .pk-hud { padding: 4px 8px; margin-bottom: 6px; font-size: .76rem; gap: 6px 10px; border-radius: 10px; }
 .pk-machine .pk-actions button { padding: 2px 8px; font-size: .74rem; }
 @media (max-width: 640px) { .pk-machine .pk-hud { font-size: .7rem; padding: 3px 6px; } }
+
+/* 手機狀態列改兩列：數值一列、三顆按鈕一列，不再被裁切或需要左右滑 */
+@media (max-width: 640px) {
+  .pk-machine .pk-hud {
+    flex-wrap: wrap; overflow: visible; white-space: normal;
+    justify-content: space-between; gap: 4px 8px;
+  }
+  .pk-machine .pk-actions { display: flex; flex: 1 1 100%; gap: 6px; }
+  .pk-machine .pk-actions button { flex: 1; padding: 3px 4px; white-space: nowrap; }
+  /* 狀態列多一列的高度從機台高度扣回，維持一屏 */
+  .pk-machine { width: min(97vw, calc((100dvh - 423px) * 0.6667 + 24px)); }
+}
