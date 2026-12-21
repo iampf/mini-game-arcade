@@ -157,3 +157,12 @@
   .pk-fire { padding: 11px; font-size: .95rem; grid-column: 1 / -1; }
   .pk-power { grid-column: 1 / -1; }
 }
+
+/* 手機進遊戲時收起站台標語/頁尾，機台以螢幕高度為準一屏顯示 */
+@media (max-width: 640px) {
+  body:has(#game-root:not([hidden])) .tagline,
+  body:has(#game-root:not([hidden])) footer { display: none; }
+  body:has(#game-root:not([hidden])) header { padding: 4px 10px; }
+  body:has(#game-root:not([hidden])) header h1 { font-size: 1rem; }
+  .pk-machine { width: min(96vw, calc((100dvh - 275px) * 0.6667)); }
+}
