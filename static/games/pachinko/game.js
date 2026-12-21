@@ -83,11 +83,20 @@ export default {
           <label class="pk-row"><input type="checkbox" id="pk-auto"> 自動發射（免按住）</label>
           <label class="pk-row"><input type="checkbox" id="pk-mute"> 靜音</label>
           <div class="pk-power">
-            <span>把手力道（左打←→右打）</span>
-            <div class="pk-power-bar"><div id="pk-power-fill"></div></div>
+            <span>把手（滾輪轉動調整力道）</span>
+            <div style="display:flex;align-items:center;gap:14px;justify-content:center">
+              <div id="pk-knob" title="拖曳旋轉把手" style="width:74px;height:74px;border-radius:50%;cursor:grab;position:relative;flex:none;background:radial-gradient(circle at 35% 30%,#f4f7fa,#9aa7ba 55%,#4a5568);box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.8)">
+                <div id="pk-knob-mark" style="position:absolute;left:50%;top:5px;width:8px;height:22px;margin-left:-4px;border-radius:4px;background:#e53935;box-shadow:0 0 8px rgba(229,57,53,.8)"></div>
+                <div style="position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#8d99ae 70%,#3d4756)"></div>
+              </div>
+              <div style="flex:1">
+                <div class="pk-power-bar"><div id="pk-power-fill"></div></div>
+                <div style="display:flex;justify-content:space-between;font-size:.78rem;opacity:.8;margin-top:3px"><span>◀ 左打</span><span>右打 ▶</span></div>
+              </div>
+            </div>
           </div>
           <button id="pk-fire" class="pk-fire">按住蓄力發射</button>
-          <p class="hint">拖曳力道條轉把手，按住按鈕或空白鍵連續發射（方向鍵微調力道）。通常時左打瞄準液晶下方啟動口（ヘソ），進洞抽選、保留最多 4 個；三數字相同大當，照畫面指示右打轉到底，鋼珠走右通道進大入賞口每顆 +15。</p>
+          <p class="hint">在機台上用滑鼠滾輪轉把手調整力道（也可以拖曳旋鈕或力道條），按住按鈕或空白鍵連續發射。通常時左打瞄準液晶下方啟動口（ヘソ），進洞抽選、保留最多 4 個；三數字相同大當，照畫面指示右打轉到底，鋼珠走右通道進大入賞口每顆 +15。</p>
         </aside>
       </div>
 
@@ -385,7 +394,7 @@ export default {
       balls.push({
         x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0,
         rail: true, railS: 0, railV: 760 + power * 1050,
-        exitX: 168 + power * 205, // 左打≈254（正中間）、右打≈373（右通道）
+        exitX: 138 + power * 235, // 左打≈237（中間偏左）、右打≈373（右通道）
         trail: [], slowTime: 0, done: false,
       });
       sfx.launch();
@@ -408,7 +417,7 @@ export default {
       if (b.x >= b.exitX && b.railS > RAIL_VERT + RAIL_ARC) {
         // 從頂部通道落下進入盤面
         b.rail = false;
-        b.vx = Math.min(150, b.railV * 0.22);
+        b.vx = power > 0.8 ? 60 : -70 - Math.random() * 50; // 左打落下時帶向左分速
         b.vy = 26;
       }
     }
@@ -512,10 +521,10 @@ export default {
         b.trail.push({ x: b.x, y: b.y });
         if (b.trail.length > 8) b.trail.shift();
 
-        // 外框與左軌道/右通道
-        if (b.x < BALL_R + 14) { b.x = BALL_R + 14; b.vx = Math.abs(b.vx) * 0.7; }
-        if (b.x > W - BALL_R - 14) { b.x = W - BALL_R - 14; b.vx = -Math.abs(b.vx) * 0.7; }
-        if (b.y < BALL_R + 30) { b.y = BALL_R + 30; b.vy = Math.abs(b.vy) * 0.55; }
+        // 機台邊框硬性夾限：鋼珠絕不跑出框外
+        if (b.x < BALL_R + 18) { b.x = BALL_R + 18; b.vx = Math.abs(b.vx) * 0.7; }
+        if (b.x > W - BALL_R - 18) { b.x = W - BALL_R - 18; b.vx = -Math.abs(b.vx) * 0.7; }
+        if (b.y < BALL_R + 34) { b.y = BALL_R + 34; b.vy = Math.abs(b.vy) * 0.55; }
         // 液晶外框碰撞
         if (b.x > LCD.x - BALL_R && b.x < LCD.x + LCD.w + BALL_R &&
             b.y > LCD.y - BALL_R && b.y < LCD.y + LCD.h + BALL_R) {
@@ -532,7 +541,7 @@ export default {
             const nx = dx / d, ny = dy / d;
             b.x = W / 2 + nx * (BALL_R + 15); b.y = 80 + ny * (BALL_R + 15);
             const dot = b.vx * nx + b.vy * ny;
-            if (dot < 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; b.vx = (Math.random() < 0.5 ? -95 : 95); sfx.pin(); }
+            if (dot < 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; b.vx = (Math.random() < 0.62 ? -110 : 95); sfx.pin(); } // 役物略偏向左分流
           }
         }
         // 舞台：液晶下方斜面把球導向啟動口
@@ -672,8 +681,14 @@ export default {
       const metal = g.createLinearGradient(0, 0, W, H);
       metal.addColorStop(0, "#8d99ae"); metal.addColorStop(0.25, "#e8edf2");
       metal.addColorStop(0.5, "#5c677d"); metal.addColorStop(0.75, "#dbe2ea"); metal.addColorStop(1, "#7d8597");
-      g.strokeStyle = metal; g.lineWidth = 10;
-      g.strokeRect(9, 71, W - 18, H - 100);
+      g.strokeStyle = metal; g.lineWidth = 16;
+      g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = 18;
+      g.strokeRect(12, 74, W - 24, H - 106);
+      g.shadowBlur = 0;
+      g.strokeStyle = theme.neon; g.lineWidth = 2.5;
+      g.shadowColor = theme.neon; g.shadowBlur = 10;
+      g.strokeRect(21, 83, W - 42, H - 124);
+      g.shadowBlur = 0;
       // 螺絲
       for (const [sx, sy] of [[18,80],[W-18,80],[18,H-38],[W-18,H-38]]) {
         const sg = g.createRadialGradient(sx-1.5, sy-1.5, 0.5, sx, sy, 5);
@@ -971,6 +986,8 @@ export default {
     function setPower(p) {
       power = Math.max(0, Math.min(1, p));
       $("pk-power-fill").style.width = (power * 100) + "%";
+      const knob = $("pk-knob");
+      if (knob) knob.style.transform = `rotate(${-120 + power * 240}deg)`;
       fireBtn.textContent = power > 0.8 ? "🔴 右打中（按住發射）"
         : power < 0.55 ? "🔵 左打中（按住發射）" : "🟡 中打（按住發射）";
     }
@@ -1004,6 +1021,32 @@ export default {
       setPower((e.clientX - rect.left) / rect.width);
     });
     window.addEventListener("pointerup", () => { dragging = false; });
+    // 滑鼠滾輪轉把手：在機台或旋鈕上滾動調整力道（往上滾=轉緊=力道大）
+    const onWheel = (e) => {
+      if (!$("pk-auth").hidden || !$("pk-rank").hidden) return;
+      e.preventDefault();
+      setPower(power + (e.deltaY < 0 ? 0.035 : -0.035));
+    };
+    canvas.addEventListener("wheel", onWheel, { passive: false });
+    $("pk-knob").addEventListener("wheel", onWheel, { passive: false });
+    // 拖曳旋鈕旋轉
+    let knobDrag = null;
+    $("pk-knob").addEventListener("pointerdown", (e) => {
+      const r = e.currentTarget.getBoundingClientRect();
+      knobDrag = { cx: r.left + r.width / 2, cy: r.top + r.height / 2,
+        last: Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) };
+      e.preventDefault();
+    });
+    window.addEventListener("pointermove", (e) => {
+      if (!knobDrag) return;
+      const a = Math.atan2(e.clientY - knobDrag.cy, e.clientX - knobDrag.cx);
+      let d = a - knobDrag.last;
+      if (d > Math.PI) d -= Math.PI * 2;
+      if (d < -Math.PI) d += Math.PI * 2;
+      knobDrag.last = a;
+      setPower(power + d / 4.2); // 順時針轉緊
+    });
+    window.addEventListener("pointerup", () => { knobDrag = null; });
 
     /* ---------- 主迴圈 ---------- */
     let raf = 0, last = performance.now();
@@ -1022,6 +1065,7 @@ export default {
       cancelAnimationFrame(raf);
       
       window.removeEventListener("pointerup", stopHold);
+      canvas.removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       saveMe();
