@@ -80,6 +80,15 @@ export default {
             <label>背景暗度<input type="range" id="pk-dark" min="0" max="90" value="55"></label>
             <label>模糊度<input type="range" id="pk-blur" min="0" max="12" value="2"></label>
           </div>
+          <label>中間角色
+            <select id="pk-character">
+              <option value="trex">🦖 咆哮暴龍</option>
+              <option value="dragon">🐉 火龍</option>
+              <option value="cat">🐱 招財貓</option>
+              <option value="robot">🤖 機器人</option>
+              <option value="bubble">🫧 泡泡</option>
+            </select>
+          </label>
           <label class="pk-row"><input type="checkbox" id="pk-auto"> 自動發射（免按住）</label>
           <label class="pk-row"><input type="checkbox" id="pk-mute"> 靜音</label>
           <div class="pk-power">
@@ -145,7 +154,7 @@ export default {
       if (!me || me.guest) return;
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
-        dark: me.dark, blur: me.blur };
+        dark: me.dark, blur: me.blur, character: me.character || "trex" };
       DB.save(db);
     }
     function applyMe() {
@@ -153,6 +162,7 @@ export default {
       $("pk-balls").textContent = me ? me.balls : 0;
       $("pk-best").textContent = me ? me.best : 0;
       $("pk-theme").value = me ? me.theme : "cyber";
+      $("pk-character").value = (me && me.character) || "trex";
       $("pk-custom-box").hidden = !me || me.theme !== "custom";
       if (me) { $("pk-dark").value = me.dark; $("pk-blur").value = me.blur; loadCustomBg(); }
     }
@@ -264,6 +274,9 @@ export default {
         img.src = me.customBg;
       }
     }
+    $("pk-character").addEventListener("change", (e) => {
+      if (me) { me.character = e.target.value; saveMe(); }
+    });
     $("pk-theme").addEventListener("change", (e) => {
       if (!me) return;
       me.theme = e.target.value;
@@ -358,7 +371,7 @@ export default {
     let shake = 0;
     const holds = []; // 保留玉（最多 4）
     let spin = null;  // { result, reach, t, dur, digits }
-    let lcdMsg = "左打ちでヘソを狙え！";
+    let lcdMsg = "左打瞄準啟動口！";
     let lcdFace = "🫧";
 
     function flash(text) {
@@ -369,7 +382,7 @@ export default {
     }
     function setModeLabel() {
       const label = { normal: "通常時・左打", fever: `大當中・右打！ ${feverRounds}R`,
-        rush: `RUSH 殘り ${stSpinsLeft}回・右打`, jitan: `時短 殘り ${stSpinsLeft}回・右打` }[mode];
+        rush: `RUSH 剩 ${stSpinsLeft} 次・右打`, jitan: `時短 剩 ${stSpinsLeft} 次・右打` }[mode];
       $("pk-fever-state").textContent = label;
       $("pk-machine").classList.toggle("fever", mode === "fever" || mode === "rush");
     }
@@ -451,7 +464,7 @@ export default {
     function startSpin(result) {
       spin = { ...result, t: 0, dur: result.reach ? 4.2 : 2.2 };
       lcdFace = result.reach ? "😲" : "🫧";
-      lcdMsg = result.reach ? "リーチ！聽牌了…" : "抽選中…";
+      lcdMsg = result.reach ? "聽牌了！" : "抽選中…";
       if (mode === "rush" || mode === "jitan") {
         stSpinsLeft--;
         setModeLabel();
@@ -481,14 +494,14 @@ export default {
             rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(),
             color: ["#ffd700","#ff4081","#00e5ff","#76ff03","#ff9100"][i % 5] });
         }
-        lcdFace = "🎉"; lcdMsg = `大当たり！${digit}${digit}${digit} 右打ち！`;
+        lcdFace = "🎉"; lcdMsg = `大獎！${digit}${digit}${digit} 右打！`;
         flash(`🎉 大當 ${digit}${digit}${digit}！右打！`);
         saveMe(); applyMe();
       } else {
-        lcdFace = "🫧"; lcdMsg = mode === "normal" ? "左打ちでヘソを狙え！" : "右打ち継続！";
+        lcdFace = "🫧"; lcdMsg = mode === "normal" ? "左打瞄準啟動口！" : "繼續右打！";
         if ((mode === "rush" || mode === "jitan") && stSpinsLeft <= 0 && holds.length === 0) {
           mode = "normal"; chain = 0;
-          lcdMsg = "通常時へ…左打ち";
+          lcdMsg = "回到通常時…左打";
           flash("回到通常時，改左打");
         }
       }
@@ -499,11 +512,11 @@ export default {
       const digit = feverRounds >= 10 ? 7 : 4;
       if (feverRounds >= 10) {
         mode = "rush"; stSpinsLeft = 50;
-        lcdMsg = "RUSH突入！右打ち継続";
+        lcdMsg = "進入 RUSH！繼續右打";
         flash(`🔥 RUSH！本次大當共 +${feverTotal} 顆`);
       } else {
         mode = "jitan"; stSpinsLeft = 30;
-        lcdMsg = "時短突入！右打ち";
+        lcdMsg = "進入時短！右打";
         flash(`時短！本次大當共 +${feverTotal} 顆`);
       }
       setModeLabel();
@@ -602,7 +615,7 @@ export default {
               if (Math.abs(b.x - t.x) < w / 2 && b.y > t.y && b.y < t.y + 24) {
                 b.done = true; b.y = H + 40;
                 if (t.x > W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, t.x, t.y - 16); onHeso(); }
-                else award(10, "チューリップ", t.x, t.y - 16);
+                else award(10, "鬱金香", t.x, t.y - 16);
               }
             }
             for (const p of generalPockets) {
@@ -626,6 +639,47 @@ export default {
         spin.t += dt;
         if (spin.t >= spin.dur) finishSpin();
       }
+    }
+
+    /* 中間角色：可更換，暴龍會持續咆哮（縮放+震動+聲波+吼字） */
+    const CHARACTERS = {
+      trex: { emoji: "🦖", roar: "吼——！", roars: true },
+      dragon: { emoji: "🐉", roar: "嗷——！", roars: true },
+      cat: { emoji: "🐱", roar: "喵！", roars: false },
+      robot: { emoji: "🤖", roar: "嗶嗶！", roars: false },
+      bubble: { emoji: "🫧", roar: "", roars: false },
+    };
+    function drawCharacter(now) {
+      const ch = CHARACTERS[(me && me.character) || "trex"] || CHARACTERS.trex;
+      const excited = spin && spin.reach || mode === "fever" || mode === "rush";
+      const roarCycle = (now % 2400) / 2400;
+      const roaring = ch.roars && (excited || roarCycle < 0.32);
+      const cx = W / 2, cy = LCD.y + 74 + Math.sin(now / 380) * 4;
+      g.save();
+      g.translate(cx, cy);
+      if (roaring) {
+        const pulse = 1 + Math.sin(now / 55) * 0.07;
+        g.scale(pulse, pulse);
+        g.translate((Math.random() - 0.5) * 3, (Math.random() - 0.5) * 3);
+        // 聲波
+        g.strokeStyle = "rgba(255,231,76,.9)"; g.lineWidth = 3;
+        for (let i = 0; i < 3; i++) {
+          const r = 34 + ((now / 6 + i * 22) % 66);
+          g.globalAlpha = Math.max(0, 1 - r / 110);
+          g.beginPath(); g.arc(26, -8, r, -0.7, 0.7); g.stroke();
+          g.beginPath(); g.arc(-26, -8, r, Math.PI - 0.7, Math.PI + 0.7); g.stroke();
+        }
+        g.globalAlpha = 1;
+      }
+      g.font = "68px sans-serif"; g.textAlign = "center";
+      g.fillText(excited && ch.roars ? ch.emoji : ch.emoji, 0, 24);
+      if (roaring && ch.roar) {
+        g.font = "bold 19px sans-serif"; g.fillStyle = "#ffe74c";
+        g.shadowColor = "#ff5722"; g.shadowBlur = 12;
+        g.fillText(ch.roar, 0, -38);
+        g.shadowBlur = 0;
+      }
+      g.restore();
     }
 
     /* ---------- 繪圖：機台外觀 ---------- */
@@ -738,7 +792,7 @@ export default {
       g.beginPath(); g.roundRect(W/2 - 128, 38, 256, 34, 17); g.fill();
       g.strokeStyle = theme.accent; g.lineWidth = 2; g.stroke();
       g.fillStyle = "#26324a"; g.font = "bold 20px sans-serif"; g.textAlign = "center";
-      g.fillText("パチンコ PACHINKO", W / 2, 62);
+      g.fillText("柏青哥 PACHINKO", W / 2, 62);
       g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.4)";
       g.font = "bold 15px sans-serif"; g.fillText("◀ 左打", 74, 104);
       g.fillStyle = mode !== "normal" ? theme.accent : "rgba(255,255,255,.4)";
@@ -782,7 +836,7 @@ export default {
       g.shadowBlur = 0;
       g.fillStyle = "#7b4d00"; g.font = "bold 15px sans-serif";
       g.fillText("★", W/2, 124);
-      g.font = "64px sans-serif"; g.fillText(lcdFace, W / 2, LCD.y + 86 + Math.sin(now / 380) * 5);
+      drawCharacter(now);
       // 轉輪數字
       const stopOrder = [0.42, 0.68, 0.97]; // 左 → 右 → 中
       const digits = spin
@@ -858,7 +912,7 @@ export default {
       g.fillStyle = "rgba(0,0,0,.55)";
       g.beginPath(); g.ellipse(HESO.x, HESO.y + 9, 11, 5, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#fff"; g.font = "bold 12px sans-serif";
-      g.fillText("ヘソ", HESO.x, HESO.y + 40);
+      g.fillText("啟動口", HESO.x, HESO.y + 40);
       // 鬱金香（チューリップ）
       const tulipOpen = (mode === "rush" || mode === "jitan") || Math.sin(now / 1400) > 0.55;
       for (const t of tulips) {
@@ -889,9 +943,9 @@ export default {
       g.fill(); g.stroke(); g.shadowBlur = 0;
       g.fillStyle = atkOpen ? "#7b1fa2" : "rgba(255,255,255,.6)";
       g.font = "bold 14px sans-serif";
-      g.fillText(atkOpen ? "アタッカー +15" : "アタッカー", ATTACKER.x, ATTACKER.y + 20);
+      g.fillText(atkOpen ? "大入賞口 +15" : "大入賞口", ATTACKER.x, ATTACKER.y + 20);
       g.fillStyle = "rgba(255,255,255,.5)"; g.font = "11px sans-serif";
-      g.fillText("アウト（回收）", 120, H - 12);
+      g.fillText("回收口", 120, H - 12);
 
       // 洞口閃光圈
       for (const f of pocketFlashes) {
