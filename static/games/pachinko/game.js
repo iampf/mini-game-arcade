@@ -51,6 +51,8 @@ export default {
   mount(root, ctx) {
     root.innerHTML = `
     <div class="pk-wrap">
+      <div class="pk-main">
+        <div class="pk-machine" id="pk-machine">
       <div class="pk-hud">
         <span class="pk-player">👤 <b id="pk-name">訪客</b></span>
         <span class="pk-stat">鋼珠 <b id="pk-balls">100</b></span>
@@ -63,13 +65,11 @@ export default {
         </span>
       </div>
 
-      <div class="pk-main">
-        <div class="pk-machine" id="pk-machine">
+          <div class="pk-stage">
           <canvas id="pk-canvas" width="480" height="720"></canvas>
           <div class="pk-banner" id="pk-banner" hidden>FEVER!</div>
-        </div>
-
-        <aside class="pk-side">
+          </div>
+        <aside class="pk-side pk-console">
           <label>主題背景
             <select id="pk-theme">
               ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("")}
@@ -96,8 +96,8 @@ export default {
             </div>
           </div>
           <button id="pk-fire" class="pk-fire">按住蓄力發射</button>
-          <p class="hint">在機台上用滑鼠滾輪轉把手調整力道（也可以拖曳旋鈕或力道條），按住按鈕或空白鍵連續發射。通常時左打瞄準液晶下方啟動口（ヘソ），進洞抽選、保留最多 4 個；三數字相同大當，照畫面指示右打轉到底，鋼珠走右通道進大入賞口每顆 +15。</p>
         </aside>
+        </div>
       </div>
 
       <div class="pk-modal" id="pk-auth" hidden>
@@ -1065,7 +1065,7 @@ export default {
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:18px;touch-action:none;cursor:pointer";
-        machine.insertBefore(renderer.domElement, canvas);
+        canvas.parentElement.insertBefore(renderer.domElement, canvas);
         canvas.style.display = "none";
         const resize = () => {
           const w = machine.clientWidth || 480;
@@ -1220,6 +1220,23 @@ export default {
         renderer.domElement.addEventListener("pointerdown", startHold);
 
         three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize };
+        try {
+          const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
+            import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js"),
+            import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/RenderPass.js"),
+            import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/UnrealBloomPass.js"),
+            import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/OutputPass.js"),
+          ]);
+          const composer = new EffectComposer(renderer);
+          composer.addPass(new RenderPass(scene, camera));
+          const bloom = new UnrealBloomPass(
+            new THREE.Vector2(machine.clientWidth || 480, (machine.clientWidth || 480) * H / W),
+            0.85, 0.55, 0.72);
+          composer.addPass(bloom);
+          composer.addPass(new OutputPass());
+          three.composer = composer;
+          three.bloom = bloom;
+        } catch (e) { /* 無 Bloom 也能玩 */ }
       } catch (e) {
         three = null; // 退回 2D
       }
@@ -1255,7 +1272,9 @@ export default {
       for (let i = confetti.length; i < 160; i++) t.confPos[i * 3 + 1] = -99;
       t.confGeo.attributes.position.needsUpdate = true;
       t.tex.needsUpdate = true;
-      t.renderer.render(t.scene, t.camera);
+      if (t.bloom) t.bloom.strength = fever ? 1.5 : 0.85;
+      if (t.composer) t.composer.render();
+      else t.renderer.render(t.scene, t.camera);
     }
     initThree();
 
