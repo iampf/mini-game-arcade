@@ -325,7 +325,7 @@ export default {
              偶數大當進時短，右側電チューリップ開啟。 */
     const BALL_R = 6, PIN_R = 2.6;
     const LCD = { x: 124, y: 138, w: 232, h: 212 };
-    const HESO = { x: W / 2, y: 448, w: 34 };
+    const HESO = { x: W / 2, y: 448, w: 46 };
     const ATTACKER = { x: 392, y: 612, w: 96 };
     const pins = [];
     // 密集釘陣：避開液晶與右側通道，間距 34px > 珠徑 12px
@@ -546,7 +546,7 @@ export default {
         }
         // 舞台：液晶下方斜面把球導向啟動口
         if (b.y > 392 && b.y < 448 && Math.abs(b.x - W / 2) < 92 && b.vy > 0) {
-          b.vx += (W / 2 - b.x) * 2.2 * dt;
+          b.vx += (W / 2 - b.x) * 3.4 * dt;
         }
         // 釘子
         for (const pin of pins) {
@@ -782,7 +782,7 @@ export default {
       g.shadowBlur = 0;
       g.fillStyle = "#7b4d00"; g.font = "bold 15px sans-serif";
       g.fillText("★", W/2, 124);
-      g.font = "64px sans-serif"; g.fillText(lcdFace, W / 2, LCD.y + 86);
+      g.font = "64px sans-serif"; g.fillText(lcdFace, W / 2, LCD.y + 86 + Math.sin(now / 380) * 5);
       // 轉輪數字
       const stopOrder = [0.42, 0.68, 0.97]; // 左 → 右 → 中
       const digits = spin
@@ -794,7 +794,7 @@ export default {
             const tick = slow ? 260 : 70;
             return 1 + (Math.floor(now / tick + i * 3) % 9);
           })
-        : [7, 7, 7];
+        : [1 + (Math.floor(now / 900) % 9), 1 + (Math.floor(now / 900 + 3) % 9), 1 + (Math.floor(now / 900 + 6) % 9)];
       digits.forEach((d, i) => {
         const x = W / 2 + (i - 1) * 62, y = LCD.y + 118;
         g.fillStyle = "#fff";
