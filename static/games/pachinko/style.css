@@ -166,3 +166,9 @@
   body:has(#game-root:not([hidden])) header h1 { font-size: 1rem; }
   .pk-machine { width: min(96vw, calc((100dvh - 345px) * 0.6667)); }
 }
+
+@media (max-width: 640px) {
+  .pk-machine { width: min(96vw, calc((100dvh - 430px) * 0.6667)); }
+  .pk-side .pk-power { order: -2; }
+  .pk-side .pk-fire { order: -1; }
+}
