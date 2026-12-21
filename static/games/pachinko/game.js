@@ -1049,6 +1049,216 @@ export default {
     });
     window.addEventListener("pointerup", () => { knobDrag = null; });
 
+    /* ---------- Three.js 3D 渲染層 ----------
+       物理與遊戲邏輯不變（2D 座標），渲染改用 WebGL：
+       盤面/LCD 以原 2D 繪圖作為貼圖，釘子、鋼珠、軌道、LED、
+       中央役物改為真正的 3D 物件（金屬材質 + 環境光 + 陰影）。
+       CDN 載入失敗時自動退回 2D Canvas。 */
+    let three = null;
+    const to3D = (x, y, z = 0) => [(x - W / 2) * 0.01, (H / 2 - y) * 0.01, z];
+    async function initThree() {
+      try {
+        const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
+        const machine = $("pk-machine");
+        const renderer = new THREE.WebGLRenderer({ antialias: true });
+        renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        renderer.shadowMap.enabled = true;
+        renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+        renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:18px;touch-action:none;cursor:pointer";
+        machine.insertBefore(renderer.domElement, canvas);
+        canvas.style.display = "none";
+        const resize = () => {
+          const w = machine.clientWidth || 480;
+          renderer.setSize(w, w * H / W, false);
+        };
+        resize();
+        window.addEventListener("resize", resize);
+
+        const scene = new THREE.Scene();
+        scene.background = new THREE.Color(0x070a18);
+        const camera = new THREE.PerspectiveCamera(38, W / H, 0.1, 100);
+        camera.position.set(0, 0.15, 11.4);
+        camera.lookAt(0, 0, 0);
+
+        scene.add(new THREE.AmbientLight(0xffffff, 0.55));
+        const key = new THREE.DirectionalLight(0xffffff, 1.6);
+        key.position.set(3.5, 5, 6);
+        key.castShadow = true;
+        key.shadow.mapSize.set(1024, 1024);
+        scene.add(key);
+        const rim = new THREE.PointLight(0x00e5ff, 18, 30);
+        rim.position.set(-4, 2, 4);
+        scene.add(rim);
+        const rim2 = new THREE.PointLight(0xff2ea6, 14, 30);
+        rim2.position.set(4, -2, 4);
+        scene.add(rim2);
+
+        // 盤面貼圖（原 2D 繪圖）
+        const tex = new THREE.CanvasTexture(canvas);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        const board = new THREE.Mesh(
+          new THREE.PlaneGeometry(W * 0.01, H * 0.01),
+          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0.18 })
+        );
+        board.receiveShadow = true;
+        scene.add(board);
+        // 機台立體外框
+        const frameMat = new THREE.MeshStandardMaterial({ color: 0x9aa7ba, roughness: 0.28, metalness: 0.92 });
+        const mkBar = (w, h, x, y) => {
+          const m = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.34), frameMat);
+          m.position.set(x, y, 0.1); m.castShadow = true; scene.add(m); return m;
+        };
+        mkBar(W * 0.01 + 0.24, 0.18, 0, H * 0.005 + 0.02);
+        mkBar(W * 0.01 + 0.24, 0.18, 0, -H * 0.005 - 0.02);
+        mkBar(0.18, H * 0.01 + 0.24, -W * 0.005 - 0.02, 0);
+        mkBar(0.18, H * 0.01 + 0.24, W * 0.005 + 0.02, 0);
+        // 玻璃罩
+        const glass = new THREE.Mesh(
+          new THREE.PlaneGeometry(W * 0.01, H * 0.01),
+          new THREE.MeshPhysicalMaterial({ transparent: true, opacity: 0.07, roughness: 0.05, metalness: 0 })
+        );
+        glass.position.z = 0.42;
+        scene.add(glass);
+
+        // 3D 釘子（InstancedMesh）
+        const pinGeo = new THREE.CylinderGeometry(0.026, 0.026, 0.16, 10);
+        pinGeo.rotateX(Math.PI / 2);
+        const pinMat = new THREE.MeshStandardMaterial({ color: 0xd7e6f5, roughness: 0.22, metalness: 0.95 });
+        const pinMesh = new THREE.InstancedMesh(pinGeo, pinMat, pins.length);
+        const dummy = new THREE.Object3D();
+        pins.forEach((pin, i) => {
+          const [x, y] = to3D(pin.x, pin.y);
+          dummy.position.set(x, y, 0.1);
+          dummy.updateMatrix();
+          pinMesh.setMatrixAt(i, dummy.matrix);
+        });
+        pinMesh.castShadow = true;
+        scene.add(pinMesh);
+
+        // 金屬發射軌道（TubeGeometry 沿實際路徑）
+        const railPts = [];
+        for (let sDist = 0; sDist <= RAIL_VERT + RAIL_ARC + 300; sDist += 18) {
+          const p = railPos(sDist);
+          const [x, y] = to3D(p.x, p.y);
+          railPts.push(new THREE.Vector3(x, y, 0.16));
+        }
+        const railCurve = new THREE.CatmullRomCurve3(railPts);
+        const railMesh = new THREE.Mesh(
+          new THREE.TubeGeometry(railCurve, 90, 0.045, 10),
+          new THREE.MeshStandardMaterial({ color: 0xc9d6e4, roughness: 0.18, metalness: 0.96 })
+        );
+        railMesh.castShadow = true;
+        scene.add(railMesh);
+
+        // 中央金色役物
+        const ornMesh = new THREE.Mesh(
+          new THREE.SphereGeometry(0.16, 28, 20),
+          new THREE.MeshStandardMaterial({ color: 0xffd700, roughness: 0.16, metalness: 1, emissive: 0x664d00 })
+        );
+        { const [x, y] = to3D(W / 2, 118); ornMesh.position.set(x, y, 0.2); }
+        ornMesh.castShadow = true;
+        scene.add(ornMesh);
+
+        // 風車
+        const wmMeshes = windmills.map((wm) => {
+          const grp = new THREE.Group();
+          const bladeMat = new THREE.MeshStandardMaterial({ color: 0xff2ea6, roughness: 0.35, metalness: 0.4, emissive: 0x55002e });
+          for (let i = 0; i < 4; i++) {
+            const blade = new THREE.Mesh(new THREE.SphereGeometry(0.13, 14, 10), bladeMat);
+            blade.scale.set(1.25, 0.55, 0.35);
+            const holder = new THREE.Group();
+            blade.position.x = 0.15;
+            holder.add(blade);
+            holder.rotation.z = i * Math.PI / 2;
+            grp.add(holder);
+          }
+          const [x, y] = to3D(wm.x, wm.y);
+          grp.position.set(x, y, 0.16);
+          scene.add(grp);
+          return grp;
+        });
+
+        // LED 燈條
+        const ledGeo = new THREE.SphereGeometry(0.038, 10, 8);
+        const ledMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x00e5ff, emissiveIntensity: 1.6 });
+        const ledMesh = new THREE.InstancedMesh(ledGeo, ledMat, 44);
+        let li = 0;
+        for (let i = 0; i < 22; i++) {
+          const y = 96 + i * ((H - 150) / 21);
+          for (const x of [9, W - 9]) {
+            const [px, py] = to3D(x, y);
+            dummy.position.set(px, py, 0.3);
+            dummy.updateMatrix();
+            ledMesh.setMatrixAt(li++, dummy.matrix);
+          }
+        }
+        scene.add(ledMesh);
+
+        // 鋼珠池（鉻金屬球）
+        const ballGeo = new THREE.SphereGeometry(BALL_R * 0.01, 24, 18);
+        const ballMat = new THREE.MeshStandardMaterial({ color: 0xf2f7fc, roughness: 0.08, metalness: 1 });
+        const ballPool = [];
+        for (let i = 0; i < 48; i++) {
+          const m = new THREE.Mesh(ballGeo, ballMat);
+          m.castShadow = true;
+          m.visible = false;
+          scene.add(m);
+          ballPool.push(m);
+        }
+        // 彩帶粒子
+        const confGeo = new THREE.BufferGeometry();
+        const confPos = new Float32Array(160 * 3);
+        confGeo.setAttribute("position", new THREE.BufferAttribute(confPos, 3));
+        const confPts = new THREE.Points(confGeo, new THREE.PointsMaterial({
+          color: 0xffd700, size: 0.07, transparent: true, opacity: 0.95,
+        }));
+        scene.add(confPts);
+
+        // 滾輪/按住發射也要綁在 WebGL 畫布上
+        renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
+        renderer.domElement.addEventListener("pointerdown", startHold);
+
+        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize };
+      } catch (e) {
+        three = null; // 退回 2D
+      }
+    }
+    function renderThree(now) {
+      const t = three;
+      // 相機輕微擺動增加景深，Fever 時震動
+      const sway = Math.sin(now / 2600) * 0.14;
+      t.camera.position.x = sway + (shake > 0 ? (Math.random() - 0.5) * shake * 0.012 : 0);
+      t.camera.position.y = 0.15 + Math.cos(now / 3200) * 0.08 +
+        (shake > 0 ? (Math.random() - 0.5) * shake * 0.012 : 0);
+      t.camera.lookAt(0, 0, 0);
+      const fever = mode === "fever" || mode === "rush";
+      t.ledMat.emissive.setHSL(fever ? (now / 900) % 1 : 0.52, 1, 0.55);
+      t.ledMat.emissiveIntensity = fever ? 2.6 : 1.3 + Math.sin(now / 700) * 0.5;
+      t.rim.color.setHSL(fever ? (now / 700) % 1 : 0.52, 1, 0.6);
+      t.rim2.color.setHSL(fever ? (now / 700 + 0.5) % 1 : 0.9, 1, 0.6);
+      t.ornMesh.rotation.y = now / 480;
+      windmills.forEach((wm, i) => { t.wmMeshes[i].rotation.z = -wm.a; });
+      t.ballPool.forEach((m, i) => {
+        const b = balls[i];
+        if (!b) { m.visible = false; return; }
+        const [x, y] = to3D(b.x, b.y);
+        m.position.set(x, y, 0.18);
+        m.rotation.x += 0.12; m.rotation.y += 0.05;
+        m.visible = true;
+      });
+      confetti.forEach((c, i) => {
+        if (i >= 160) return;
+        const [x, y] = to3D(c.x, c.y);
+        t.confPos[i * 3] = x; t.confPos[i * 3 + 1] = y; t.confPos[i * 3 + 2] = 0.35;
+      });
+      for (let i = confetti.length; i < 160; i++) t.confPos[i * 3 + 1] = -99;
+      t.confGeo.attributes.position.needsUpdate = true;
+      t.tex.needsUpdate = true;
+      t.renderer.render(t.scene, t.camera);
+    }
+    initThree();
+
     /* ---------- 主迴圈 ---------- */
     let raf = 0, last = performance.now();
     function loop(now) {
@@ -1058,6 +1268,7 @@ export default {
       if (firing && now - lastFire > 600) fire(); // 約 100 顆/分，與實機相同
       step(dt);
       draw(now);
+      if (three) renderThree(now);
       raf = requestAnimationFrame(loop);
     }
     raf = requestAnimationFrame(loop);
