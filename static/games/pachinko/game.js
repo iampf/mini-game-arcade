@@ -324,7 +324,7 @@ export default {
              每回合進 10 顆換下一回合。奇數大當進 RUSH（ST），
              偶數大當進時短，右側電チューリップ開啟。 */
     const BALL_R = 6, PIN_R = 2.6;
-    const LCD = { x: 118, y: 92, w: 244, h: 238 };
+    const LCD = { x: 124, y: 138, w: 232, h: 212 };
     const HESO = { x: W / 2, y: 448, w: 34 };
     const ATTACKER = { x: 392, y: 612, w: 96 };
     const pins = [];
@@ -530,16 +530,16 @@ export default {
             b.y > LCD.y - BALL_R && b.y < LCD.y + LCD.h + BALL_R) {
           const left = Math.abs(b.x - (LCD.x - BALL_R)), right = Math.abs(b.x - (LCD.x + LCD.w + BALL_R));
           const top = Math.abs(b.y - (LCD.y - BALL_R));
-          if (top < left && top < right && b.vy > 0) { b.y = LCD.y - BALL_R; b.vy = -Math.abs(b.vy) * 0.45; b.vx += (Math.random() - 0.5) * 60; }
+          if (top < left && top < right && b.vy > 0) { b.y = LCD.y - BALL_R; b.vy = -Math.abs(b.vy) * 0.3; b.vx = (b.x < W / 2 ? -1 : 1) * (150 + Math.random() * 70); }
           else if (left < right) { b.x = LCD.x - BALL_R; b.vx = -Math.abs(b.vx) * 0.6; }
           else { b.x = LCD.x + LCD.w + BALL_R; b.vx = Math.abs(b.vx) * 0.6; }
         }
         // 中央役物：分流從頂部正中間落下的鋼珠
         {
-          const dx = b.x - W / 2, dy = b.y - 80, d = Math.hypot(dx, dy);
+          const dx = b.x - W / 2, dy = b.y - 118, d = Math.hypot(dx, dy);
           if (d < BALL_R + 15 && d > 0.1) {
             const nx = dx / d, ny = dy / d;
-            b.x = W / 2 + nx * (BALL_R + 15); b.y = 80 + ny * (BALL_R + 15);
+            b.x = W / 2 + nx * (BALL_R + 15); b.y = 118 + ny * (BALL_R + 15);
             const dot = b.vx * nx + b.vy * ny;
             if (dot < 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; b.vx = (Math.random() < 0.62 ? -110 : 95); sfx.pin(); } // 役物略偏向左分流
           }
@@ -774,14 +774,14 @@ export default {
       g.strokeStyle = lcdFrame; g.lineWidth = 5;
       g.beginPath(); g.roundRect(LCD.x, LCD.y, LCD.w, LCD.h, 16); g.stroke();
       // 中央役物（金色分流器）
-      const orn = g.createRadialGradient(W/2 - 5, 74, 2, W/2, 80, 17);
+      const orn = g.createRadialGradient(W/2 - 5, 112, 2, W/2, 118, 17);
       orn.addColorStop(0, "#fff8d6"); orn.addColorStop(0.55, "#ffd700"); orn.addColorStop(1, "#b8860b");
       g.fillStyle = orn;
       g.shadowColor = "#ffd700"; g.shadowBlur = 14;
-      g.beginPath(); g.arc(W/2, 80, 15, 0, Math.PI * 2); g.fill();
+      g.beginPath(); g.arc(W/2, 118, 15, 0, Math.PI * 2); g.fill();
       g.shadowBlur = 0;
       g.fillStyle = "#7b4d00"; g.font = "bold 15px sans-serif";
-      g.fillText("★", W/2, 86);
+      g.fillText("★", W/2, 124);
       g.font = "64px sans-serif"; g.fillText(lcdFace, W / 2, LCD.y + 86);
       // 轉輪數字
       const stopOrder = [0.42, 0.68, 0.97]; // 左 → 右 → 中
