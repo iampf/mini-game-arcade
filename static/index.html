@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>啵啵小遊戲所｜免費線上小遊戲集合，捏泡泡紙、打地鼠、反應速度</title>
+<meta name="description" content="免費線上小遊戲集合，不用下載、不用登入就能玩：捏泡泡紙、矽膠推泡泡、機械鍵盤、開關板、反應速度、打地鼠、點擊速度、記憶翻牌、幸運轉盤。註冊會員可跨裝置保存最佳紀錄。">
+<meta name="keywords" content="小遊戲,線上遊戲,捏泡泡紙,打地鼠,反應速度,記憶翻牌,舒壓遊戲,免費遊戲">
+<link rel="canonical" href="https://snackgames.pythonanywhere.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="啵啵小遊戲所">
+<meta property="og:title" content="啵啵小遊戲所｜免費線上小遊戲集合">
+<meta property="og:description" content="捏泡泡紙、打地鼠、反應速度、記憶翻牌……不用下載不用登入，點開就玩。">
+<meta property="og:url" content="https://snackgames.pythonanywhere.com/">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebSite","name":"啵啵小遊戲所","url":"https://snackgames.pythonanywhere.com/","inLanguage":"zh-Hant","description":"免費線上小遊戲集合：捏泡泡紙、打地鼠、反應速度、記憶翻牌、幸運轉盤等，不用下載不用登入就能玩。"}
+</script>
+<link rel="stylesheet" href="/css/base.css">
+</head>
+<body>
+<header>
+  <button id="back" hidden>← 全部遊戲</button>
+  <h1 id="site-title">啵啵小遊戲所</h1>
+  <span class="header-actions">
+    <button id="auth-btn">登入</button>
+    <button id="sound-toggle" aria-pressed="true">🔊</button>
+  </span>
+</header>
+<p class="tagline" id="tagline">選一個遊戲，玩膩了隨時換下一個。不用登入也能玩，登入可跨裝置保存紀錄。</p>
+
+<main>
+  <section id="home" aria-label="遊戲列表"></section>
+  <section id="game-root" hidden></section>
+  <noscript>
+    <ul>
+      <li><a href="/play/bubble">捏泡泡紙</a></li>
+      <li><a href="/play/popit">矽膠推泡泡</a></li>
+      <li><a href="/play/keyboard">機械鍵盤</a></li>
+      <li><a href="/play/switches">開關板</a></li>
+      <li><a href="/play/reaction">反應速度</a></li>
+      <li><a href="/play/whack">打地鼠</a></li>
+      <li><a href="/play/clickspeed">點擊速度</a></li>
+      <li><a href="/play/memory">記憶翻牌</a></li>
+      <li><a href="/play/wheel">幸運轉盤</a></li>
+    </ul>
+  </noscript>
+</main>
+
+<div id="auth-modal" hidden role="dialog" aria-modal="true" aria-label="會員登入">
+  <div class="auth-box">
+    <button id="auth-close" aria-label="關閉">✕</button>
+    <h2 id="auth-title">會員登入</h2>
+    <form id="auth-form">
+      <label>帳號<input name="username" autocomplete="username" required></label>
+      <label id="auth-email-wrap" hidden>Email<input name="email" type="email" autocomplete="email"></label>
+      <label>密碼<input name="password" type="password" autocomplete="current-password" required minlength="8"></label>
+      <p class="auth-error" id="auth-error" role="alert"></p>
+      <button type="submit" class="primary" id="auth-submit">登入</button>
+    </form>
+    <p class="auth-switch">
+      <span id="auth-switch-text">還沒有帳號？</span>
+      <button id="auth-switch-btn" type="button">註冊</button>
+    </p>
+    <p class="hint">不用登入也能玩全部遊戲；登入只是為了跨裝置保存最佳紀錄。</p>
+  </div>
+</div>
+
+<footer>
+  <p>新遊戲會陸續加入，敬請期待。</p>
+</footer>
+
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>
