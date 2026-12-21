@@ -129,6 +129,7 @@ export default {
 
     /* ---------- 帳號與存檔 ---------- */
     let db = DB.load();
+    let customImg = null;
     let me = null; // { name, balls, best, feverMax, theme, customBg, dark, blur }
     let sessionScore = 0; // 本次連續得分（算歷史最高單次）
 
@@ -247,7 +248,6 @@ export default {
     });
 
     /* ---------- 主題與自訂背景 ---------- */
-    let customImg = null;
     function loadCustomBg() {
       customImg = null;
       if (me && me.customBg) {
