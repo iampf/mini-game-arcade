@@ -78,4 +78,12 @@ export const GAMES = [
     tag: "運氣",
     load: () => import("/games/wheel/game.js"),
   },
+  {
+    id: "pachinko",
+    title: "柏青哥",
+    emoji: "🎰",
+    desc: "蓄力發射鋼珠，進大獎口觸發轉輪與 Fever，附排行榜",
+    tag: "運氣",
+    load: () => import("/games/pachinko/game.js"),
+  },
 ];
