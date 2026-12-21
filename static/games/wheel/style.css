@@ -1,0 +1,4 @@
+.wheel-wrap{position:relative;width:min(340px,85vw);margin:0 auto}
+.wheel-pointer{position:absolute;top:-6px;left:50%;transform:translateX(-50%);font-size:1.6rem;color:#e5392b;z-index:2}
+.wheel{width:100%;aspect-ratio:1;border-radius:50%;position:relative;border:8px solid #fff;box-shadow:0 12px 28px rgba(0,0,0,.18)}
+.wheel-label{position:absolute;inset:0;display:flex;justify-content:center;padding-top:14px;font-weight:700;font-size:.95rem;color:#444;pointer-events:none}
