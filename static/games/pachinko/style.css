@@ -172,3 +172,43 @@
   .pk-side .pk-power { order: -2; }
   .pk-side .pk-fire { order: -1; }
 }
+
+/* 一體化機台：HUD 與操作台都是機台的一部分 */
+.pk-machine {
+  width: min(520px, 96vw);
+  background: linear-gradient(165deg, #2a3350, #11162a 55%, #1c2440);
+  border: 2px solid rgba(140,170,220,.35);
+  border-radius: 26px;
+  padding: 10px 12px 12px;
+  box-shadow: 0 30px 70px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.22),
+    inset 0 -14px 30px rgba(0,0,0,.45);
+}
+.pk-machine .pk-hud {
+  margin: 0 0 8px; padding: 7px 10px; border-radius: 14px;
+  background: linear-gradient(180deg, rgba(10,16,34,.92), rgba(10,16,34,.72));
+  border: 1px solid rgba(0,229,255,.35);
+  box-shadow: inset 0 0 18px rgba(0,229,255,.12);
+  color: #d9f4ff; font-size: .86rem;
+}
+.pk-machine .pk-hud b { color: #ffe74c; text-shadow: 0 0 8px rgba(255,200,0,.7); }
+.pk-stage { position: relative; }
+.pk-console {
+  width: auto; margin-top: 10px; padding: 10px 12px; border-radius: 16px;
+  background: linear-gradient(180deg, rgba(16,22,44,.94), rgba(8,12,28,.94));
+  border: 1px solid rgba(255,46,166,.32);
+  box-shadow: inset 0 0 22px rgba(255,46,166,.1);
+  color: #d9f4ff;
+  display: grid; grid-template-columns: 1fr auto auto; gap: 8px 14px; align-items: center;
+}
+.pk-console label { color: #a9c6de; font-size: .82rem; }
+.pk-console .pk-power { grid-column: 1 / -1; order: -2; }
+.pk-console .pk-fire { grid-column: 1 / -1; order: -1; }
+.pk-console select {
+  background: rgba(255,255,255,.08); color: #d9f4ff;
+  border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 4px 6px;
+}
+@media (max-width: 640px) {
+  .pk-machine { width: min(97vw, calc((100dvh - 300px) * 0.6667 + 24px)); padding: 7px 8px 9px; }
+  .pk-console { padding: 7px 9px; gap: 5px 10px; }
+  .pk-machine .pk-hud { font-size: .78rem; padding: 5px 8px; }
+}
