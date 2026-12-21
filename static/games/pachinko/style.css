@@ -164,5 +164,5 @@
   body:has(#game-root:not([hidden])) footer { display: none; }
   body:has(#game-root:not([hidden])) header { padding: 4px 10px; }
   body:has(#game-root:not([hidden])) header h1 { font-size: 1rem; }
-  .pk-machine { width: min(96vw, calc((100dvh - 275px) * 0.6667)); }
+  .pk-machine { width: min(96vw, calc((100dvh - 345px) * 0.6667)); }
 }
