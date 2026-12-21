@@ -1,0 +1,4 @@
+.whack-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:480px;margin:0 auto}
+.hole{aspect-ratio:1;border:none;border-radius:50%;background:radial-gradient(ellipse at 50% 65%,#8a5a33,#5d3a1e);cursor:pointer;overflow:hidden;position:relative}
+.hole .mole{font-size:3.2rem;display:block;transform:translateY(110%);transition:transform .12s}
+.hole.up .mole{transform:translateY(8%)}
