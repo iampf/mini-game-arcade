@@ -1,0 +1,19 @@
+.popit-board {
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 10px;
+  background: #fff7e8;
+  border-radius: 24px;
+  padding: 18px;
+  box-shadow: inset 0 0 0 3px #f3e2bd;
+}
+.popit {
+  aspect-ratio: 1; border-radius: 50%; border: none; cursor: pointer;
+  box-shadow: inset -4px -6px 10px rgba(0,0,0,.18), inset 4px 6px 10px rgba(255,255,255,.55), 0 4px 6px rgba(0,0,0,.15);
+  transition: all .08s;
+}
+.popit.in {
+  box-shadow: inset 4px 6px 12px rgba(0,0,0,.35), inset -3px -4px 8px rgba(255,255,255,.35);
+  transform: scale(.9);
+  filter: brightness(.88);
+}
