@@ -342,7 +342,7 @@ export default {
 
     let balls = [], sparks = [], floaters = [], confetti = [], pocketFlashes = [];
     let feverTextT = 0;
-    let power = 0.34, holding = false, lastFire = 0;
+    let power = 0.42, holding = false, lastFire = 0;
     let mode = "normal"; // normal | fever | rush | jitan
     let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0;
     let stSpinsLeft = 0, chain = 0;
@@ -373,8 +373,8 @@ export default {
       me.balls--; saveMe(); applyMe();
       balls.push({
         x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0,
-        rail: true, railV: 560 + power * 1150, // 沿軌道速度
-        exitAngle: Math.PI - (0.25 + power * 2.45), // 力道越強離軌越靠右
+        rail: true, railV: 640 + power * 1080, // 沿軌道速度
+        exitAngle: Math.PI - (0.35 + power * 2.3), // 力道越強離軌越靠右
         trail: [], slowTime: 0, done: false,
       });
       sfx.launch();
