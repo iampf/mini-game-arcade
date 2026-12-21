@@ -106,3 +106,5 @@ footer { margin-top: 24px; color: #93a5b2; font-size: .88rem; text-align: center
   border: none; background: none; color: #4aa8c7; font-weight: 700;
   cursor: pointer; font-size: 1rem; font-family: inherit;
 }
+
+[hidden] { display: none !important; }
