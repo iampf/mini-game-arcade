@@ -1,0 +1,2 @@
+.click-pad{width:100%;min-height:320px;border:none;border-radius:22px;font-size:1.8rem;font-weight:800;font-family:inherit;white-space:pre-line;cursor:pointer;background:linear-gradient(160deg,#ffe3ec,#ffb3c8);color:#6d213c;box-shadow:0 10px 24px rgba(200,90,130,.3)}
+.click-pad:active{transform:scale(.99)}
