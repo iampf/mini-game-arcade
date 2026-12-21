@@ -1,0 +1,37 @@
+.bubble-board {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+  background: rgba(255,255,255,.55);
+  border: 2px dashed #b9d2dd;
+  border-radius: 18px;
+  padding: 14px;
+}
+.bubble {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  background: radial-gradient(circle at 32% 28%, #ffffff 0%, #dff1f8 38%, #a9d3e6 78%, #8fc3da 100%);
+  box-shadow: inset -3px -4px 8px rgba(90,140,165,.45), 0 3px 5px rgba(90,140,165,.35);
+  transition: transform .06s;
+}
+.bubble:active { transform: scale(.92); }
+.bubble.popped {
+  background: radial-gradient(circle at 50% 50%, #eef4f7 0%, #d7e4ea 70%, #c3d5de 100%);
+  box-shadow: inset 2px 3px 6px rgba(90,140,165,.5);
+  transform: scale(.82);
+  cursor: default;
+}
+.bubble-board[data-material="pink"] .bubble:not(.popped) {
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #ffe3ee 38%, #f7a8c4 78%, #ef8bb2 100%);
+}
+.bubble-board[data-material="mint"] .bubble:not(.popped) {
+  background: radial-gradient(circle at 32% 28%, #fff 0%, #dcf7e8 38%, #93dcb4 78%, #6fce9c 100%);
+}
+.bubble-board[data-material="gold"] .bubble:not(.popped) {
+  background: radial-gradient(circle at 32% 28%, #fffbe8 0%, #ffe9a8 38%, #f2c14e 78%, #dda62e 100%);
+}
+@media (max-width: 560px) {
+  .bubble-board { grid-template-columns: repeat(7, 1fr); }
+}
