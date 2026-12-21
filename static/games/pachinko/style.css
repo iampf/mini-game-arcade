@@ -208,7 +208,7 @@
   border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 4px 6px;
 }
 @media (max-width: 640px) {
-  .pk-machine { width: min(97vw, calc((100dvh - 300px) * 0.6667 + 24px)); padding: 7px 8px 9px; }
+  .pk-machine { width: min(97vw, calc((100dvh - 395px) * 0.6667 + 24px)); padding: 7px 8px 9px; }
   .pk-console { padding: 7px 9px; gap: 5px 10px; }
   .pk-machine .pk-hud { font-size: .78rem; padding: 5px 8px; }
 }
