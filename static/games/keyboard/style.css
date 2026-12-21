@@ -1,0 +1,17 @@
+.kb-board {
+  background: #2e3440; border-radius: 18px; padding: 18px 14px;
+  box-shadow: 0 10px 24px rgba(0,0,0,.25);
+}
+.kb-row { display: flex; gap: 6px; justify-content: center; margin-bottom: 6px; }
+.key {
+  flex: 1; max-width: 62px; aspect-ratio: .92;
+  border: none; border-radius: 8px; cursor: pointer;
+  background: linear-gradient(#f4f6f8, #d8dee6);
+  color: #2e3440; font-size: 1rem; font-weight: 700;
+  box-shadow: 0 5px 0 #9aa7b5, 0 7px 8px rgba(0,0,0,.35);
+  transition: all .05s;
+  font-family: inherit;
+}
+.key.wide { max-width: none; flex: 4; }
+.key.pressed { transform: translateY(4px); box-shadow: 0 1px 0 #9aa7b5; background: #ffe1a8; }
+@media (max-width: 560px) { .key { font-size: .8rem; } }
