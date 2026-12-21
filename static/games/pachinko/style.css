@@ -212,3 +212,8 @@
   .pk-console { padding: 7px 9px; gap: 5px 10px; }
   .pk-machine .pk-hud { font-size: .78rem; padding: 5px 8px; }
 }
+
+/* 上方狀態框縮小 */
+.pk-machine .pk-hud { padding: 4px 8px; margin-bottom: 6px; font-size: .76rem; gap: 6px 10px; border-radius: 10px; }
+.pk-machine .pk-actions button { padding: 2px 8px; font-size: .74rem; }
+@media (max-width: 640px) { .pk-machine .pk-hud { font-size: .7rem; padding: 3px 6px; } }
