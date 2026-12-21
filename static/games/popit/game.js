@@ -59,6 +59,7 @@ export default {
       }
     }
 
+    board.style.display = "block"; board.style.padding = "0";
     createStage(board, { width: 760, height: 560, bg: 0x1a1426, cameraZ: 10.8 }).then((s) => {
       if (disposed) { if (s) s.dispose(); return; }
       stage = s;

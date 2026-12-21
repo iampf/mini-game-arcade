@@ -35,7 +35,7 @@ export default {
       ctx.audio.play("popit");
     }
 
-    createStage(root.querySelector("#stage"), { height: 520, cameraY: 3.4, cameraZ: 10.5, groundY: -2.9 }).then((s) => {
+    createStage(root.querySelector("#stage"), { height: 520, cameraY: 2.4, cameraZ: 10.5, groundY: -2.9 }).then((s) => {
       if (disposed) { s && s.dispose(); return; }
       if (!s) { msg.textContent = "3D 載入失敗，請檢查網路後重新整理。"; return; }
       stage = s;
