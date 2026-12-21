@@ -532,7 +532,7 @@ export default {
             const nx = dx / d, ny = dy / d;
             b.x = W / 2 + nx * (BALL_R + 15); b.y = 80 + ny * (BALL_R + 15);
             const dot = b.vx * nx + b.vy * ny;
-            if (dot < 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; b.vx += (dx >= 0 ? 55 : -55); sfx.pin(); }
+            if (dot < 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; b.vx = (Math.random() < 0.5 ? -95 : 95); sfx.pin(); }
           }
         }
         // 舞台：液晶下方斜面把球導向啟動口
@@ -648,13 +648,6 @@ export default {
         g.shadowColor = g.fillStyle; g.shadowBlur = on ? 16 : 4;
         g.fill(); g.shadowBlur = 0;
       }
-      const plate = g.createLinearGradient(0, 38, 0, 72);
-      plate.addColorStop(0, "#f4f7fa"); plate.addColorStop(0.5, "#9aa7ba"); plate.addColorStop(1, "#e6ecf3");
-      g.fillStyle = plate;
-      g.beginPath(); g.roundRect(W/2 - 128, 38, 256, 34, 17); g.fill();
-      g.strokeStyle = theme.accent; g.lineWidth = 2; g.stroke();
-      g.fillStyle = "#26324a"; g.font = "bold 20px sans-serif"; g.textAlign = "center";
-      g.fillText("パチンコ PACHINKO", W / 2, 62);
       // 盤面材質：深色漆面漸層 + 菱格暗紋 + 裝飾光環 + 暗角
       const panel = g.createRadialGradient(W/2, 330, 60, W/2, 380, 520);
       panel.addColorStop(0, theme.bg[1]); panel.addColorStop(0.55, theme.bg[0]); panel.addColorStop(1, "#05070f");
@@ -724,6 +717,13 @@ export default {
       g.beginPath(); g.moveTo(W - 58, RAIL.cy - RAIL.r - 12); g.lineTo(W - 58, RAIL.cy - RAIL.r + 12); g.stroke();
       g.strokeStyle = "rgba(220,235,245,.75)"; g.lineWidth = 3;
       g.beginPath(); g.moveTo(W - 46, 330); g.lineTo(W - 46, ATTACKER.y); g.stroke();
+      const plate = g.createLinearGradient(0, 38, 0, 72);
+      plate.addColorStop(0, "#f4f7fa"); plate.addColorStop(0.5, "#9aa7ba"); plate.addColorStop(1, "#e6ecf3");
+      g.fillStyle = plate;
+      g.beginPath(); g.roundRect(W/2 - 128, 38, 256, 34, 17); g.fill();
+      g.strokeStyle = theme.accent; g.lineWidth = 2; g.stroke();
+      g.fillStyle = "#26324a"; g.font = "bold 20px sans-serif"; g.textAlign = "center";
+      g.fillText("パチンコ PACHINKO", W / 2, 62);
       g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.4)";
       g.font = "bold 15px sans-serif"; g.fillText("◀ 左打", 74, 104);
       g.fillStyle = mode !== "normal" ? theme.accent : "rgba(255,255,255,.4)";
