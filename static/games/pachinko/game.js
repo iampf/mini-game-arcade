@@ -1028,6 +1028,7 @@ export default {
       setPower(power + (e.deltaY < 0 ? 0.035 : -0.035));
     };
     canvas.addEventListener("wheel", onWheel, { passive: false });
+    $("pk-machine").addEventListener("wheel", onWheel, { passive: false });
     $("pk-knob").addEventListener("wheel", onWheel, { passive: false });
     // 拖曳旋鈕旋轉
     let knobDrag = null;
@@ -1066,6 +1067,7 @@ export default {
       
       window.removeEventListener("pointerup", stopHold);
       canvas.removeEventListener("wheel", onWheel);
+      $("pk-machine").removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
       window.removeEventListener("keyup", onKeyUp);
       saveMe();
