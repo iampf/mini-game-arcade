@@ -1607,7 +1607,7 @@ export default {
         const characters3d = {};
         for (const kind of Object.keys(CHARACTERS)) characters3d[kind] = buildCharacter(kind);
         // 角色專屬燈：上方暖色聚光打亮頭部並在液晶上投陰影，側後冷色輪廓光勾邊
-        const heroSpot = new THREE.SpotLight(0xffd9a8, 60, 14, 0.62, 0.55, 1.6);
+        const heroSpot = new THREE.SpotLight(0xffd9a8, 13, 14, 0.62, 0.55, 1.6);
         heroSpot.position.set(0.7, 3.4, 3.2);
         heroSpot.castShadow = true;
         heroSpot.shadow.mapSize.set(512, 512);
@@ -1643,7 +1643,7 @@ export default {
           composer.addPass(new RenderPass(scene, camera));
           const bloom = new UnrealBloomPass(
             new THREE.Vector2(machine.clientWidth || 480, (machine.clientWidth || 480) * H / W),
-            0.85, 0.55, 0.72);
+            0.6, 0.5, 0.85);
           composer.addPass(bloom);
           composer.addPass(new OutputPass());
           three.composer = composer;
@@ -1722,7 +1722,7 @@ export default {
       for (let i = confetti.length; i < 160; i++) t.confPos[i * 3 + 1] = -99;
       t.confGeo.attributes.position.needsUpdate = true;
       t.tex.needsUpdate = true;
-      if (t.bloom) t.bloom.strength = fever ? 1.5 : 0.85;
+      if (t.bloom) t.bloom.strength = fever ? 1.15 : 0.6;
       if (t.composer) t.composer.render();
       else t.renderer.render(t.scene, t.camera);
     }
