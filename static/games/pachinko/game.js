@@ -1010,10 +1010,10 @@ export default {
       g.globalAlpha = 1;
       // 玻璃斜向反光
       const glass = g.createLinearGradient(0, 0, W, H);
-      glass.addColorStop(0, "rgba(255,255,255,.13)");
-      glass.addColorStop(0.28, "rgba(255,255,255,.03)");
+      glass.addColorStop(0, "rgba(255,255,255,.04)");
+      glass.addColorStop(0.28, "rgba(255,255,255,.01)");
       glass.addColorStop(0.45, "rgba(255,255,255,0)");
-      glass.addColorStop(0.72, "rgba(255,255,255,.06)");
+      glass.addColorStop(0.72, "rgba(255,255,255,.02)");
       glass.addColorStop(1, "rgba(255,255,255,0)");
       g.fillStyle = glass;
       g.beginPath();
@@ -1159,11 +1159,11 @@ export default {
         const tex = new THREE.CanvasTexture(canvas);
         tex.colorSpace = THREE.SRGBColorSpace;
         tex.anisotropy = 4;
+        // 盤面貼圖用 Basic：不受燈光/IBL 洗白，標題與 LCD 維持原色（代價：不再接角色陰影）
         const board = new THREE.Mesh(
           new THREE.PlaneGeometry(W * 0.01, H * 0.01),
-          new THREE.MeshStandardMaterial({ map: tex, roughness: 0.42, metalness: 0.18 })
+          new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
         );
-        board.receiveShadow = true;
         scene.add(board);
         // 機台立體外框
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x9aa7ba, roughness: 0.28, metalness: 0.92 });
@@ -1175,13 +1175,7 @@ export default {
         mkBar(W * 0.01 + 0.24, 0.18, 0, -H * 0.005 - 0.02);
         mkBar(0.18, H * 0.01 + 0.24, -W * 0.005 - 0.02, 0);
         mkBar(0.18, H * 0.01 + 0.24, W * 0.005 + 0.02, 0);
-        // 玻璃罩
-        const glass = new THREE.Mesh(
-          new THREE.PlaneGeometry(W * 0.01, H * 0.01),
-          new THREE.MeshPhysicalMaterial({ transparent: true, opacity: 0.03, roughness: 0.05, metalness: 0 })
-        );
-        glass.position.z = 0.42;
-        scene.add(glass);
+        // 不放玻璃罩：透明面在角色前方（z=0.42 > 角色 0.36）會霧化身體下半部
 
         // 3D 釘子（InstancedMesh）
         const pinGeo = new THREE.CylinderGeometry(0.026, 0.026, 0.16, 10);
@@ -1243,7 +1237,7 @@ export default {
 
         // LED 燈條
         const ledGeo = new THREE.SphereGeometry(0.038, 10, 8);
-        const ledMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x00e5ff, emissiveIntensity: 1.6 });
+        const ledMat = new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x00e5ff, emissiveIntensity: 1.0 });
         const ledMesh = new THREE.InstancedMesh(ledGeo, ledMat, 44);
         let li = 0;
         for (let i = 0; i < 22; i++) {
@@ -1280,6 +1274,7 @@ export default {
           const [cMap, x] = mk(), [cBump, xb] = mk(), [cRough, xr] = mk();
           let seed = 1234567;
           const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+          x.fillStyle = base; x.fillRect(0, 0, N, N); // 不透明底，杜絕 alpha 半透明
           const grad = x.createLinearGradient(0, 0, 0, N);
           grad.addColorStop(0, light); grad.addColorStop(0.5, base); grad.addColorStop(1, dark);
           x.fillStyle = grad; x.fillRect(0, 0, N, N);
@@ -1317,7 +1312,7 @@ export default {
               x.fill();
               x.strokeStyle = "rgba(12,10,5,.5)"; x.lineWidth = 1.8; x.stroke();
               x.beginPath(); x.arc(cx - r * 0.25, y + r * 0.28, r * 0.45, 0.25 * Math.PI, 0.75 * Math.PI);
-              x.strokeStyle = "rgba(255,252,235,.20)"; x.lineWidth = 1.6; x.stroke();
+              x.strokeStyle = "rgba(255,252,235,.10)"; x.lineWidth = 1.6; x.stroke();
               xb.beginPath(); xb.arc(cx, y, r, 0.08 * Math.PI, 0.92 * Math.PI);
               xb.fillStyle = `rgba(255,255,255,${0.25 + rnd() * 0.3})`; xb.fill();
               xb.strokeStyle = "rgba(0,0,0,.85)"; xb.lineWidth = 2.4; xb.stroke();
@@ -1349,10 +1344,10 @@ export default {
             x.fillStyle = "rgba(0,0,0,.16)";
             x.beginPath(); x.arc(px, py, pr, 0, 7); x.fill();
           }
-          // 疤痕：淺色不規則細線（顏色+bump 凹溝）
+          // 疤痕：暗色不規則細線（淺色會在吻部形成白線）
           for (let i = 0; i < 6; i++) {
             const sx = rnd() * N, sy = rnd() * N, len = 60 + rnd() * 160, ang = rnd() * Math.PI;
-            for (const [ctx, style, lw] of [[x, "rgba(216,198,160,.5)", 2.6], [xb, "rgba(0,0,0,.7)", 3.4]]) {
+            for (const [ctx, style, lw] of [[x, "rgba(62,50,32,.5)", 2.2], [xb, "rgba(0,0,0,.7)", 3.4]]) {
               ctx.strokeStyle = style; ctx.lineWidth = lw; ctx.beginPath(); ctx.moveTo(sx, sy);
               ctx.quadraticCurveTo(sx + Math.cos(ang) * len * 0.5 + (rnd() - 0.5) * 34,
                                    sy + Math.sin(ang) * len * 0.5 + (rnd() - 0.5) * 34,
@@ -1425,7 +1420,7 @@ export default {
           const c = document.createElement("canvas"); c.width = 128; c.height = 256;
           const x = c.getContext("2d");
           const g = x.createLinearGradient(0, 0, 0, 256);
-          g.addColorStop(0, "#f4ead0"); g.addColorStop(0.55, "#e3d0a4"); g.addColorStop(1, "#a98f5e");
+          g.addColorStop(0, "#d9c69c"); g.addColorStop(0.55, "#c9b586"); g.addColorStop(1, "#8f7448");
           x.fillStyle = g; x.fillRect(0, 0, 128, 256);
           let seed = 13579;
           const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
@@ -1459,10 +1454,10 @@ export default {
           const grp = new THREE.Group();
           let skinMat;
           if (conf.metal) {
-            skinMat = new THREE.MeshStandardMaterial({ color: 0x9fb2c4, roughness: 0.32, metalness: 0.92 });
+            skinMat = new THREE.MeshStandardMaterial({ color: 0x9fb2c4, roughness: 0.32, metalness: 0.92, transparent: false, opacity: 1, depthWrite: true });
           } else if (conf.glassy) {
             skinMat = new THREE.MeshPhysicalMaterial({ color: 0x9fdcff, roughness: 0.05, metalness: 0,
-              transparent: true, opacity: 0.42, clearcoat: 1 });
+              transparent: true, opacity: 0.42, depthWrite: true, clearcoat: 1 });
           } else {
             // 濕潤皮膚：clearcoat 薄層 + roughness 貼圖控制濕區
             skinMat = new THREE.MeshPhysicalMaterial({
@@ -1480,16 +1475,20 @@ export default {
             transparent: false, opacity: 1, depthWrite: true,
             envMapIntensity: 0.18 });
           const mouthMat = new THREE.MeshPhysicalMaterial({ color: 0x38070d, roughness: 0.38,
+            transparent: false, opacity: 1, depthWrite: true,
             clearcoat: 0.8, clearcoatRoughness: 0.25, emissive: 0x120103, emissiveIntensity: 0.5 });
           const gumMat = new THREE.MeshPhysicalMaterial({ color: 0x4a0e16, roughness: 0.42,
+            transparent: false, opacity: 1, depthWrite: true,
             clearcoat: 0.7, clearcoatRoughness: 0.3 });
           const tongueMat = new THREE.MeshPhysicalMaterial({ color: 0x57121e, roughness: 0.28,
+            transparent: false, opacity: 1, depthWrite: true,
             clearcoat: 1, clearcoatRoughness: 0.18 });
           const toothMat = new THREE.MeshPhysicalMaterial({
-            color: conf.metal ? 0xd7e6f5 : 0xd8c9a3,
+            color: conf.metal ? 0xd7e6f5 : 0xc9b586,
             map: conf.metal ? null : toothTexture(),
-            roughness: 0.55, metalness: conf.metal ? 0.9 : 0, envMapIntensity: 0.15,
-            clearcoat: 0.25, clearcoatRoughness: 0.36 });
+            roughness: 0.65, metalness: conf.metal ? 0.9 : 0, envMapIntensity: 0.1,
+            transparent: false, opacity: 1, depthWrite: true,
+            clearcoat: 0.1, clearcoatRoughness: 0.5 });
           const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => {
             const m = new THREE.Mesh(geo, mat);
             m.position.set(x, y, z); m.scale.set(sx, sy, sz);
@@ -1555,10 +1554,13 @@ export default {
           const snoutZ = 0.34 * conf.snout;
           add(head, S(0.35, 0.013), skinMat, 0, 0.03, snoutZ, 0.74 * conf.headW, 0.74, 1.38 * conf.snout);
           add(head, S(0.25, 0.011), skinMat, 0, -0.01, snoutZ + 0.38 * conf.snout, 0.58 * conf.headW, 0.64, 1.32 * conf.snout);
-          add(head, S(0.20, 0.010), skinMat, 0, 0.26, snoutZ + 0.18, 0.48, 0.56, 2.05 * conf.snout); // 鼻樑隆起
-          add(head, S(0.13, 0.008), skinMat, 0, 0.30, snoutZ + 0.52 * conf.snout, 0.62, 0.5, 1.1); // 鼻端隆起
+          const noseSkinMat = skinMat.clone(); // 鼻樑同皮膚但幾乎無 clearcoat，避免稜線高光白線
+          if ("clearcoat" in noseSkinMat) { noseSkinMat.clearcoat = 0.04; noseSkinMat.clearcoatRoughness = 0.7; }
+          noseSkinMat.transparent = conf.glassy; noseSkinMat.depthWrite = true;
+          add(head, S(0.20, 0.010), noseSkinMat, 0, 0.26, snoutZ + 0.18, 0.48, 0.56, 2.05 * conf.snout); // 鼻樑隆起
+          add(head, S(0.13, 0.008), noseSkinMat, 0, 0.30, snoutZ + 0.52 * conf.snout, 0.62, 0.5, 1.1); // 鼻端隆起
           // 鼻孔：深陷暗色裂縫
-          const noseMat = new THREE.MeshStandardMaterial({ color: 0x0d0a06, roughness: 0.95 });
+          const noseMat = new THREE.MeshStandardMaterial({ color: 0x0d0a06, roughness: 0.95, transparent: false, depthWrite: true });
           const nostrilWings = [];
           for (const side of [-1, 1]) {
             const nostril = add(head, S(0.052), noseMat, side * 0.085, 0.16, snoutZ + 0.58 * conf.snout, 0.72, 0.5, 1.8);
@@ -1573,9 +1575,10 @@ export default {
           if (kind === "cat") add(head, S(0.055), tongueMat, 0, 0.10, snoutZ + 0.30, 1.25, 0.7, 0.7);
           // 眉脊 + 深陷眼窩 + 琥珀虹膜眼球 + 眼皮褶
           const eyeMat = new THREE.MeshPhysicalMaterial({ map: irisTexture(conf.eye), roughness: 0.05,
+            transparent: false, opacity: 1, depthWrite: true,
             clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5,
             emissive: conf.eye, emissiveIntensity: conf.metal ? 1.6 : 0.10 });
-          const socketMat = new THREE.MeshStandardMaterial({ color: 0x171208, roughness: 0.95 });
+          const socketMat = new THREE.MeshStandardMaterial({ color: 0x171208, roughness: 0.95, transparent: false, depthWrite: true });
           const eyelids = [];
           for (const side of [-1, 1]) {
             const brow = add(head, S(0.21, 0.010), skinMat, side * 0.32 * conf.headW, 0.38, 0.14, 1.08, 0.58, 1.55);
@@ -1685,7 +1688,7 @@ export default {
           } else if (conf.extras === "antenna") { // 機器人天線 + 耳盤 + 面罩縫
             add(head, new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), skinMat, 0, 0.72, -0.14);
             const tip = add(head, S(0.065),
-              new THREE.MeshStandardMaterial({ color: 0xff3355, emissive: 0xff2244, emissiveIntensity: 2 }),
+              new THREE.MeshStandardMaterial({ color: 0xff3355, emissive: 0xff2244, emissiveIntensity: 1.2 }),
               0, 0.97, -0.14);
             grp.userData.tip = tip;
             for (const side of [-1, 1]) {
@@ -1706,6 +1709,10 @@ export default {
           grp.rotation.y = -0.42; // 三分之四側面，更有立體感
           grp.scale.setScalar(conf.scale);
           grp.visible = false;
+          grp.traverse((o) => { // 角色最後繪製、不被透明物蓋住；材質強制寫深度
+            o.renderOrder = 10;
+            if (o.material) o.material.depthWrite = true;
+          });
           scene.add(grp);
           return grp;
         }
@@ -1759,7 +1766,7 @@ export default {
           composer.addPass(new RenderPass(scene, camera));
           const bloom = new UnrealBloomPass(
             new THREE.Vector2(machine.clientWidth || 480, (machine.clientWidth || 480) * H / W),
-            0.6, 0.5, 0.85);
+            0.45, 0.5, 0.9);
           composer.addPass(bloom);
           composer.addPass(new OutputPass());
           three.composer = composer;
@@ -1779,7 +1786,7 @@ export default {
       t.camera.lookAt(0, 0, 0);
       const fever = mode === "fever" || mode === "rush";
       t.ledMat.emissive.setHSL(fever ? (now / 900) % 1 : 0.52, 1, 0.55);
-      t.ledMat.emissiveIntensity = fever ? 2.6 : 1.3 + Math.sin(now / 700) * 0.5;
+      t.ledMat.emissiveIntensity = fever ? 1.6 : 0.85 + Math.sin(now / 700) * 0.15;
       t.rim.color.setHSL(fever ? (now / 700) % 1 : 0.52, 1, 0.6);
       t.rim2.color.setHSL(fever ? (now / 700 + 0.5) % 1 : 0.9, 1, 0.6);
       t.ornMesh.rotation.y = now / 480;
@@ -1832,7 +1839,7 @@ export default {
         grp.userData.eyeMat.emissiveIntensity =
           (kind === "robot" ? 1.6 : 0.10) + (excited ? 0.55 + Math.sin(now / 90) * 0.25 : 0);
         if (grp.userData.tip)
-          grp.userData.tip.material.emissiveIntensity = excited ? 3.2 : 1.4 + Math.sin(now / 300);
+          grp.userData.tip.material.emissiveIntensity = excited ? 1.8 : 1.0 + Math.sin(now / 300) * 0.3;
       }
       windmills.forEach((wm, i) => { t.wmMeshes[i].rotation.z = -wm.a; });
       t.ballPool.forEach((m, i) => {
@@ -1851,7 +1858,7 @@ export default {
       for (let i = confetti.length; i < 160; i++) t.confPos[i * 3 + 1] = -99;
       t.confGeo.attributes.position.needsUpdate = true;
       t.tex.needsUpdate = true;
-      if (t.bloom) t.bloom.strength = fever ? 1.15 : 0.6;
+      if (t.bloom) t.bloom.strength = fever ? 0.8 : 0.45;
       if (t.composer) t.composer.render();
       else t.renderer.render(t.scene, t.camera);
     }
