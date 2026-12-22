@@ -1847,16 +1847,16 @@ export default {
           const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
           const x = c.getContext("2d");
           let seed = 424242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-          x.fillStyle = "#f6f0e2"; x.fillRect(0, 0, N, N);
+          x.fillStyle = "#e7dbc2"; x.fillRect(0, 0, N, N);
           for (let i = 0; i < 60; i++) { // 奶油色柔斑
             const bx = rnd()*N, by = rnd()*N, br = 30+rnd()*110;
             const g = x.createRadialGradient(bx,by,0,bx,by,br);
-            g.addColorStop(0, `rgba(232,214,178,${0.12+rnd()*0.18})`); g.addColorStop(1, "rgba(232,214,178,0)");
+            g.addColorStop(0, `rgba(205,182,140,${0.20+rnd()*0.22})`); g.addColorStop(1, "rgba(205,182,140,0)");
             x.fillStyle = g; x.beginPath(); x.arc(bx,by,br,0,7); x.fill();
           }
           for (let i = 0; i < 26000; i++) { // 細毛絲
             const hx = rnd()*N, hy = rnd()*N, a = Math.PI/2 + (rnd()-0.5)*0.9, len = 4+rnd()*9;
-            x.strokeStyle = rnd()<0.5 ? "rgba(190,170,140,.28)" : "rgba(255,255,250,.5)";
+            x.strokeStyle = rnd()<0.5 ? "rgba(150,128,96,.38)" : "rgba(238,230,212,.45)";
             x.lineWidth = 0.8; x.beginPath(); x.moveTo(hx,hy);
             x.lineTo(hx+Math.cos(a)*len, hy+Math.sin(a)*len); x.stroke();
           }
@@ -1871,7 +1871,7 @@ export default {
           const x = c.getContext("2d");
           let seed = 777001; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
           const g = x.createLinearGradient(0,0,N,N);
-          g.addColorStop(0,"#c8d6e2"); g.addColorStop(0.5,"#9fb2c4"); g.addColorStop(1,"#7e93a8");
+          g.addColorStop(0,"#e6eef6"); g.addColorStop(0.5,"#c3d2e0"); g.addColorStop(1,"#a8bccd");
           x.fillStyle = g; x.fillRect(0,0,N,N);
           for (let i = 0; i < 5200; i++) { // 拉絲
             const y = rnd()*N;
@@ -1898,9 +1898,9 @@ export default {
                       snout: 1.48, headW: 0.94, teeth: 1.2, extras: "bumps", scale: 1.0 },
             dragon: { skin: ["#8e2f1e", "#4a1408", "#c05a30"], belly: 0xd8a860, eye: 0xff8a1a,
                       snout: 1.34, headW: 0.96, teeth: 1.12, extras: "horns", scale: 1.05 },
-            cat:    { skin: ["#f4ede0", "#d8cbb2", "#fffaf0"], belly: 0xf6e3c8, eye: 0xd88a16,
+            cat:    { skin: ["#f4ede0", "#d8cbb2", "#fffaf0"], belly: 0xe2cda6, eye: 0xd88a16,
                       snout: 0.42, headW: 1.16, teeth: 0.35, extras: "ears", fur: true, scale: 1 },
-            robot:  { skin: null, belly: 0x39424f, eye: 0x22d8ff,
+            robot:  { skin: null, belly: 0x66788c, eye: 0x22d8ff,
                       snout: 0.55, headW: 1.05, teeth: 0.6, extras: "antenna", metal: true, scale: 1 },
             bubble: { skin: null, belly: 0xbfeaff, eye: 0x123a55,
                       snout: 0.3, headW: 1.15, teeth: 0, extras: "bubbles", glassy: true, scale: 1 },
@@ -1908,23 +1908,25 @@ export default {
           const grp = new THREE.Group();
           let skinMat;
           if (conf.metal) {
-            skinMat = new THREE.MeshPhysicalMaterial({ map: brushedMetalTexture(), color: 0xdfe9f2,
-              roughness: 0.34, metalness: 0.9, envMapIntensity: 0.7,
+            skinMat = new THREE.MeshPhysicalMaterial({ map: brushedMetalTexture(), color: 0xffffff,
+              roughness: 0.26, metalness: 0.85, envMapIntensity: 1.35,
+              emissive: 0x16222e, emissiveIntensity: 0.5,
               clearcoat: 0.35, clearcoatRoughness: 0.3,
               transparent: false, opacity: 1, depthWrite: true });
           } else if (conf.glassy) {
-            skinMat = new THREE.MeshPhysicalMaterial({ color: 0xcfeeff, roughness: 0.03, metalness: 0,
-              transparent: true, opacity: 0.30, depthWrite: false, clearcoat: 1,
-              iridescence: 1, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 680],
-              envMapIntensity: 1.6, specularIntensity: 1.4 });
+            skinMat = new THREE.MeshPhysicalMaterial({ color: 0xa8dcf5, roughness: 0.06, metalness: 0,
+              transparent: true, opacity: 0.15, depthWrite: false, clearcoat: 0.7,
+              iridescence: 0.55, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 680],
+              envMapIntensity: 0.75, specularIntensity: 0.7 });
           } else {
             // 濕潤皮膚：clearcoat 薄層 + roughness 貼圖控制濕區
             skinMat = new THREE.MeshPhysicalMaterial({
               ...(conf.fur ? furTextures() : skinTextures(conf.skin[0], conf.skin[1], conf.skin[2], conf.stripe)),
               normalScale: new THREE.Vector2(0.9, 0.9), bumpScale: 0.25,
-              roughness: 0.95, metalness: 0, envMapIntensity: 0.2,
+              color: conf.fur ? 0xe6d8bc : 0xffffff,
+              roughness: 0.95, metalness: 0, envMapIntensity: conf.fur ? 0.08 : 0.2,
               transparent: false, opacity: 1, depthWrite: true,
-              clearcoat: 0.25, clearcoatRoughness: 0.46,
+              clearcoat: conf.fur ? 0.04 : 0.25, clearcoatRoughness: 0.46,
             });
           }
           const bellyMat = new THREE.MeshPhysicalMaterial({
@@ -1932,7 +1934,7 @@ export default {
             color: kind === "trex" ? 0xa8a58c : conf.belly, roughness: 0.85,
             metalness: conf.metal ? 0.8 : 0, clearcoat: conf.metal ? 0 : 0.18, clearcoatRoughness: 0.55,
             transparent: false, opacity: 1, depthWrite: true,
-            envMapIntensity: 0.18 });
+            envMapIntensity: conf.metal ? 0.95 : 0.18 });
           const mouthMat = new THREE.MeshPhysicalMaterial({ color: 0x38070d, roughness: 0.38,
             transparent: false, opacity: 1, depthWrite: true,
             clearcoat: 0.8, clearcoatRoughness: 0.25, emissive: 0x120103, emissiveIntensity: 0.5 });
@@ -2031,12 +2033,14 @@ export default {
             wingSide.userData.baseScale = wingSide.scale.clone();
             nostrilWings.push(wingSide);
           }
-          if (kind === "cat") add(head, S(0.055), tongueMat, 0, 0.10, snoutZ + 0.30, 1.25, 0.7, 0.7);
+          if (kind === "cat") add(head, S(0.062),
+              new THREE.MeshPhysicalMaterial({ color: 0xd84a68, roughness: 0.35, clearcoat: 0.7, transparent: false, depthWrite: true }),
+              0, 0.10, snoutZ + 0.30, 1.3, 0.72, 0.7); // 粉紅鼻子加深對比
           // 眉脊 + 深陷眼窩 + 琥珀虹膜眼球 + 眼皮褶
           const eyeMat = new THREE.MeshPhysicalMaterial({ map: irisTexture(conf.eye), roughness: 0.05,
             transparent: false, opacity: 1, depthWrite: true,
             clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5,
-            emissive: conf.eye, emissiveIntensity: conf.metal ? 1.6 : 0.10 });
+            emissive: conf.eye, emissiveIntensity: conf.metal ? 2.6 : 0.10 });
           const socketMat = new THREE.MeshStandardMaterial({ color: 0x171208, roughness: 0.95, transparent: false, depthWrite: true });
           const eyelids = [];
           for (const side of [-1, 1]) {
@@ -2044,6 +2048,8 @@ export default {
             brow.rotation.set(0.15, side * 0.25, -side * 0.38);
             add(head, S(0.115), socketMat, side * 0.33 * conf.headW, 0.235, 0.27, 1, 0.92, 0.62); // 眼窩凹陷
             const eyeball = add(head, S(0.082), eyeMat, side * 0.335 * conf.headW, 0.24, 0.315);
+            if (kind === "robot") eyeball.scale.setScalar(1.4); // 機器人大發光眼
+            if (kind === "cat") eyeball.scale.setScalar(1.18);
             eyeball.rotation.y = side * 0.55; // 虹膜朝外前方
             add(head, S(0.036), noseMat, side * 0.368 * conf.headW, 0.24, 0.378, 0.5, 1.3, 0.35); // 瞳孔
             const hl = add(head, S(0.018), new THREE.MeshBasicMaterial({ color: 0xffffff }),
@@ -2184,13 +2190,13 @@ export default {
             head.add(smoke);
             grp.userData.smoke = { points: smoke, pos: smokePos, seed: smokeSeed };
           } else if (conf.extras === "ears") { // 招財貓：白貓粉耳+紅項圈金鈴+招財手+小判+腮紅
-            const pinkMat = new THREE.MeshPhysicalMaterial({ color: 0xf4a7b9, roughness: 0.55,
+            const pinkMat = new THREE.MeshPhysicalMaterial({ color: 0xee8aa5, roughness: 0.55,
               clearcoat: 0.35, transparent: false, depthWrite: true });
             const redMat = new THREE.MeshPhysicalMaterial({ color: 0xc81e2e, roughness: 0.42,
               clearcoat: 0.6, clearcoatRoughness: 0.3, transparent: false, depthWrite: true });
             const goldMat = new THREE.MeshPhysicalMaterial({ color: 0xf2c230, roughness: 0.22,
               metalness: 1, envMapIntensity: 1.1, clearcoat: 0.4, transparent: false, depthWrite: true });
-            const patchMat = new THREE.MeshPhysicalMaterial({ color: 0xe08a3c, roughness: 0.8,
+            const patchMat = new THREE.MeshPhysicalMaterial({ color: 0xc96f24, roughness: 0.8,
               transparent: false, depthWrite: true }); // 橘斑（三花）
             for (const side of [-1, 1]) {
               const ear = add(head, new THREE.ConeGeometry(0.19, 0.40, 20), skinMat,
@@ -2205,7 +2211,7 @@ export default {
               blush.castShadow = false;
               for (let i = 0; i < 3; i++) {
                 const whisker = add(head, new THREE.CylinderGeometry(0.0045, 0.002, 0.46, 4),
-                  new THREE.MeshBasicMaterial({ color: 0xffffff }),
+                  new THREE.MeshBasicMaterial({ color: 0x7a6a52 }),
                   side * 0.44, -0.02 - i * 0.05, 0.34);
                 whisker.rotation.z = Math.PI / 2 + side * (0.14 - i * 0.15);
                 whisker.castShadow = false;
@@ -2231,23 +2237,46 @@ export default {
               add(paw, S(0.038), pinkMat, 0.12 + toe * 0.085, 0.80, 0.12, 1, 1.15, 0.5); // 小肉球
             grp.userData.paw = paw;
             // 左手抱小判金幣
-            const koban = add(grp, new THREE.CylinderGeometry(0.20, 0.20, 0.045, 28), goldMat, -0.48, -0.72, 0.22, 0.82, 1, 1.25);
+            const koban = add(grp, new THREE.CylinderGeometry(0.165, 0.165, 0.045, 28), goldMat, -0.60, -0.94, 0.16, 0.82, 1, 1.25); // 小判縮小下移外移，不擋口鼻
             koban.rotation.x = Math.PI / 2 - 0.35; koban.rotation.z = 0.2;
-            add(grp, S(0.14), skinMat, -0.44, -0.52, 0.16, 0.9, 1.1, 0.8); // 左手掌壓幣
+            add(grp, S(0.125), skinMat, -0.56, -0.76, 0.14, 0.9, 1.1, 0.8); // 左手掌壓幣
           } else if (conf.extras === "antenna") { // 機器人：深色玻璃面屏+大發光眼+耳盤+揚聲器+鉚釘
-            const darkMetal = new THREE.MeshPhysicalMaterial({ color: 0x2c3846, roughness: 0.38,
-              metalness: 0.85, envMapIntensity: 0.6, transparent: false, depthWrite: true });
-            const accentMat = new THREE.MeshPhysicalMaterial({ color: 0xff7a2a, roughness: 0.4,
-              metalness: 0.4, clearcoat: 0.6, transparent: false, depthWrite: true });
+            const darkMetal = new THREE.MeshPhysicalMaterial({ color: 0x4a5e72, roughness: 0.32,
+              metalness: 0.85, envMapIntensity: 1.0, transparent: false, depthWrite: true });
+            const accentMat = new THREE.MeshPhysicalMaterial({ color: 0xff8a3a, roughness: 0.35,
+              metalness: 0.4, clearcoat: 0.6, emissive: 0x903c00, emissiveIntensity: 0.55,
+              transparent: false, depthWrite: true });
             // 面屏：深色玻璃罩住眼部區域（眼睛在其前方發光）
             const screen = add(head, S(0.42), new THREE.MeshPhysicalMaterial({
-              color: 0x0a1622, roughness: 0.08, metalness: 0.2, clearcoat: 1,
+              color: 0x04101c, roughness: 0.08, metalness: 0.2, clearcoat: 1,
               clearcoatRoughness: 0.06, envMapIntensity: 1.2, transparent: false, depthWrite: true }),
               0, 0.20, 0.16, 1.02, 0.78, 0.72);
             screen.castShadow = false;
             // 面屏邊框
             const frame = add(head, new THREE.TorusGeometry(0.40, 0.028, 10, 40), accentMat, 0, 0.20, 0.34, 1.05, 0.80, 1);
             frame.castShadow = false;
+            // 面屏前大發光眼盤（辨識度主角）
+            for (const side of [-1, 1]) {
+              const glowEye = add(head, S(0.105),
+                new THREE.MeshStandardMaterial({ color: 0xbdf3ff, emissive: 0x22d8ff, emissiveIntensity: 2.4 }),
+                side * 0.20, 0.24, 0.46, 1, 1.25, 0.45);
+              glowEye.castShadow = false;
+              const pupilDot = add(head, S(0.038),
+                new THREE.MeshBasicMaterial({ color: 0x06303f }), side * 0.20, 0.24, 0.51, 1, 1.3, 0.4);
+              pupilDot.castShadow = false;
+            }
+            // 頭後青色輪廓光環 + 肩部光條（勾邊）
+            const halo = add(head, new THREE.TorusGeometry(0.62, 0.022, 8, 48),
+              new THREE.MeshBasicMaterial({ color: 0x35d6f5, transparent: true, opacity: 0.75, depthWrite: false }),
+              0, 0.16, -0.42);
+            halo.castShadow = false;
+            for (const side of [-1, 1]) {
+              const strip = add(grp, new THREE.TorusGeometry(0.30, 0.020, 8, 32, Math.PI * 0.8),
+                new THREE.MeshBasicMaterial({ color: 0x35d6f5, transparent: true, opacity: 0.8, depthWrite: false }),
+                side * 0.52, -0.92, -0.30);
+              strip.rotation.set(0.4, side * 0.5, side > 0 ? -0.4 : Math.PI + 0.4);
+              strip.castShadow = false;
+            }
             // 天線：底座+桿+紅燈（閃爍沿用 tip 邏輯）
             add(head, new THREE.CylinderGeometry(0.09, 0.12, 0.09, 18), darkMetal, 0, 0.60, -0.14);
             add(head, new THREE.CylinderGeometry(0.018, 0.018, 0.40, 8), darkMetal, 0, 0.82, -0.14);
@@ -2293,25 +2322,42 @@ export default {
             // 虹彩反光弧（彩色細環，模擬薄膜干涉色帶）
             const rainbow = [0xff6b9d, 0xffb84d, 0xfff06b, 0x6bff9d, 0x6bd8ff, 0xb46bff];
             rainbow.forEach((col, i) => {
-              const arc = add(grp, new THREE.TorusGeometry(0.72 - i * 0.035, 0.012, 8, 48, Math.PI * 0.85),
-                new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.5, depthWrite: false }),
+              const arc = add(grp, new THREE.TorusGeometry(0.72 - i * 0.035, 0.008, 8, 48, Math.PI * 0.85),
+                new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.26, depthWrite: false }),
                 0, 0.18, 0.10 + i * 0.012);
               arc.rotation.z = Math.PI * 0.55; arc.castShadow = false;
             });
             // 高光點
-            const sparkle = add(grp, S(0.07), new THREE.MeshBasicMaterial({
-              color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false }), -0.34, 0.58, 0.62, 1, 1.6, 0.4);
+            const sparkle = add(grp, S(0.045), new THREE.MeshBasicMaterial({
+              color: 0xffffff, transparent: true, opacity: 0.45, depthWrite: false }), -0.34, 0.58, 0.62, 1, 1.6, 0.4);
             sparkle.rotation.z = 0.6; sparkle.castShadow = false;
             // 內部金色星星（八面體拉長）+ 小精靈光球
             const starMat = new THREE.MeshPhysicalMaterial({ color: 0xffd94d, roughness: 0.2,
-              metalness: 0.6, emissive: 0xcc8f10, emissiveIntensity: 0.7, transparent: false, depthWrite: true });
-            const star = add(grp, new THREE.OctahedronGeometry(0.17), starMat, 0.30, -0.28, 0.42, 0.55, 1.5, 0.55);
+              metalness: 0.6, emissive: 0xdd9d10, emissiveIntensity: 1.15, transparent: false, depthWrite: true });
+            const star = add(grp, new THREE.OctahedronGeometry(0.23), starMat, 0.34, -0.30, 0.44, 0.55, 1.5, 0.55);
             star.castShadow = false;
             grp.userData.star = star;
-            const fairy = add(grp, S(0.085), new THREE.MeshBasicMaterial({
-              color: 0xfff2b8, transparent: true, opacity: 0.95, depthWrite: false }), -0.32, -0.20, 0.40);
+            const fairy = add(grp, S(0.115), new THREE.MeshBasicMaterial({
+              color: 0xffe98a, transparent: true, opacity: 1, depthWrite: false }), -0.36, -0.22, 0.42);
             fairy.castShadow = false;
             grp.userData.fairy = fairy;
+            // 清楚的臉：大眼+高光+腮紅+微笑嘴，貼在泡泡前表面
+            const faceEyeMat = new THREE.MeshPhysicalMaterial({ color: 0x14324a, roughness: 0.12,
+              clearcoat: 1, transparent: false, depthWrite: true });
+            for (const side of [-1, 1]) {
+              const fe = add(grp, S(0.085), faceEyeMat, side * 0.24, 0.34, 0.74, 0.82, 1.25, 0.45);
+              fe.castShadow = false;
+              const fh = add(grp, S(0.028), new THREE.MeshBasicMaterial({ color: 0xffffff }),
+                side * 0.24 - 0.025, 0.40, 0.79);
+              fh.castShadow = false;
+              const fb = add(grp, S(0.095), new THREE.MeshBasicMaterial({
+                color: 0xff9db4, transparent: true, opacity: 0.75, depthWrite: false }),
+                side * 0.42, 0.12, 0.66, 1, 0.62, 0.35);
+              fb.castShadow = false;
+            }
+            const smile = add(grp, new THREE.TorusGeometry(0.11, 0.020, 8, 24, Math.PI * 0.85),
+              new THREE.MeshBasicMaterial({ color: 0x8a3a4a }), 0, 0.14, 0.78);
+            smile.rotation.z = Math.PI * 1.07; smile.castShadow = false;
             // 環繞小泡泡（軌道群組旋轉漂浮）
             for (let i = 0; i < 11; i++) {
               const r = 0.06 + Math.random() * 0.12;
@@ -2322,7 +2368,7 @@ export default {
                 Math.sin(a) * 0.55);
               b.castShadow = false;
               const hl2 = add(b, S(r * 0.32), new THREE.MeshBasicMaterial({
-                color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false }),
+                color: 0xffffff, transparent: true, opacity: 0.4, depthWrite: false }),
                 -r * 0.4, r * 0.45, r * 0.8);
               hl2.castShadow = false;
             }
@@ -2330,7 +2376,8 @@ export default {
           grp.userData = { ...grp.userData, head, jaw, eyeMat, kind, eyelids, nostrilWings, neckFolds, baseScale: conf.scale * 0.75 };
           const [px, py] = to3D(W / 2, LCD.y + 50); // 縮小上移，避開下方滾輪數字
           grp.position.set(px, py, 0.36);
-          grp.rotation.y = -0.42; // 三分之四側面，更有立體感
+          grp.userData.baseRotY = { robot: -0.12, bubble: -0.08, cat: -0.24 }[kind] ?? -0.42;
+          grp.rotation.y = grp.userData.baseRotY;
           grp.scale.setScalar(conf.scale * 0.75);
           grp.visible = false;
           // 裁切平面：角色身體不得垂到滾輪窗格（LCD.y+119）以下，數字永遠完整可見
@@ -2499,7 +2546,7 @@ export default {
         grp.userData.jaw.rotation.x = t.jawOpen;
         const [, baseY] = to3D(W / 2, LCD.y + 50);
         grp.position.y = baseY + Math.sin(now / 380) * 0.035;
-        grp.rotation.y = -0.42 + Math.sin(now / 1500) * 0.16;
+        grp.rotation.y = (grp.userData.baseRotY ?? -0.42) + Math.sin(now / 1500) * 0.16;
         grp.rotation.x = roaring ? 0.22 + Math.sin(now / 70) * 0.05 : Math.sin(now / 900) * 0.03;
         // 咆哮時頭往鏡頭前衝
         grp.position.z = 0.36 + (roaring ? 0.20 + Math.sin(now / 85) * 0.05 : 0);
@@ -2539,7 +2586,7 @@ export default {
           const ud2 = grp.userData;
           if (ud2.paw) ud2.paw.rotation.z = -0.15 + Math.sin(now / (excited ? 160 : 320)) * 0.38;
           if (ud2.orbit) { ud2.orbit.rotation.y = now / 2600; ud2.orbit.position.y = Math.sin(now / 700) * 0.05; }
-          if (ud2.star) { ud2.star.rotation.y = now / 500; ud2.star.position.y = -0.28 + Math.sin(now / 600) * 0.05; }
+          if (ud2.star) { ud2.star.rotation.y = now / 500; ud2.star.position.y = -0.30 + Math.sin(now / 600) * 0.05; }
           if (ud2.fairy) ud2.fairy.position.y = -0.20 + Math.sin(now / 480 + 2) * 0.07;
           if (ud2.smoke) {
             const { pos, seed } = ud2.smoke;
