@@ -1,15 +1,16 @@
 // 點擊速度（Three.js 版）：3D 大按鈕壓下回彈+粒子，10 秒 CPS。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 export default {
   mount(root, ctx) {
     let best = ctx.storage.get("best", 0);
     root.innerHTML = `
-      <div class="toolbar"><span class="counter">次數 <strong id="n">0</strong></span>
-      <span class="counter">時間 <strong id="t">10.0</strong></span>
-      <span class="counter">最佳 CPS <strong id="best">${best}</strong></span></div>
+      <div class="toolbar"><span class="counter">${t("clickspeed.count")} <strong id="n">0</strong></span>
+      <span class="counter">${t("common.time")} <strong id="t">10.0</strong></span>
+      <span class="counter">${t("clickspeed.bestCps")} <strong id="best">${best}</strong></span></div>
       <div id="stage"></div>
-      <p class="hint" id="msg">點一下 3D 按鈕開始計時，10 秒狂點！</p>`;
+      <p class="hint" id="msg">${t("clickspeed.hint")}</p>`;
     const nEl = root.querySelector("#n"), tEl = root.querySelector("#t"),
       bestEl = root.querySelector("#best"), msg = root.querySelector("#msg");
     let n = 0, endAt = 0, raf = null, state = "idle";
@@ -22,14 +23,14 @@ export default {
       state = "done"; const cps = +(n / 10).toFixed(1);
       ctx.audio.play("ding");
       let note = "";
-      if (cps > best) { best = cps; ctx.storage.set("best", best); bestEl.textContent = best; note = "，新紀錄！"; }
-      msg.textContent = `${n} 次，${cps} CPS${note}　點一下再來`;
+      if (cps > best) { best = cps; ctx.storage.set("best", best); bestEl.textContent = best; note = t("common.newRecord"); }
+      msg.textContent = t("clickspeed.result", { n, cps, note });
     }
     function click() {
       if (state !== "running") {
         state = "running"; n = 0; endAt = performance.now() + 10000;
         raf = requestAnimationFrame(frame);
-        msg.textContent = "狂點！";
+        msg.textContent = t("clickspeed.go");
       }
       n++; nEl.textContent = n; press = 1;
       ctx.audio.play("key");
@@ -48,7 +49,7 @@ export default {
 
     createStage(root.querySelector("#stage"), { height: 480 }).then((s) => {
       if (disposed) { s && s.dispose(); return; }
-      if (!s) { msg.textContent = "3D 載入失敗，請檢查網路後重新整理。"; return; }
+      if (!s) { msg.textContent = t("site.3dFail"); return; }
       stage = s;
       const { THREE, scene } = s;
       const base = new THREE.Mesh(
@@ -62,7 +63,7 @@ export default {
       button.position.y = -1.25; button.castShadow = true; scene.add(button);
       const cap = new THREE.Mesh(new THREE.SphereGeometry(1.95, 48, 24), btnMat);
       cap.scale.y = 0.32; cap.position.y = -0.83; cap.castShadow = true; scene.add(cap);
-      const label = s.textSprite("點！", { size: 84, color: "#ffffff", shadow: "#ff2ea6", w: 1.7 });
+      const label = s.textSprite(t("clickspeed.tap"), { size: 84, color: "#ffffff", shadow: "#ff2ea6", w: 1.7 });
       label.position.set(0, 1.15, 0.6); scene.add(label);
       const ring = new THREE.Mesh(
         new THREE.TorusGeometry(2.75, 0.06, 12, 72),

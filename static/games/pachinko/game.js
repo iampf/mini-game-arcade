@@ -40,11 +40,120 @@ const BOTS = [
   { name: "新手小啵", balls: 180, best: 150, fever: 1 },
 ];
 
+
+/* ---------- i18n（繁中 / 日文 / 英文） ----------
+   語言由外殼寫入 localStorage "arcade:lang"（zh/ja/en，預設 zh），
+   切換語言後重載頁面生效。 */
+const LANG = (() => {
+  try {
+    const v = localStorage.getItem("arcade:lang");
+    return ["zh", "ja", "en"].includes(v) ? v : "zh";
+  } catch (e) { return "zh"; }
+})();
+const I18N = {
+  zh: {
+    guest: "訪客", balls: "鋼珠", best: "最高分", rank: "🏆 排行榜", refill: "補充鋼珠",
+    account: "切換帳號 / 登出", theme: "主題背景", upload: "上傳背景照片", dark: "背景暗度",
+    blur: "模糊度", character: "中間角色", mute: "靜音", speed: "發射速度", power: "力道",
+    speedTitle: "拖曳旋轉或滾輪調整發射速度", powerTitle: "拖曳旋轉或滾輪調整力道",
+    dialHint: "全自動發射（右側出珠）・速度轉到 0 暫停・通常力道瞄準啟動口，Fever 轉滿全力走左通道",
+    loginTitle: "🎰 柏青哥登入", username: "帳號名稱", password: "密碼",
+    loginBtn: "登入 / 註冊", authHint: "新帳號自動註冊並送 100 顆鋼珠；存檔保存在這台裝置。",
+    guestBtn: "先以訪客玩", rankTitle: "🏆 排行榜", tabBalls: "目前鋼珠數",
+    tabBest: "歷史最高分", tabFever: "最大連莊數", reset: "清除示範資料 / 重置本機榜單",
+    themeCyber: "賽博龐克霓虹", themeShowa: "經典日式昭和", themeCosmic: "宇宙星空", themeCustom: "自訂上傳",
+    charTrex: "🦖 咆哮暴龍", charDragon: "🐉 火龍", charCat: "🐱 招財貓", charRobot: "🤖 機器人", charBubble: "🫧 泡泡",
+    wrongPassword: "密碼不正確", stillBalls: "還有鋼珠，先打完再補", relief: "救濟金 +100 顆",
+    guestYou: "訪客（你）", myRank: "你的目前排名：第 {0} 名（{1}）",
+    confirmReset: "確定清除本機所有帳號存檔與榜單？",
+    lcdAim: "通常發射瞄準啟動口！", modeNormal: "通常時・通常發射",
+    modeFever: "大當中・全力！ {0}R", modeRush: "RUSH 剩 {0} 次・全力", modeJitan: "時短 剩 {0} 次・全力",
+    noBalls: "沒鋼珠了，按補充鋼珠", reach: "聽牌了！", drawing: "抽選中…",
+    jackpotMsg: "大獎！{0}{0}{0} 全力發射！", jackpotFlash: "🎉 大當 {0}{0}{0}！力道轉滿全力！",
+    keepFull: "繼續全力發射！", backNormal: "回到通常時…通常發射",
+    backNormalFlash: "回到通常時，力道調回通常",
+    rushMsg: "進入 RUSH！繼續全力發射", rushFlash: "🔥 RUSH！本次大當共 +{0} 顆",
+    jitanMsg: "進入時短！全力發射", jitanFlash: "時短！本次大當共 +{0} 顆",
+    round: "第 {0} 回合", tulip: "鬱金香",
+    roarTrex: "吼——！", roarDragon: "嗷——！", roarCat: "喵！", roarRobot: "嗶嗶！",
+    boardTitle: "柏青哥 PACHINKO", feverFull: "◀ Fever 全力", normalShot: "通常發射 ▶",
+    hold: "保留", heso: "啟動口", attacker: "大入賞口", out: "回收口", feverMode: "大獎模式",
+    full: "全力", normal: "通常", paused: "暫停", perSec: "{0} 顆/秒",
+    botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
+  },
+  ja: {
+    guest: "ゲスト", balls: "持ち玉", best: "最高得点", rank: "🏆 ランキング", refill: "玉を補充",
+    account: "アカウント切替 / ログアウト", theme: "背景テーマ", upload: "背景写真をアップロード", dark: "背景の暗さ",
+    blur: "ぼかし", character: "中央キャラ", mute: "ミュート", speed: "発射速度", power: "打ち出しの強さ",
+    speedTitle: "ドラッグ回転またはホイールで発射速度を調整", powerTitle: "ドラッグ回転またはホイールで強さを調整",
+    dialHint: "全自動発射（右側から発射）・速度0で一時停止・通常はヘソ狙い、FeverはMAXで左ルート",
+    loginTitle: "🎰 パチンコ ログイン", username: "アカウント名", password: "パスワード",
+    loginBtn: "ログイン / 新規登録", authHint: "新規アカウントは自動登録され、玉100個プレゼント。セーブはこの端末に保存されます。",
+    guestBtn: "ゲストで遊ぶ", rankTitle: "🏆 ランキング", tabBalls: "現在の持ち玉",
+    tabBest: "最高得点", tabFever: "最大連チャン", reset: "ローカルランキングをリセット",
+    themeCyber: "サイバーパンク・ネオン", themeShowa: "昭和レトロ", themeCosmic: "宇宙", themeCustom: "カスタム",
+    charTrex: "🦖 咆哮ティラノ", charDragon: "🐉 火龍", charCat: "🐱 招き猫", charRobot: "🤖 ロボット", charBubble: "🫧 シャボン玉",
+    wrongPassword: "パスワードが違います", stillBalls: "まだ玉があります。打ち切ってから補充してください", relief: "救済玉 +100個",
+    guestYou: "ゲスト（あなた）", myRank: "あなたの順位：{0}位（{1}）",
+    confirmReset: "ローカルのアカウントとランキングをすべて消去しますか？",
+    lcdAim: "通常打ちでヘソを狙え！", modeNormal: "通常時・通常打ち",
+    modeFever: "大当たり中・MAX打ち！ {0}R", modeRush: "RUSH 残り{0}回・MAX打ち", modeJitan: "時短 残り{0}回・MAX打ち",
+    noBalls: "玉がありません。玉を補充してください", reach: "リーチ！", drawing: "抽選中…",
+    jackpotMsg: "大当たり！{0}{0}{0} MAX打ち！", jackpotFlash: "🎉 大当たり {0}{0}{0}！ハンドルMAX！",
+    keepFull: "MAX打ち継続！", backNormal: "通常時へ…通常打ち",
+    backNormalFlash: "通常時へ戻りました。強さを通常に",
+    rushMsg: "RUSH突入！MAX打ち継続", rushFlash: "🔥 RUSH！今回の大当たり合計 +{0}個",
+    jitanMsg: "時短突入！MAX打ち", jitanFlash: "時短！今回の大当たり合計 +{0}個",
+    round: "第{0}ラウンド", tulip: "チューリップ",
+    roarTrex: "ガオー！", roarDragon: "グオォ！", roarCat: "ニャー！", roarRobot: "ピピッ！",
+    boardTitle: "パチンコ PACHINKO", feverFull: "◀ Fever MAX", normalShot: "通常打ち ▶",
+    hold: "保留", heso: "ヘソ", attacker: "アタッカー", out: "アウト", feverMode: "大当たりモード",
+    full: "MAX", normal: "通常", paused: "一時停止", perSec: "{0}個/秒",
+    botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
+  },
+  en: {
+    guest: "Guest", balls: "Balls", best: "Best", rank: "🏆 Leaderboard", refill: "Refill balls",
+    account: "Switch account / Log out", theme: "Theme", upload: "Upload background photo", dark: "Background darkness",
+    blur: "Blur", character: "Center character", mute: "Mute", speed: "Fire rate", power: "Power",
+    speedTitle: "Drag to rotate or scroll to adjust fire rate", powerTitle: "Drag to rotate or scroll to adjust power",
+    dialHint: "Fully automatic fire (right-side launch) · rate 0 pauses · normal power aims at the start pocket, Fever = full power down the left lane",
+    loginTitle: "🎰 Pachinko Login", username: "Username", password: "Password",
+    loginBtn: "Log in / Register", authHint: "New accounts are created automatically with 100 free balls. Saves stay on this device.",
+    guestBtn: "Play as guest", rankTitle: "🏆 Leaderboard", tabBalls: "Current balls",
+    tabBest: "Best score", tabFever: "Max jackpot chain", reset: "Clear demo data / reset local board",
+    themeCyber: "Cyberpunk Neon", themeShowa: "Classic Showa", themeCosmic: "Cosmic Space", themeCustom: "Custom upload",
+    charTrex: "🦖 Roaring T-Rex", charDragon: "🐉 Fire Dragon", charCat: "🐱 Lucky Cat", charRobot: "🤖 Robot", charBubble: "🫧 Bubble",
+    wrongPassword: "Incorrect password", stillBalls: "You still have balls — use them up first", relief: "Relief +100 balls",
+    guestYou: "Guest (you)", myRank: "Your rank: #{0} ({1})",
+    confirmReset: "Delete all local accounts and leaderboard data?",
+    lcdAim: "Aim for the start pocket!", modeNormal: "Normal · normal shot",
+    modeFever: "JACKPOT · FULL POWER! {0}R", modeRush: "RUSH {0} spins left · FULL", modeJitan: "Time-saver {0} left · FULL",
+    noBalls: "Out of balls — hit Refill", reach: "REACH!", drawing: "Drawing…",
+    jackpotMsg: "JACKPOT! {0}{0}{0} FULL POWER!", jackpotFlash: "🎉 JACKPOT {0}{0}{0}! Crank the power!",
+    keepFull: "Keep firing full power!", backNormal: "Back to normal… normal shot",
+    backNormalFlash: "Back to normal — ease the power down",
+    rushMsg: "RUSH! Keep full power", rushFlash: "🔥 RUSH! Jackpot total +{0} balls",
+    jitanMsg: "Time-saver! Full power", jitanFlash: "Time-saver! Jackpot total +{0} balls",
+    round: "Round {0}", tulip: "Tulip",
+    roarTrex: "ROAR!", roarDragon: "GRAAAH!", roarCat: "Meow!", roarRobot: "Beep beep!",
+    boardTitle: "PACHINKO", feverFull: "◀ Fever FULL", normalShot: "Normal shot ▶",
+    hold: "Hold", heso: "START", attacker: "ATTACKER", out: "OUT", feverMode: "JACKPOT MODE",
+    full: "FULL", normal: "Normal", paused: "Paused", perSec: "{0}/sec",
+    botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
+  },
+};
+const T = I18N[LANG];
+const t = (key, ...args) => {
+  let str = T[key] ?? I18N.zh[key] ?? key;
+  args.forEach((v, i) => { str = str.split("{" + i + "}").join(v); });
+  return str;
+};
+
 const THEMES = {
-  cyber: { label: "賽博龐克霓虹", bg: ["#0b0620", "#1b0f3a", "#0a1a33"], neon: "#00f5ff", neon2: "#ff2ea6", pin: "#9be7ff", ball: "#e8fbff", accent: "#ffe74c" },
-  showa: { label: "經典日式昭和", bg: ["#2b1408", "#4a2410", "#1d0d05"], neon: "#ffb347", neon2: "#ff5a3c", pin: "#ffd9a0", ball: "#fff3d6", accent: "#ffcf5c" },
-  cosmic: { label: "宇宙星空", bg: ["#020617", "#0b1030", "#160b2e"], neon: "#8b7bff", neon2: "#3ee6c4", pin: "#cfd8ff", ball: "#ffffff", accent: "#ffd166" },
-  custom: { label: "自訂上傳", bg: ["#101418", "#1a2129", "#0c0f13"], neon: "#4aa8c7", neon2: "#ffb347", pin: "#e6f2f8", ball: "#ffffff", accent: "#ffe74c" },
+  cyber: { labelKey: "themeCyber", bg: ["#0b0620", "#1b0f3a", "#0a1a33"], neon: "#00f5ff", neon2: "#ff2ea6", pin: "#9be7ff", ball: "#e8fbff", accent: "#ffe74c" },
+  showa: { labelKey: "themeShowa", bg: ["#2b1408", "#4a2410", "#1d0d05"], neon: "#ffb347", neon2: "#ff5a3c", pin: "#ffd9a0", ball: "#fff3d6", accent: "#ffcf5c" },
+  cosmic: { labelKey: "themeCosmic", bg: ["#020617", "#0b1030", "#160b2e"], neon: "#8b7bff", neon2: "#3ee6c4", pin: "#cfd8ff", ball: "#ffffff", accent: "#ffd166" },
+  custom: { labelKey: "themeCustom", bg: ["#101418", "#1a2129", "#0c0f13"], neon: "#4aa8c7", neon2: "#ffb347", pin: "#e6f2f8", ball: "#ffffff", accent: "#ffe74c" },
 };
 
 export default {
@@ -54,14 +163,14 @@ export default {
       <div class="pk-main">
         <div class="pk-machine" id="pk-machine">
       <div class="pk-hud">
-        <span class="pk-player">👤 <b id="pk-name">訪客</b></span>
-        <span class="pk-stat">鋼珠 <b id="pk-balls">100</b></span>
-        <span class="pk-stat">最高分 <b id="pk-best">0</b></span>
-        <span class="pk-stat" id="pk-fever-state">通常時・通常發射</span>
+        <span class="pk-player">👤 <b id="pk-name">${t("guest")}</b></span>
+        <span class="pk-stat">${t("balls")} <b id="pk-balls">100</b></span>
+        <span class="pk-stat">${t("best")} <b id="pk-best">0</b></span>
+        <span class="pk-stat" id="pk-fever-state">${t("modeNormal")}</span>
         <span class="pk-actions">
-          <button id="pk-rank-btn">🏆 排行榜</button>
-          <button id="pk-refill">補充鋼珠</button>
-          <button id="pk-account-btn">切換帳號 / 登出</button>
+          <button id="pk-rank-btn">${t("rank")}</button>
+          <button id="pk-refill">${t("refill")}</button>
+          <button id="pk-account-btn">${t("account")}</button>
         </span>
       </div>
 
@@ -70,73 +179,73 @@ export default {
           <div class="pk-banner" id="pk-banner" hidden>FEVER!</div>
           </div>
         <aside class="pk-side pk-console">
-          <label>主題背景
+          <label>${t("theme")}
             <select id="pk-theme">
-              ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${v.label}</option>`).join("")}
+              ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
             </select>
           </label>
           <div id="pk-custom-box" hidden>
-            <label>上傳背景照片<input type="file" id="pk-upload" accept="image/*"></label>
-            <label>背景暗度<input type="range" id="pk-dark" min="0" max="90" value="55"></label>
-            <label>模糊度<input type="range" id="pk-blur" min="0" max="12" value="2"></label>
+            <label>${t("upload")}<input type="file" id="pk-upload" accept="image/*"></label>
+            <label>${t("dark")}<input type="range" id="pk-dark" min="0" max="90" value="55"></label>
+            <label>${t("blur")}<input type="range" id="pk-blur" min="0" max="12" value="2"></label>
           </div>
-          <label>中間角色
+          <label>${t("character")}
             <select id="pk-character">
-              <option value="trex">🦖 咆哮暴龍</option>
-              <option value="dragon">🐉 火龍</option>
-              <option value="cat">🐱 招財貓</option>
-              <option value="robot">🤖 機器人</option>
-              <option value="bubble">🫧 泡泡</option>
+              <option value="trex">${t("charTrex")}</option>
+              <option value="dragon">${t("charDragon")}</option>
+              <option value="cat">${t("charCat")}</option>
+              <option value="robot">${t("charRobot")}</option>
+              <option value="bubble">${t("charBubble")}</option>
             </select>
           </label>
-          <label class="pk-row"><input type="checkbox" id="pk-mute"> 靜音</label>
+          <label class="pk-row"><input type="checkbox" id="pk-mute"> ${t("mute")}</label>
           <div class="pk-dials">
             <div class="pk-dial">
-              <div class="pk-knob" id="pk-speed-knob" title="拖曳旋轉或滾輪調整發射速度">
+              <div class="pk-knob" id="pk-speed-knob" title="${t("speedTitle")}">
                 <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
               </div>
-              <div class="pk-dial-label">發射速度</div>
-              <div class="pk-dial-value" id="pk-speed-value">1.6 顆/秒</div>
+              <div class="pk-dial-label">${t("speed")}</div>
+              <div class="pk-dial-value" id="pk-speed-value">${t("perSec", "1.6")}</div>
             </div>
             <div class="pk-dial">
-              <div class="pk-knob" id="pk-power-knob" title="拖曳旋轉或滾輪調整力道">
+              <div class="pk-knob" id="pk-power-knob" title="${t("powerTitle")}">
                 <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
               </div>
-              <div class="pk-dial-label">力道</div>
+              <div class="pk-dial-label">${t("power")}</div>
               <div class="pk-dial-value" id="pk-power-value">42%</div>
             </div>
           </div>
-          <div class="pk-dial-hint">全自動發射（右側出珠）・速度轉到 0 暫停・通常力道瞄準啟動口，Fever 轉滿全力走左通道</div>
+          <div class="pk-dial-hint">${t("dialHint")}</div>
         </aside>
         </div>
       </div>
 
       <div class="pk-modal" id="pk-auth" hidden>
         <div class="pk-box">
-          <h3>🎰 柏青哥登入</h3>
+          <h3>${t("loginTitle")}</h3>
           <form id="pk-auth-form">
-            <label>帳號名稱<input name="username" required maxlength="20" autocomplete="username"></label>
-            <label>密碼<input name="password" type="password" required minlength="4" autocomplete="current-password"></label>
+            <label>${t("username")}<input name="username" required maxlength="20" autocomplete="username"></label>
+            <label>${t("password")}<input name="password" type="password" required minlength="4" autocomplete="current-password"></label>
             <p class="pk-error" id="pk-auth-error"></p>
-            <button class="pk-primary" type="submit">登入 / 註冊</button>
+            <button class="pk-primary" type="submit">${t("loginBtn")}</button>
           </form>
-          <p class="hint">新帳號自動註冊並送 100 顆鋼珠；存檔保存在這台裝置。</p>
-          <button id="pk-guest">先以訪客玩</button>
+          <p class="hint">${t("authHint")}</p>
+          <button id="pk-guest">${t("guestBtn")}</button>
         </div>
       </div>
 
       <div class="pk-modal" id="pk-rank" hidden>
         <div class="pk-box pk-rank-box">
           <button class="pk-close" id="pk-rank-close">✕</button>
-          <h3>🏆 排行榜</h3>
+          <h3>${t("rankTitle")}</h3>
           <div class="pk-tabs">
-            <button data-tab="balls" class="active">目前鋼珠數</button>
-            <button data-tab="best">歷史最高分</button>
-            <button data-tab="fever">最大連莊數</button>
+            <button data-tab="balls" class="active">${t("tabBalls")}</button>
+            <button data-tab="best">${t("tabBest")}</button>
+            <button data-tab="fever">${t("tabFever")}</button>
           </div>
           <ol class="pk-rank-list" id="pk-rank-list"></ol>
           <p class="pk-my-rank" id="pk-my-rank"></p>
-          <button id="pk-reset-board" class="pk-danger">清除示範資料 / 重置本機榜單</button>
+          <button id="pk-reset-board" class="pk-danger">${t("reset")}</button>
         </div>
       </div>
     </div>`;
@@ -160,7 +269,7 @@ export default {
       DB.save(db);
     }
     function applyMe() {
-      $("pk-name").textContent = me ? me.name : "訪客";
+      $("pk-name").textContent = me && !me.guest ? me.name : t("guest");
       $("pk-balls").textContent = me ? me.balls : 0;
       $("pk-best").textContent = me ? me.best : 0;
       $("pk-theme").value = me ? me.theme : "cyber";
@@ -171,7 +280,7 @@ export default {
     async function login(name, password) {
       const hash = await hashPassword(password);
       const existing = db.users[name];
-      if (existing && existing.pw !== hash) throw new Error("密碼不正確");
+      if (existing && existing.pw !== hash) throw new Error(t("wrongPassword"));
       if (!existing) {
         db.users[name] = { pw: hash, balls: 100, best: 0, feverMax: 0,
           theme: "cyber", customBg: null, dark: 55, blur: 2 };
@@ -185,7 +294,7 @@ export default {
       applyMe();
     }
     function guest() {
-      me = { name: "訪客", guest: true, balls: 100, best: 0, feverMax: 0,
+      me = { name: t("guest"), guest: true, balls: 100, best: 0, feverMax: 0,
         theme: "cyber", customBg: null, dark: 55, blur: 2 };
       applyMe();
     }
@@ -209,8 +318,8 @@ export default {
     });
     $("pk-refill").addEventListener("click", () => {
       if (!me) return;
-      if (me.balls > 0) { flash("還有鋼珠，先打完再補"); return; }
-      me.balls += 100; saveMe(); applyMe(); flash("救濟金 +100 顆");
+      if (me.balls > 0) { flash(t("stillBalls")); return; }
+      me.balls += 100; saveMe(); applyMe(); flash(t("relief"));
     });
 
     // 還原上次登入
@@ -228,11 +337,11 @@ export default {
     /* ---------- 排行榜 ---------- */
     let rankTab = "balls";
     function rankRows() {
-      const rows = BOTS.map((b) => ({ ...b, bot: true }));
+      const rows = BOTS.map((b, i) => ({ ...b, name: T.botNames[i] || b.name, bot: true }));
       for (const [name, u] of Object.entries(db.users)) {
         rows.push({ name, balls: u.balls, best: u.best, fever: u.feverMax, bot: false });
       }
-      if (me && me.guest) rows.push({ name: "訪客（你）", balls: me.balls, best: me.best, fever: me.feverMax, bot: false });
+      if (me && me.guest) rows.push({ name: t("guestYou"), balls: me.balls, best: me.best, fever: me.feverMax, bot: false });
       rows.sort((a, b) => b[rankTab] - a[rankTab]);
       return rows;
     }
@@ -240,7 +349,7 @@ export default {
       saveMe();
       const rows = rankRows();
       const medals = ["👑", "🥈", "🥉"];
-      const myName = me ? (me.guest ? "訪客（你）" : me.name) : "";
+      const myName = me ? (me.guest ? t("guestYou") : me.name) : "";
       $("pk-rank-list").innerHTML = rows.slice(0, 10).map((r, i) =>
         `<li class="${r.name === myName ? "me" : ""}">
            <span class="pk-rank-no">${medals[i] || i + 1}</span>
@@ -249,7 +358,7 @@ export default {
          </li>`).join("");
       const myIdx = rows.findIndex((r) => r.name === myName);
       $("pk-my-rank").textContent = myIdx >= 0
-        ? `你的目前排名：第 ${myIdx + 1} 名（${rows[myIdx][rankTab]}）` : "";
+        ? t("myRank", myIdx + 1, rows[myIdx][rankTab]) : "";
     }
     $("pk-rank-btn").addEventListener("click", () => { renderRank(); $("pk-rank").hidden = false; });
     $("pk-rank-close").addEventListener("click", () => { $("pk-rank").hidden = true; });
@@ -261,7 +370,7 @@ export default {
         renderRank();
       }));
     $("pk-reset-board").addEventListener("click", () => {
-      if (!confirm("確定清除本機所有帳號存檔與榜單？")) return;
+      if (!confirm(t("confirmReset"))) return;
       db = { users: {} }; DB.save(db);
       try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
       guest(); renderRank();
@@ -327,7 +436,28 @@ export default {
       pin: () => tone(1800 + Math.random() * 1400, 0.05, "triangle", 0.03),
       score: () => { tone(880, 0.12, "sine", 0.07); setTimeout(() => tone(1320, 0.16, "sine", 0.07), 70); },
       fever: () => [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => tone(f, 0.22, "square", 0.06), i * 110)),
+      reelStop: () => { tone(1180, 0.1, "triangle", 0.09); tone(590, 0.14, "sine", 0.06); },
     };
+    /* 聲光同步 BGM：聽牌心跳鼓點、Fever 琶音循環（tone 內建靜音檢查） */
+    let bgmTimer = null, bgmStep = 0;
+    function stopBgm() { if (bgmTimer) { clearInterval(bgmTimer); bgmTimer = null; } }
+    function startBgm(kind) {
+      stopBgm(); bgmStep = 0;
+      if (kind === "reach") {
+        bgmTimer = setInterval(() => { // 心跳：低頻雙擊，越接近停輪越急
+          tone(58, 0.16, "sine", 0.16, -18);
+          setTimeout(() => tone(52, 0.13, "sine", 0.11, -14), 150);
+          lightFlash = Math.max(lightFlash, 0.55);
+        }, 520);
+      } else if (kind === "fever") {
+        const scale = [523, 659, 784, 1046, 784, 659, 880, 1046, 1318, 1046, 880, 784];
+        bgmTimer = setInterval(() => {
+          tone(scale[bgmStep % scale.length], 0.2, "square", 0.035);
+          if (bgmStep % 4 === 0) { tone(131, 0.24, "triangle", 0.09); lightFlash = Math.max(lightFlash, 0.5); }
+          bgmStep++;
+        }, 190);
+      }
+    }
 
     /* ---------- 實機盤面（鏡像版：右側發射） ----------
        通常發射：力道約 42%，鋼珠沿右軌道上弧、從盤面中間偏右落下，
@@ -372,11 +502,12 @@ export default {
     let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0;
     let stSpinsLeft = 0, chain = 0;
     let shake = 0;
+    let lightFlash = 0; // 聲光同步閃爍強度（得分/聽牌/Fever 觸發，逐幀衰減）
     const holds = []; // 保留玉（最多 4）
     let spin = null;  // { result, reach, t, dur, digits, reels:[{from,to,stopAt}] }
     const reelPos = [6, 6, 6]; // 老虎機滾輪連續位移，待機停 7-7-7 後緩慢捲動
     const REEL_ORDER = [0.42, 0.68, 0.97]; // 停輪順序：左 → 右 → 中
-    let lcdMsg = "通常發射瞄準啟動口！";
+    let lcdMsg = t("lcdAim");
     let lcdFace = "🫧";
 
     function flash(text) {
@@ -386,8 +517,8 @@ export default {
       flash._t = setTimeout(() => { b.hidden = true; }, 1800);
     }
     function setModeLabel() {
-      const label = { normal: "通常時・通常發射", fever: `大當中・全力！ ${feverRounds}R`,
-        rush: `RUSH 剩 ${stSpinsLeft} 次・全力`, jitan: `時短 剩 ${stSpinsLeft} 次・全力` }[mode];
+      const label = { normal: t("modeNormal"), fever: t("modeFever", feverRounds),
+        rush: t("modeRush", stSpinsLeft), jitan: t("modeJitan", stSpinsLeft) }[mode];
       $("pk-fever-state").textContent = label;
       $("pk-machine").classList.toggle("fever", mode === "fever" || mode === "rush");
     }
@@ -409,7 +540,7 @@ export default {
     function fire() {
       if (!me || me.balls <= 0) {
         lastFire = performance.now();
-        if (lastFire - (fire._warn || 0) > 3000) { flash("沒鋼珠了，按補充鋼珠"); fire._warn = lastFire; }
+        if (lastFire - (fire._warn || 0) > 3000) { flash(t("noBalls")); fire._warn = lastFire; }
         return;
       }
       me.balls--; saveMe(); applyMe();
@@ -449,6 +580,7 @@ export default {
       if (sessionScore > me.best) me.best = sessionScore;
       saveMe(); applyMe();
       sfx.score();
+      lightFlash = Math.max(lightFlash, 0.45);
       if (fx !== undefined) {
         floaters.push({ x: fx, y: fy, text: "+" + n, life: 1 });
         pocketFlashes.push({ x: fx, y: fy + 10, life: 1 });
@@ -483,7 +615,8 @@ export default {
       });
       spin = { ...result, t: 0, dur, reels };
       lcdFace = result.reach ? "😲" : "🫧";
-      lcdMsg = result.reach ? "聽牌了！" : "抽選中…";
+      lcdMsg = result.reach ? t("reach") : t("drawing");
+      if (result.reach && mode !== "fever") { startBgm("reach"); lightFlash = 0.9; }
       if (mode === "rush" || mode === "jitan") {
         stSpinsLeft--;
         setModeLabel();
@@ -500,43 +633,45 @@ export default {
     function finishSpin() {
       const wasHit = spin.hit, digit = spin.digits[0];
       spin = null;
+      stopBgm();
       if (wasHit) {
         chain++;
         if (chain > me.feverMax) me.feverMax = chain;
         mode = "fever";
         feverRounds = digit % 2 === 1 ? 10 : 5;
         feverRoundBalls = 0; feverTotal = 0;
-        shake = 18; sfx.fever(); feverTextT = 2.6;
+        shake = 18; sfx.fever(); feverTextT = 2.6; lightFlash = 1.4; startBgm("fever");
         for (let i = 0; i < 130; i++) {
           const a = Math.random() * Math.PI * 2, v = 130 + Math.random() * 380;
           confetti.push({ x: W / 2, y: 300, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 190,
             rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(),
             color: ["#ffd700","#ff4081","#00e5ff","#76ff03","#ff9100"][i % 5] });
         }
-        lcdFace = "🎉"; lcdMsg = `大獎！${digit}${digit}${digit} 全力發射！`;
-        flash(`🎉 大當 ${digit}${digit}${digit}！力道轉滿全力！`);
+        lcdFace = "🎉"; lcdMsg = t("jackpotMsg", digit);
+        flash(t("jackpotFlash", digit));
         saveMe(); applyMe();
       } else {
-        lcdFace = "🫧"; lcdMsg = mode === "normal" ? "通常發射瞄準啟動口！" : "繼續全力發射！";
+        lcdFace = "🫧"; lcdMsg = mode === "normal" ? t("lcdAim") : t("keepFull");
         if ((mode === "rush" || mode === "jitan") && stSpinsLeft <= 0 && holds.length === 0) {
           mode = "normal"; chain = 0;
-          lcdMsg = "回到通常時…通常發射";
-          flash("回到通常時，力道調回通常");
+          lcdMsg = t("backNormal");
+          flash(t("backNormalFlash"));
         }
       }
       setModeLabel();
       if (holds.length) startSpin(holds.shift());
     }
     function endFever() {
+      stopBgm(); lightFlash = 1;
       const digit = feverRounds >= 10 ? 7 : 4;
       if (feverRounds >= 10) {
         mode = "rush"; stSpinsLeft = 50;
-        lcdMsg = "進入 RUSH！繼續全力發射";
-        flash(`🔥 RUSH！本次大當共 +${feverTotal} 顆`);
+        lcdMsg = t("rushMsg");
+        flash(t("rushFlash", feverTotal));
       } else {
         mode = "jitan"; stSpinsLeft = 30;
-        lcdMsg = "進入時短！全力發射";
-        flash(`時短！本次大當共 +${feverTotal} 顆`);
+        lcdMsg = t("jitanMsg");
+        flash(t("jitanFlash", feverTotal));
       }
       setModeLabel();
     }
@@ -624,17 +759,17 @@ export default {
             if (++feverRoundBalls >= 10) {
               feverRoundBalls = 0;
               if (--feverRounds <= 0) endFever();
-              else { flash(`第 ${feverRounds} 回合`); setModeLabel(); }
+              else { flash(t("round", feverRounds)); setModeLabel(); }
             }
           } else {
             const tulipOpen = (mode === "rush" || mode === "jitan") ||
               Math.sin(performance.now() / 1400) > 0.55;
-            for (const t of tulips) {
+            for (const tu of tulips) {
               const w = tulipOpen ? 46 : 24;
-              if (Math.abs(b.x - t.x) < w / 2 && b.y > t.y && b.y < t.y + 24) {
+              if (Math.abs(b.x - tu.x) < w / 2 && b.y > tu.y && b.y < tu.y + 24) {
                 b.done = true; b.y = H + 40;
-                if (t.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, t.x, t.y - 16); onHeso(); } // 左側電鬱金香（全力通道側）
-                else award(10, "鬱金香", t.x, t.y - 16);
+                if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16); onHeso(); } // 左側電鬱金香（全力通道側）
+                else award(10, t("tulip"), tu.x, tu.y - 16);
               }
             }
             for (const p of generalPockets) {
@@ -658,6 +793,7 @@ export default {
         spin.t += dt;
         spin.reels.forEach((r, i) => {
           const p = Math.min(1, spin.t / r.stopAt);
+          if (p >= 1 && !r.stopped) { r.stopped = true; sfx.reelStop(); lightFlash = Math.max(lightFlash, 0.5); }
           // easeOutQuart：起步快、尾段慢；聽牌最後一輪尾段更拖，製造懸念
           const ease = (i === 2 && spin.reach)
             ? 1 - Math.pow(1 - p, 5)
@@ -673,11 +809,11 @@ export default {
 
     /* 中間角色：可更換，暴龍會持續咆哮（縮放+震動+聲波+吼字） */
     const CHARACTERS = {
-      trex: { emoji: "🦖", roar: "吼——！", roars: true },
-      dragon: { emoji: "🐉", roar: "嗷——！", roars: true },
-      cat: { emoji: "🐱", roar: "喵！", roars: false },
-      robot: { emoji: "🤖", roar: "嗶嗶！", roars: false },
-      bubble: { emoji: "🫧", roar: "", roars: false },
+      trex: { emoji: "🦖", roarKey: "roarTrex", roars: true },
+      dragon: { emoji: "🐉", roarKey: "roarDragon", roars: true },
+      cat: { emoji: "🐱", roarKey: "roarCat", roars: false },
+      robot: { emoji: "🤖", roarKey: "roarRobot", roars: false },
+      bubble: { emoji: "🫧", roarKey: "", roars: false },
     };
     function drawCharacter(now) {
       const ch = CHARACTERS[(me && me.character) || "trex"] || CHARACTERS.trex;
@@ -705,10 +841,10 @@ export default {
         g.font = "50px sans-serif"; g.textAlign = "center";
         g.fillText(ch.emoji, 0, 18);
       }
-      if (roaring && ch.roar) {
+      if (roaring && ch.roarKey) {
         g.font = "bold 16px sans-serif"; g.fillStyle = "#ffe74c";
         g.shadowColor = "#ff5722"; g.shadowBlur = 12;
-        g.fillText(ch.roar, 0, -30);
+        g.fillText(t(ch.roarKey), 0, -30);
         g.shadowBlur = 0;
       }
       g.restore();
@@ -818,31 +954,94 @@ export default {
           customImg.width * s, customImg.height * s);
         g.restore();
       }
-      // 頂部燈飾拱門
-      for (let i = 0; i < 11; i++) {
-        const x = 36 + i * ((W - 72) / 10), y = 26 + Math.sin(i / 10 * Math.PI) * -8;
-        const on = Math.sin(now / 160 + i * 1.3) > 0;
-        g.beginPath(); g.arc(x, y + 8, 7, 0, Math.PI * 2);
-        g.fillStyle = on ? theme.accent : theme.neon2;
-        g.shadowColor = g.fillStyle; g.shadowBlur = on ? 16 : 4;
-        g.fill(); g.shadowBlur = 0;
+      // 頂部燈飾拱門（追逐閃爍，Fever 彩虹、聽牌粉紅）
+      {
+        const feverTop = mode === "fever" || mode === "rush";
+        const reachTop = !!(spin && spin.reach);
+        for (let i = 0; i < 11; i++) {
+          const x = 36 + i * ((W - 72) / 10), y = 26 + Math.sin(i / 10 * Math.PI) * -8;
+          const chase = 0.5 + 0.5 * Math.sin(now / (feverTop ? 70 : 150) - i * 0.9);
+          g.beginPath(); g.arc(x, y + 8, 6 + chase * 2.2, 0, Math.PI * 2);
+          g.fillStyle = feverTop ? `hsl(${(now / 6 + i * 33) % 360} 100% 62%)`
+            : reachTop ? (chase > 0.5 ? "#ff2ea6" : "#ffe74c")
+            : (chase > 0.5 ? theme.accent : theme.neon2);
+          g.globalAlpha = 0.55 + chase * 0.45;
+          g.shadowColor = g.fillStyle; g.shadowBlur = 6 + chase * 16 + lightFlash * 12;
+          g.fill(); g.shadowBlur = 0; g.globalAlpha = 1;
+        }
       }
-      // 盤面材質：深色漆面漸層 + 菱格暗紋 + 裝飾光環 + 暗角
-      const panel = g.createRadialGradient(W/2, 330, 60, W/2, 380, 520);
-      panel.addColorStop(0, theme.bg[1]); panel.addColorStop(0.55, theme.bg[0]); panel.addColorStop(1, "#05070f");
+      // 盤面背景：深色漸層 + 旋轉放射光束 + 霓虹光暈 + 星塵 + 金屬掃光
+      // 顏色隨模式變化：通常冷藍紫（主題色）、聽牌粉紅脈衝、Fever 彩虹
+      const reachNow = !!(spin && spin.reach);
+      const feverNow = mode === "fever" || mode === "rush";
+      const raySpeed = feverNow ? 0.00045 : reachNow ? 0.00022 : 0.00007;
+      const rayHue = feverNow ? (now / 14) % 360 : reachNow ? 328 : null;
+      const panel = g.createRadialGradient(W/2, 300, 40, W/2, 380, 540);
+      panel.addColorStop(0, theme.bg[1]); panel.addColorStop(0.5, theme.bg[0]); panel.addColorStop(1, "#04060e");
       g.fillStyle = panel; g.fillRect(14, 76, W - 28, H - 110);
       g.save();
       g.beginPath(); g.rect(14, 76, W - 28, H - 110); g.clip();
-      g.strokeStyle = "rgba(255,255,255,.045)"; g.lineWidth = 1;
+      // 放射光束（以液晶為中心旋轉，Fever 加速）
+      g.save();
+      g.translate(W / 2, 244);
+      g.rotate(now * raySpeed);
+      const rayAlpha = (feverNow ? 0.16 : reachNow ? 0.13 + Math.sin(now / 130) * 0.06 : 0.07)
+        + lightFlash * 0.12;
+      for (let i = 0; i < 18; i++) {
+        g.rotate(Math.PI / 9);
+        const rg = g.createLinearGradient(0, 0, 560, 0);
+        const col = rayHue !== null ? `hsla(${(rayHue + i * 14) % 360} 100% 64% / ${rayAlpha})`
+                                     : theme.neon + "22";
+        rg.addColorStop(0, col); rg.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = rg;
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(560, -26); g.lineTo(560, 26); g.closePath(); g.fill();
+      }
+      g.restore();
+      // 漂移霓虹光暈（兩團主題色光暈緩慢游移，聽牌轉粉、Fever 彩虹）
+      for (let i = 0; i < 3; i++) {
+        const gx = W / 2 + Math.sin(now / (2600 + i * 900) + i * 2.2) * 165;
+        const gy = 250 + Math.cos(now / (3100 + i * 700) + i * 1.7) * 230;
+        const gr = 150 + i * 55;
+        const glowC = feverNow ? `hsla(${(now / 12 + i * 120) % 360} 100% 60% / .20)`
+          : reachNow ? "rgba(255,46,166,.20)"
+          : [theme.neon + "2e", theme.neon2 + "26", theme.accent + "1c"][i];
+        const gg = g.createRadialGradient(gx, gy, 0, gx, gy, gr);
+        gg.addColorStop(0, glowC); gg.addColorStop(1, "rgba(0,0,0,0)");
+        g.fillStyle = gg; g.fillRect(14, 76, W - 28, H - 110);
+      }
+      // 菱格金屬暗紋
+      g.strokeStyle = "rgba(255,255,255,.04)"; g.lineWidth = 1;
       for (let i = -20; i < 40; i++) {
         g.beginPath(); g.moveTo(i * 28, 76); g.lineTo(i * 28 + 300, H - 34); g.stroke();
         g.beginPath(); g.moveTo(i * 28, 76); g.lineTo(i * 28 - 300, H - 34); g.stroke();
       }
+      // 裝飾光環（脈衝）
       for (const [rx, ry, rr] of [[W/2, 212, 196],[W/2, 212, 168],[84, 520, 90],[396, 520, 90]]) {
-        g.strokeStyle = theme.neon; g.globalAlpha = 0.14; g.lineWidth = 10;
+        g.strokeStyle = reachNow ? "#ff2ea6" : theme.neon;
+        g.globalAlpha = 0.12 + Math.sin(now / 650 + rr) * 0.05 + lightFlash * 0.18;
+        g.lineWidth = 10;
         g.beginPath(); g.arc(rx, ry, rr, 0, Math.PI * 2); g.stroke();
         g.globalAlpha = 1;
       }
+      // 漂浮星塵（確定性偽隨機，向上漂移閃爍）
+      for (let i = 0; i < 70; i++) {
+        const sx = 20 + ((i * 137.5) % (W - 40));
+        const sy = 76 + (((i * 89.3) - now * (0.008 + (i % 5) * 0.004)) % (H - 120) + (H - 120)) % (H - 120);
+        g.globalAlpha = 0.25 + 0.75 * Math.abs(Math.sin(now / 480 + i * 1.7));
+        g.fillStyle = feverNow ? `hsl(${(now / 10 + i * 37) % 360} 100% 72%)` : "#cfeaff";
+        g.beginPath(); g.arc(sx, sy, i % 7 === 0 ? 2.1 : 1.2, 0, Math.PI * 2); g.fill();
+      }
+      g.globalAlpha = 1;
+      // 金屬掃光帶（斜向高光緩慢掃過盤面）
+      const sweepX = ((now * (feverNow ? 0.22 : 0.07)) % (W + 420)) - 210;
+      const sweep = g.createLinearGradient(sweepX - 90, 0, sweepX + 90, 0);
+      sweep.addColorStop(0, "rgba(255,255,255,0)");
+      sweep.addColorStop(0.5, `rgba(255,255,255,${0.05 + lightFlash * 0.08})`);
+      sweep.addColorStop(1, "rgba(255,255,255,0)");
+      g.save();
+      g.translate(W / 2, H / 2); g.rotate(-0.42); g.translate(-W / 2, -H / 2);
+      g.fillStyle = sweep; g.fillRect(-160, -160, W + 320, H + 320);
+      g.restore();
       const vig = g.createRadialGradient(W/2, 380, 240, W/2, 380, 560);
       vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,.5)");
       g.fillStyle = vig; g.fillRect(14, 76, W - 28, H - 110);
@@ -867,17 +1066,18 @@ export default {
         g.strokeStyle = "rgba(0,0,0,.5)"; g.lineWidth = 1.2;
         g.beginPath(); g.moveTo(sx-3, sy); g.lineTo(sx+3, sy); g.stroke();
       }
-      // 左右跑馬燈 LED 燈條
+      // 左右跑馬燈 LED 燈條（追逐波，聽牌粉紅脈衝）
       const feverLights = mode === "fever" || mode === "rush";
+      const reachLights = !!(spin && spin.reach);
       for (let i = 0; i < 22; i++) {
         const y = 96 + i * ((H - 150) / 21);
         for (const x of [9, W - 9]) {
           const hue = feverLights ? (now / 4 + i * 24) % 360 : null;
-          const breathe = 0.45 + 0.55 * (0.5 + 0.5 * Math.sin(now / 700 + i * 0.7));
-          g.beginPath(); g.arc(x, y, 3.6, 0, Math.PI * 2);
-          g.fillStyle = feverLights ? `hsl(${hue} 100% 62%)` : theme.neon;
-          g.globalAlpha = feverLights ? 1 : breathe;
-          g.shadowColor = g.fillStyle; g.shadowBlur = feverLights ? 14 : 8;
+          const chase = 0.5 + 0.5 * Math.sin(now / (feverLights ? 60 : reachLights ? 110 : 260) - i * 0.85);
+          g.beginPath(); g.arc(x, y, 3.2 + chase * 1.6, 0, Math.PI * 2);
+          g.fillStyle = feverLights ? `hsl(${hue} 100% 62%)` : reachLights ? "#ff2ea6" : theme.neon;
+          g.globalAlpha = 0.35 + chase * 0.65;
+          g.shadowColor = g.fillStyle; g.shadowBlur = 5 + chase * 13 + lightFlash * 10;
           g.fill(); g.shadowBlur = 0; g.globalAlpha = 1;
         }
       }
@@ -908,14 +1108,14 @@ export default {
       g.beginPath(); g.roundRect(W/2 - 128, 38, 256, 34, 17); g.fill();
       g.strokeStyle = theme.accent; g.lineWidth = 2; g.stroke();
       g.font = "bold 20px sans-serif"; g.textAlign = "center";
-      g.lineWidth = 4; g.strokeStyle = "#000000"; g.strokeText("柏青哥 PACHINKO", W / 2, 62);
-      g.fillStyle = "#ffd75e"; g.fillText("柏青哥 PACHINKO", W / 2, 62);
+      g.lineWidth = 4; g.strokeStyle = "#000000"; g.strokeText(t("boardTitle"), W / 2, 62);
+      g.fillStyle = "#ffd75e"; g.fillText(t("boardTitle"), W / 2, 62);
       g.font = "bold 14px sans-serif"; g.lineWidth = 4; g.strokeStyle = "rgba(0,0,0,.85)";
-      g.strokeText("◀ Fever 全力", 82, 104); g.strokeText("通常發射 ▶", W - 82, 104);
+      g.strokeText(t("feverFull"), 82, 104); g.strokeText(t("normalShot"), W - 82, 104);
       g.fillStyle = mode !== "normal" ? theme.accent : "rgba(255,255,255,.55)";
-      g.fillText("◀ Fever 全力", 82, 104);
+      g.fillText(t("feverFull"), 82, 104);
       g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.55)";
-      g.fillText("通常發射 ▶", W - 82, 104);
+      g.fillText(t("normalShot"), W - 82, 104);
 
       // 液晶演出畫面
       const lcdGrad = g.createLinearGradient(LCD.x, LCD.y, LCD.x, LCD.y + LCD.h);
@@ -935,6 +1135,18 @@ export default {
         g.beginPath(); g.arc(sx, sy, 1.6, 0, Math.PI * 2); g.fill();
       }
       g.globalAlpha = 1;
+      // LCD 放射光束（角色背後，模式變色）
+      g.save();
+      g.translate(W / 2, LCD.y + 62);
+      g.rotate(now * (mode === "fever" || mode === "rush" ? 0.0006 : 0.00016));
+      for (let i = 0; i < 12; i++) {
+        g.rotate(Math.PI / 6);
+        g.fillStyle = (mode === "fever" || mode === "rush")
+          ? `hsla(${(now / 12 + i * 30) % 360} 100% 66% / .16)`
+          : (spin && spin.reach) ? "rgba(255,46,166,.15)" : "rgba(120,200,255,.10)";
+        g.beginPath(); g.moveTo(0, 0); g.lineTo(190, -17); g.lineTo(190, 17); g.closePath(); g.fill();
+      }
+      g.restore();
       g.fillStyle = "rgba(64,196,255,.35)";
       g.beginPath(); g.moveTo(LCD.x, LCD.y + LCD.h);
       for (let x = 0; x <= LCD.w; x += 8)
@@ -957,7 +1169,8 @@ export default {
       g.fillText("★", W/2, 124);
       drawCharacter(now);
       drawReels(now, theme);
-      g.fillStyle = "#ffe74c"; g.font = "bold 16px sans-serif";
+      g.fillStyle = "#ffe74c";
+      g.font = "bold " + (lcdMsg.length > 24 ? 12.5 : lcdMsg.length > 17 ? 14 : 16) + "px sans-serif";
       g.fillText(lcdMsg, W / 2, LCD.y + 214);
       // 保留玉燈
       for (let i = 0; i < 4; i++) {
@@ -967,7 +1180,7 @@ export default {
         g.fill(); g.shadowBlur = 0;
       }
       g.fillStyle = "rgba(255,255,255,.65)"; g.font = "11px sans-serif";
-      g.fillText("保留", W / 2 + 78, LCD.y + LCD.h + 24);
+      g.fillText(t("hold"), W / 2 + 78, LCD.y + LCD.h + 24);
 
       // 釘子：徑向漸層 + 投影的立體金屬釘（sprite 快取）
       if (!draw._pinSprite || draw._pinColor !== theme.pin) {
@@ -1013,10 +1226,10 @@ export default {
       g.fillStyle = "rgba(0,0,0,.55)";
       g.beginPath(); g.ellipse(HESO.x, HESO.y + 9, 11, 5, 0, 0, Math.PI * 2); g.fill();
       g.fillStyle = "#fff"; g.font = "bold 12px sans-serif";
-      g.fillText("啟動口", HESO.x, HESO.y + 40);
+      g.fillText(t("heso"), HESO.x, HESO.y + 40);
       // 鬱金香（チューリップ）
       const tulipOpen = (mode === "rush" || mode === "jitan") || Math.sin(now / 1400) > 0.55;
-      for (const t of tulips) {
+      for (const tu of tulips) {
         const w = tulipOpen ? 46 : 24;
         g.strokeStyle = theme.accent; g.lineWidth = 4;
         g.beginPath();
@@ -1044,9 +1257,10 @@ export default {
       g.fill(); g.stroke(); g.shadowBlur = 0;
       g.fillStyle = atkOpen ? "#7b1fa2" : "rgba(255,255,255,.6)";
       g.font = "bold 14px sans-serif";
-      g.fillText(atkOpen ? "大入賞口 +15" : "大入賞口", ATTACKER.x, ATTACKER.y + 20);
+      g.font = "bold " + (LANG === "en" ? 12 : 14) + "px sans-serif";
+      g.fillText(atkOpen ? t("attacker") + " +15" : t("attacker"), ATTACKER.x, ATTACKER.y + 20);
       g.fillStyle = "rgba(255,255,255,.5)"; g.font = "11px sans-serif";
-      g.fillText("回收口", 360, H - 12);
+      g.fillText(t("out"), 360, H - 12);
 
       // 洞口閃光圈
       for (const f of pocketFlashes) {
@@ -1127,7 +1341,7 @@ export default {
         g.shadowColor = "#ff4081"; g.shadowBlur = 30;
         g.fillText("★ FEVER! ★", 0, 0);
         g.font = "bold 24px sans-serif"; g.fillStyle = "#fff";
-        g.fillText("大獎模式", 0, 38);
+        g.fillText(t("feverMode"), 0, 38);
         g.restore();
         g.globalAlpha = 1;
       }
@@ -1141,12 +1355,12 @@ export default {
       power = Math.max(0, Math.min(1, p));
       $("pk-power-knob").style.transform = `rotate(${-120 + power * 240}deg)`;
       $("pk-power-value").textContent =
-        `${Math.round(power * 100)}%${power > 0.8 ? " 全力" : power < 0.55 ? " 通常" : ""}`;
+        `${Math.round(power * 100)}%${power > 0.8 ? " " + t("full") : power < 0.55 ? " " + t("normal") : ""}`;
     }
     function setSpeed(v) {
       fireRate = Math.max(0, Math.min(4, v));
       $("pk-speed-knob").style.transform = `rotate(${-120 + fireRate / 4 * 240}deg)`;
-      $("pk-speed-value").textContent = fireRate <= 0.01 ? "暫停" : `${fireRate.toFixed(1)} 顆/秒`;
+      $("pk-speed-value").textContent = fireRate <= 0.01 ? t("paused") : t("perSec", fireRate.toFixed(1));
     }
     setPower(power); setSpeed(fireRate);
     const onKeyDown = (e) => {
@@ -1247,6 +1461,95 @@ export default {
         const rim2 = new THREE.PointLight(0xff2ea6, 5, 30);
         rim2.position.set(4, -2, 4);
         scene.add(rim2);
+
+        /* ---------- 背景聲光場景（機台後方） ----------
+           放射光束平面（旋轉）+ 霓虹光暈 Sprite + 漂浮星塵 Points +
+           兩道舞台燈光束掃動；顏色/速度隨主題與模式在 renderThree 更新。
+           全部透明平面/粒子，手機效能友善。 */
+        const bgFx = (() => {
+          const mkCanvas = (w, h, drawFn) => {
+            const c = document.createElement("canvas"); c.width = w; c.height = h;
+            drawFn(c.getContext("2d"), w, h);
+            const tex = new THREE.CanvasTexture(c);
+            tex.colorSpace = THREE.SRGBColorSpace;
+            return tex;
+          };
+          // 放射光束貼圖（扇形條紋，中心亮邊緣淡）
+          const rayTex = mkCanvas(512, 512, (x) => {
+            x.translate(256, 256);
+            for (let i = 0; i < 24; i++) {
+              x.rotate(Math.PI / 12);
+              const gr = x.createLinearGradient(0, 0, 256, 0);
+              gr.addColorStop(0, "rgba(255,255,255,.85)");
+              gr.addColorStop(0.55, "rgba(255,255,255,.28)");
+              gr.addColorStop(1, "rgba(255,255,255,0)");
+              x.fillStyle = gr;
+              x.beginPath(); x.moveTo(0, 0); x.lineTo(256, -15); x.lineTo(256, 15); x.closePath(); x.fill();
+            }
+          });
+          const rays = new THREE.Mesh(
+            new THREE.PlaneGeometry(13, 13),
+            new THREE.MeshBasicMaterial({ map: rayTex, transparent: true, opacity: 0.34,
+              blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false })
+          );
+          rays.position.set(0, 0.7, -1.6);
+          scene.add(rays);
+          const rays2 = rays.clone();
+          rays2.material = rays.material.clone();
+          rays2.material.opacity = 0.2;
+          rays2.scale.setScalar(0.72);
+          rays2.position.z = -1.3;
+          scene.add(rays2);
+          // 霓虹光暈
+          const glowTex = mkCanvas(256, 256, (x) => {
+            const gr = x.createRadialGradient(128, 128, 0, 128, 128, 128);
+            gr.addColorStop(0, "rgba(255,255,255,.9)");
+            gr.addColorStop(0.35, "rgba(255,255,255,.38)");
+            gr.addColorStop(1, "rgba(255,255,255,0)");
+            x.fillStyle = gr; x.fillRect(0, 0, 256, 256);
+          });
+          const glows = [];
+          for (let i = 0; i < 3; i++) {
+            const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true,
+              opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+            sp.scale.setScalar(5.2 + i * 1.7);
+            sp.position.z = -1.9 - i * 0.25;
+            scene.add(sp);
+            glows.push(sp);
+          }
+          // 漂浮星塵粒子
+          const P = 340;
+          const pPos = new Float32Array(P * 3);
+          const pSeed = new Float32Array(P);
+          for (let i = 0; i < P; i++) {
+            pPos[i * 3] = (Math.random() - 0.5) * 7.4;
+            pPos[i * 3 + 1] = (Math.random() - 0.5) * 9.4;
+            pPos[i * 3 + 2] = -1.15 + Math.random() * 0.9;
+            pSeed[i] = Math.random() * 100;
+          }
+          const pGeo = new THREE.BufferGeometry();
+          pGeo.setAttribute("position", new THREE.BufferAttribute(pPos, 3));
+          const particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+            map: glowTex, color: 0xbfe6ff, size: 0.085, transparent: true, opacity: 0.85,
+            blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+          scene.add(particles);
+          // 舞台燈光束（透明圓錐，頂部兩側掃動）+ 對應 SpotLight
+          const beams = [];
+          for (const side of [-1, 1]) {
+            const beam = new THREE.Mesh(
+              new THREE.ConeGeometry(1.35, 8.6, 24, 1, true),
+              new THREE.MeshBasicMaterial({ color: 0x00e5ff, transparent: true, opacity: 0.10,
+                blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false })
+            );
+            beam.position.set(side * 2.9, 3.4, -0.7);
+            scene.add(beam);
+            const spot = new THREE.SpotLight(side < 0 ? 0x00e5ff : 0xff2ea6, 26, 22, 0.42, 0.7, 1.4);
+            spot.position.set(side * 2.9, 5.2, 2.6);
+            scene.add(spot, spot.target);
+            beams.push({ beam, spot, side });
+          }
+          return { rays, rays2, glows, particles, pPos, pSeed, beams };
+        })();
 
         // 盤面貼圖（原 2D 繪圖）
         const tex = new THREE.CanvasTexture(canvas);
@@ -1531,14 +1834,64 @@ export default {
           t.colorSpace = THREE.SRGBColorSpace;
           return t;
         }
+        // 招財貓白毛紋理：細毛噪點 + 淡奶油斑塊（無鱗片）
+        function furTextures() {
+          const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
+          const x = c.getContext("2d");
+          let seed = 424242; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+          x.fillStyle = "#f6f0e2"; x.fillRect(0, 0, N, N);
+          for (let i = 0; i < 60; i++) { // 奶油色柔斑
+            const bx = rnd()*N, by = rnd()*N, br = 30+rnd()*110;
+            const g = x.createRadialGradient(bx,by,0,bx,by,br);
+            g.addColorStop(0, `rgba(232,214,178,${0.12+rnd()*0.18})`); g.addColorStop(1, "rgba(232,214,178,0)");
+            x.fillStyle = g; x.beginPath(); x.arc(bx,by,br,0,7); x.fill();
+          }
+          for (let i = 0; i < 26000; i++) { // 細毛絲
+            const hx = rnd()*N, hy = rnd()*N, a = Math.PI/2 + (rnd()-0.5)*0.9, len = 4+rnd()*9;
+            x.strokeStyle = rnd()<0.5 ? "rgba(190,170,140,.28)" : "rgba(255,255,250,.5)";
+            x.lineWidth = 0.8; x.beginPath(); x.moveTo(hx,hy);
+            x.lineTo(hx+Math.cos(a)*len, hy+Math.sin(a)*len); x.stroke();
+          }
+          const t = new THREE.CanvasTexture(c);
+          t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(2,2);
+          t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+          return { map: t, bumpMap: t, bumpScale: 0.06 };
+        }
+        // 機器人拉絲金屬紋理：水平細紋 + 面板接縫 + 鉚釘點
+        function brushedMetalTexture() {
+          const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
+          const x = c.getContext("2d");
+          let seed = 777001; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+          const g = x.createLinearGradient(0,0,N,N);
+          g.addColorStop(0,"#c8d6e2"); g.addColorStop(0.5,"#9fb2c4"); g.addColorStop(1,"#7e93a8");
+          x.fillStyle = g; x.fillRect(0,0,N,N);
+          for (let i = 0; i < 5200; i++) { // 拉絲
+            const y = rnd()*N;
+            x.strokeStyle = rnd()<0.5 ? "rgba(255,255,255,.13)" : "rgba(40,55,70,.13)";
+            x.lineWidth = 0.7; x.beginPath(); x.moveTo(rnd()*N*0.4, y);
+            x.lineTo(N*0.6+rnd()*N*0.4, y+(rnd()-0.5)*2); x.stroke();
+          }
+          x.strokeStyle = "rgba(45,60,75,.55)"; x.lineWidth = 3; // 面板接縫
+          x.strokeRect(26,26,N-52,N-52); x.beginPath();
+          x.moveTo(0,N*0.72); x.lineTo(N,N*0.72); x.stroke();
+          for (const [rx,ry] of [[44,44],[N-44,44],[44,N-44],[N-44,N-44]]) { // 鉚釘
+            const rg = x.createRadialGradient(rx-3,ry-3,1,rx,ry,11);
+            rg.addColorStop(0,"#eef4fa"); rg.addColorStop(0.6,"#8fa5ba"); rg.addColorStop(1,"#4c5e70");
+            x.fillStyle = rg; x.beginPath(); x.arc(rx,ry,10,0,7); x.fill();
+          }
+          const t = new THREE.CanvasTexture(c);
+          t.wrapS = t.wrapT = THREE.RepeatWrapping;
+          t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+          return t;
+        }
         function buildCharacter(kind) {
           const conf = {
             trex:   { skin: ["#5c5a36", "#2e2c1a", "#82804f"], belly: 0x55543c, eye: 0xc97e16,
                       snout: 1.48, headW: 0.94, teeth: 1.2, extras: "bumps", scale: 1.0 },
-            dragon: { skin: ["#7e2a22", "#471410", "#a84a34"], belly: 0xc99a5b, eye: 0xff7a1a,
+            dragon: { skin: ["#8e2f1e", "#4a1408", "#c05a30"], belly: 0xd8a860, eye: 0xff8a1a,
                       snout: 1.34, headW: 0.96, teeth: 1.12, extras: "horns", scale: 1.05 },
-            cat:    { skin: ["#c98a4b", "#8a5a28", "#e8b878"], belly: 0xf2e2c4, eye: 0x3f7a3a,
-                      snout: 0.45, headW: 1.12, teeth: 0.55, extras: "ears", stripe: true, scale: 1 },
+            cat:    { skin: ["#f4ede0", "#d8cbb2", "#fffaf0"], belly: 0xf6e3c8, eye: 0xd88a16,
+                      snout: 0.42, headW: 1.16, teeth: 0.35, extras: "ears", fur: true, scale: 1 },
             robot:  { skin: null, belly: 0x39424f, eye: 0x22d8ff,
                       snout: 0.55, headW: 1.05, teeth: 0.6, extras: "antenna", metal: true, scale: 1 },
             bubble: { skin: null, belly: 0xbfeaff, eye: 0x123a55,
@@ -1547,14 +1900,19 @@ export default {
           const grp = new THREE.Group();
           let skinMat;
           if (conf.metal) {
-            skinMat = new THREE.MeshStandardMaterial({ color: 0x9fb2c4, roughness: 0.32, metalness: 0.92, transparent: false, opacity: 1, depthWrite: true });
+            skinMat = new THREE.MeshPhysicalMaterial({ map: brushedMetalTexture(), color: 0xdfe9f2,
+              roughness: 0.34, metalness: 0.9, envMapIntensity: 0.7,
+              clearcoat: 0.35, clearcoatRoughness: 0.3,
+              transparent: false, opacity: 1, depthWrite: true });
           } else if (conf.glassy) {
-            skinMat = new THREE.MeshPhysicalMaterial({ color: 0x9fdcff, roughness: 0.05, metalness: 0,
-              transparent: true, opacity: 0.42, depthWrite: true, clearcoat: 1 });
+            skinMat = new THREE.MeshPhysicalMaterial({ color: 0xcfeeff, roughness: 0.03, metalness: 0,
+              transparent: true, opacity: 0.30, depthWrite: false, clearcoat: 1,
+              iridescence: 1, iridescenceIOR: 1.3, iridescenceThicknessRange: [120, 680],
+              envMapIntensity: 1.6, specularIntensity: 1.4 });
           } else {
             // 濕潤皮膚：clearcoat 薄層 + roughness 貼圖控制濕區
             skinMat = new THREE.MeshPhysicalMaterial({
-              ...skinTextures(conf.skin[0], conf.skin[1], conf.skin[2], conf.stripe),
+              ...(conf.fur ? furTextures() : skinTextures(conf.skin[0], conf.skin[1], conf.skin[2], conf.stripe)),
               normalScale: new THREE.Vector2(0.9, 0.9), bumpScale: 0.25,
               roughness: 0.95, metalness: 0, envMapIntensity: 0.2,
               transparent: false, opacity: 1, depthWrite: true,
@@ -1754,46 +2112,211 @@ export default {
               const spike = add(grp, new THREE.ConeGeometry(0.07, 0.2, 8), skinMat, 0, -0.30 - i * 0.26, -0.58 - i * 0.06);
               spike.rotation.x = -0.5;
             }
-          } else if (conf.extras === "horns") { // 火龍雙角 + 鰭
+          } else if (conf.extras === "horns") { // 火龍：彎曲雙角（分段）+ 鰭膜 + 頰棘 + 喉板 + 鼻煙
+            const hornMat = new THREE.MeshPhysicalMaterial({ color: 0x3a2a1c, roughness: 0.42,
+              clearcoat: 0.5, clearcoatRoughness: 0.35, transparent: false, depthWrite: true });
+            const hornTipMat = new THREE.MeshPhysicalMaterial({ color: 0xe8d9b8, roughness: 0.38,
+              clearcoat: 0.6, transparent: false, depthWrite: true });
+            const finMat = new THREE.MeshPhysicalMaterial({ color: 0xe06a28, roughness: 0.5,
+              transparent: true, opacity: 0.82, depthWrite: true, side: THREE.DoubleSide,
+              emissive: 0x571f04, emissiveIntensity: 0.55, clearcoat: 0.4 });
             for (const side of [-1, 1]) {
-              const horn = add(head, new THREE.ConeGeometry(0.075, 0.52, 10), bellyMat,
-                side * 0.30, 0.56, -0.34);
-              horn.rotation.set(-0.85, 0, -side * 0.4);
-              const fin = add(head, new THREE.ConeGeometry(0.20, 0.44, 8), mouthMat,
-                side * 0.56, 0.14, -0.30, 0.22, 1, 1);
-              fin.rotation.z = side * 1.15;
+              // 彎角：三段圓錐沿弧線後彎，基部深褐、尖端象牙色，帶環紋
+              let hx = side * 0.28, hy = 0.54, hz = -0.30, ang = -0.55;
+              for (let seg = 0; seg < 3; seg++) {
+                const len = 0.30 - seg * 0.055;
+                const part = add(head, new THREE.ConeGeometry(0.085 - seg * 0.024, len, 12),
+                  seg === 2 ? hornTipMat : hornMat, hx, hy, hz);
+                part.rotation.set(ang, 0, -side * (0.34 + seg * 0.10));
+                const ring = add(head, new THREE.TorusGeometry(0.082 - seg * 0.024, 0.012, 8, 18),
+                  hornTipMat, hx, hy - len * 0.32, hz + len * 0.18);
+                ring.rotation.set(Math.PI / 2 + ang, 0, -side * 0.3);
+                hx += side * 0.075; hy += Math.cos(ang) * len * 0.82; hz -= Math.sin(-ang) * len * 0.95;
+                ang -= 0.34;
+              }
+              // 鰭膜：扇形 ShapeGeometry + 鰭骨
+              const finShape = new THREE.Shape();
+              finShape.moveTo(0, 0);
+              finShape.quadraticCurveTo(0.34, 0.30, 0.52, 0.10);
+              finShape.quadraticCurveTo(0.40, -0.02, 0.50, -0.20);
+              finShape.quadraticCurveTo(0.30, -0.22, 0.34, -0.42);
+              finShape.quadraticCurveTo(0.14, -0.34, 0, -0.30);
+              finShape.closePath();
+              const fin = add(head, new THREE.ShapeGeometry(finShape, 10), finMat,
+                side * 0.44, 0.22, -0.34);
+              fin.scale.x = side; fin.rotation.y = side * 0.5;
+              for (let fb = 0; fb < 3; fb++) {
+                const bone = add(head, new THREE.CylinderGeometry(0.014, 0.008, 0.52, 6), hornMat,
+                  side * (0.62 + fb * 0.02), 0.16 - fb * 0.17, -0.40);
+                bone.rotation.z = side * (1.25 - fb * 0.42); bone.rotation.y = side * 0.5;
+              }
+              // 頰棘三根
+              for (let cs = 0; cs < 3; cs++) {
+                const spike = add(head, new THREE.ConeGeometry(0.035, 0.20 - cs * 0.035, 8), hornTipMat,
+                  side * 0.50, 0.02 - cs * 0.15, -0.24 - cs * 0.05);
+                spike.rotation.z = side * 1.85; spike.rotation.x = -0.25;
+              }
             }
-          } else if (conf.extras === "ears") { // 貓耳 + 鬍鬚
+            // 鼻樑小角 + 喉部板甲環
+            const noseHorn = add(head, new THREE.ConeGeometry(0.045, 0.20, 9), hornTipMat, 0, 0.42, snoutZ + 0.42);
+            noseHorn.rotation.x = -0.5;
+            for (let tp = 0; tp < 4; tp++) {
+              const plate = add(grp, new THREE.TorusGeometry(0.30 + tp * 0.035, 0.045, 10, 26), bellyMat,
+                0, -0.52 - tp * 0.21, -0.10 - tp * 0.075, 1, 1, 0.8);
+              plate.rotation.x = Math.PI / 2 - 0.52;
+            }
+            // 鼻孔煙粒子
+            const smokeN = 42, smokePos = new Float32Array(smokeN * 3), smokeSeed = new Float32Array(smokeN);
+            for (let i = 0; i < smokeN; i++) smokeSeed[i] = Math.random();
+            const smokeGeo = new THREE.BufferGeometry();
+            smokeGeo.setAttribute("position", new THREE.BufferAttribute(smokePos, 3));
+            const smoke = new THREE.Points(smokeGeo, new THREE.PointsMaterial({
+              color: 0xcfc4b8, size: 0.055, transparent: true, opacity: 0.4, depthWrite: false }));
+            smoke.position.set(0, 0.34, snoutZ + 0.72);
+            head.add(smoke);
+            grp.userData.smoke = { points: smoke, pos: smokePos, seed: smokeSeed };
+          } else if (conf.extras === "ears") { // 招財貓：白貓粉耳+紅項圈金鈴+招財手+小判+腮紅
+            const pinkMat = new THREE.MeshPhysicalMaterial({ color: 0xf4a7b9, roughness: 0.55,
+              clearcoat: 0.35, transparent: false, depthWrite: true });
+            const redMat = new THREE.MeshPhysicalMaterial({ color: 0xc81e2e, roughness: 0.42,
+              clearcoat: 0.6, clearcoatRoughness: 0.3, transparent: false, depthWrite: true });
+            const goldMat = new THREE.MeshPhysicalMaterial({ color: 0xf2c230, roughness: 0.22,
+              metalness: 1, envMapIntensity: 1.1, clearcoat: 0.4, transparent: false, depthWrite: true });
+            const patchMat = new THREE.MeshPhysicalMaterial({ color: 0xe08a3c, roughness: 0.8,
+              transparent: false, depthWrite: true }); // 橘斑（三花）
             for (const side of [-1, 1]) {
-              const ear = add(head, new THREE.ConeGeometry(0.17, 0.36, 4), skinMat,
-                side * 0.34, 0.60, -0.14, 1, 1, 0.55);
-              ear.rotation.z = -side * 0.22;
-              add(head, new THREE.ConeGeometry(0.09, 0.2, 4), tongueMat,
-                side * 0.34, 0.57, -0.065, 1, 1, 0.4).rotation.z = -side * 0.22;
+              const ear = add(head, new THREE.ConeGeometry(0.19, 0.40, 20), skinMat,
+                side * 0.36, 0.62, -0.14, 1, 1, 0.52);
+              ear.rotation.z = -side * 0.20;
+              const inner = add(head, new THREE.ConeGeometry(0.105, 0.24, 16), pinkMat,
+                side * 0.36, 0.58, -0.045, 1, 1, 0.36);
+              inner.rotation.z = -side * 0.20;
+              if (side > 0) add(head, S(0.20), patchMat, side * 0.34, 0.52, -0.10, 1, 0.72, 0.8); // 右耳橘斑
+              // 腮紅
+              const blush = add(head, S(0.085), pinkMat, side * 0.40, -0.06, 0.30, 1, 0.62, 0.4);
+              blush.castShadow = false;
               for (let i = 0; i < 3; i++) {
-                const whisker = add(head, new THREE.CylinderGeometry(0.004, 0.004, 0.42, 4),
+                const whisker = add(head, new THREE.CylinderGeometry(0.0045, 0.002, 0.46, 4),
                   new THREE.MeshBasicMaterial({ color: 0xffffff }),
-                  side * 0.42, -0.02 - i * 0.045, 0.34);
-                whisker.rotation.z = Math.PI / 2 + side * (0.12 - i * 0.14);
+                  side * 0.44, -0.02 - i * 0.05, 0.34);
+                whisker.rotation.z = Math.PI / 2 + side * (0.14 - i * 0.15);
                 whisker.castShadow = false;
               }
             }
-          } else if (conf.extras === "antenna") { // 機器人天線 + 耳盤 + 面罩縫
-            add(head, new THREE.CylinderGeometry(0.022, 0.022, 0.42, 8), skinMat, 0, 0.72, -0.14);
-            const tip = add(head, S(0.065),
+            // 額頭橘斑 + 粉鼻放大
+            add(head, S(0.17), patchMat, -0.16, 0.50, 0.06, 1.1, 0.6, 0.9);
+            // 紅項圈 + 金鈴鐺
+            const collar = add(grp, new THREE.TorusGeometry(0.40, 0.055, 12, 36), redMat, 0, -0.46, -0.20, 1, 1, 0.9);
+            collar.rotation.x = Math.PI / 2 - 0.42;
+            const bell = add(grp, S(0.105), goldMat, 0, -0.66, 0.16, 1, 0.92, 1);
+            const bellSlit = add(grp, new THREE.TorusGeometry(0.10, 0.012, 8, 24),
+              new THREE.MeshStandardMaterial({ color: 0x6a4a08, roughness: 0.6 }), 0, -0.70, 0.16);
+            bellSlit.rotation.x = Math.PI / 2.4;
+            add(grp, S(0.028), redMat, 0, -0.55, 0.17); // 鈴上紅結
+            // 招財手（右手舉起揮動）：手臂群組 + 肉球
+            const paw = new THREE.Group(); paw.position.set(0.52, -0.42, 0.05); grp.add(paw);
+            const arm = add(paw, new THREE.CylinderGeometry(0.115, 0.145, 0.62, 18), skinMat, 0.06, 0.30, 0);
+            arm.rotation.z = -0.18;
+            add(paw, S(0.165), skinMat, 0.12, 0.66, 0.02, 0.92, 1.12, 0.72); // 手掌
+            add(paw, S(0.085), pinkMat, 0.12, 0.64, 0.13, 0.9, 1.05, 0.45); // 大肉球
+            for (let toe = -1; toe <= 1; toe++)
+              add(paw, S(0.038), pinkMat, 0.12 + toe * 0.085, 0.80, 0.12, 1, 1.15, 0.5); // 小肉球
+            grp.userData.paw = paw;
+            // 左手抱小判金幣
+            const koban = add(grp, new THREE.CylinderGeometry(0.20, 0.20, 0.045, 28), goldMat, -0.48, -0.72, 0.22, 0.82, 1, 1.25);
+            koban.rotation.x = Math.PI / 2 - 0.35; koban.rotation.z = 0.2;
+            add(grp, S(0.14), skinMat, -0.44, -0.52, 0.16, 0.9, 1.1, 0.8); // 左手掌壓幣
+          } else if (conf.extras === "antenna") { // 機器人：深色玻璃面屏+大發光眼+耳盤+揚聲器+鉚釘
+            const darkMetal = new THREE.MeshPhysicalMaterial({ color: 0x2c3846, roughness: 0.38,
+              metalness: 0.85, envMapIntensity: 0.6, transparent: false, depthWrite: true });
+            const accentMat = new THREE.MeshPhysicalMaterial({ color: 0xff7a2a, roughness: 0.4,
+              metalness: 0.4, clearcoat: 0.6, transparent: false, depthWrite: true });
+            // 面屏：深色玻璃罩住眼部區域（眼睛在其前方發光）
+            const screen = add(head, S(0.42), new THREE.MeshPhysicalMaterial({
+              color: 0x0a1622, roughness: 0.08, metalness: 0.2, clearcoat: 1,
+              clearcoatRoughness: 0.06, envMapIntensity: 1.2, transparent: false, depthWrite: true }),
+              0, 0.20, 0.16, 1.02, 0.78, 0.72);
+            screen.castShadow = false;
+            // 面屏邊框
+            const frame = add(head, new THREE.TorusGeometry(0.40, 0.028, 10, 40), accentMat, 0, 0.20, 0.34, 1.05, 0.80, 1);
+            frame.castShadow = false;
+            // 天線：底座+桿+紅燈（閃爍沿用 tip 邏輯）
+            add(head, new THREE.CylinderGeometry(0.09, 0.12, 0.09, 18), darkMetal, 0, 0.60, -0.14);
+            add(head, new THREE.CylinderGeometry(0.018, 0.018, 0.40, 8), darkMetal, 0, 0.82, -0.14);
+            const tip = add(head, S(0.070),
               new THREE.MeshStandardMaterial({ color: 0xff3355, emissive: 0xff2244, emissiveIntensity: 1.2 }),
-              0, 0.97, -0.14);
+              0, 1.06, -0.14);
             grp.userData.tip = tip;
             for (const side of [-1, 1]) {
-              const disc = add(head, new THREE.CylinderGeometry(0.15, 0.15, 0.07, 20), bellyMat,
-                side * 0.56, 0.14, -0.12);
+              // 耳盤：三層同心圓 + 中心燈
+              const disc = add(head, new THREE.CylinderGeometry(0.17, 0.17, 0.07, 26), darkMetal,
+                side * 0.57, 0.14, -0.12);
               disc.rotation.z = Math.PI / 2;
+              const disc2 = add(head, new THREE.CylinderGeometry(0.115, 0.115, 0.10, 26), skinMat,
+                side * 0.58, 0.14, -0.12);
+              disc2.rotation.z = Math.PI / 2;
+              const earLight = add(head, S(0.045),
+                new THREE.MeshStandardMaterial({ color: 0x22d8ff, emissive: 0x18b8e8, emissiveIntensity: 1.1 }),
+                side * 0.64, 0.14, -0.12);
+              earLight.castShadow = false;
+              // 臉頰鉚釘
+              for (let rv = 0; rv < 2; rv++)
+                add(head, S(0.026), darkMetal, side * (0.44 - rv * 0.02), -0.18 - rv * 0.14, 0.30 - rv * 0.05);
             }
-          } else if (conf.extras === "bubbles") { // 泡泡群
-            for (let i = 0; i < 9; i++) {
-              const r = 0.07 + Math.random() * 0.13;
-              add(grp, S(r), skinMat,
-                (Math.random() - 0.5) * 1.15, -0.35 + Math.random() * 1.05, -0.15 + Math.random() * 0.4);
+            // 嘴部揚聲器格柵（下顎前方橫條）
+            for (let gr = 0; gr < 4; gr++) {
+              const bar = add(jaw, new THREE.CylinderGeometry(0.016, 0.016, 0.34 - gr * 0.035, 8),
+                darkMetal, 0, -0.10 - gr * 0.055, 0.52 - gr * 0.02);
+              bar.rotation.z = Math.PI / 2;
+            }
+            // 胸口核心燈
+            const core = add(grp, S(0.11),
+              new THREE.MeshStandardMaterial({ color: 0x22d8ff, emissive: 0x18c8f0, emissiveIntensity: 1.3 }),
+              0, -0.78, 0.10, 1, 1, 0.5);
+            core.castShadow = false;
+            const coreRing = add(grp, new THREE.TorusGeometry(0.13, 0.025, 10, 30), accentMat, 0, -0.78, 0.12);
+            coreRing.castShadow = false;
+          } else if (conf.extras === "bubbles") { // 泡泡精靈：虹彩大泡+內部星星+小泡環繞
+            const orbit = new THREE.Group(); grp.add(orbit);
+            grp.userData.orbit = orbit;
+            // 主泡泡罩住頭部
+            const mainBubble = add(grp, S(0.78), skinMat, 0, 0.18, 0.02);
+            mainBubble.castShadow = false;
+            // 虹彩反光弧（彩色細環，模擬薄膜干涉色帶）
+            const rainbow = [0xff6b9d, 0xffb84d, 0xfff06b, 0x6bff9d, 0x6bd8ff, 0xb46bff];
+            rainbow.forEach((col, i) => {
+              const arc = add(grp, new THREE.TorusGeometry(0.72 - i * 0.035, 0.012, 8, 48, Math.PI * 0.85),
+                new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.5, depthWrite: false }),
+                0, 0.18, 0.10 + i * 0.012);
+              arc.rotation.z = Math.PI * 0.55; arc.castShadow = false;
+            });
+            // 高光點
+            const sparkle = add(grp, S(0.07), new THREE.MeshBasicMaterial({
+              color: 0xffffff, transparent: true, opacity: 0.85, depthWrite: false }), -0.34, 0.58, 0.62, 1, 1.6, 0.4);
+            sparkle.rotation.z = 0.6; sparkle.castShadow = false;
+            // 內部金色星星（八面體拉長）+ 小精靈光球
+            const starMat = new THREE.MeshPhysicalMaterial({ color: 0xffd94d, roughness: 0.2,
+              metalness: 0.6, emissive: 0xcc8f10, emissiveIntensity: 0.7, transparent: false, depthWrite: true });
+            const star = add(grp, new THREE.OctahedronGeometry(0.17), starMat, 0.30, -0.28, 0.42, 0.55, 1.5, 0.55);
+            star.castShadow = false;
+            grp.userData.star = star;
+            const fairy = add(grp, S(0.085), new THREE.MeshBasicMaterial({
+              color: 0xfff2b8, transparent: true, opacity: 0.95, depthWrite: false }), -0.32, -0.20, 0.40);
+            fairy.castShadow = false;
+            grp.userData.fairy = fairy;
+            // 環繞小泡泡（軌道群組旋轉漂浮）
+            for (let i = 0; i < 11; i++) {
+              const r = 0.06 + Math.random() * 0.12;
+              const a = (i / 11) * Math.PI * 2;
+              const b = add(orbit, S(r), skinMat,
+                Math.cos(a) * (0.85 + Math.random() * 0.25),
+                0.15 + Math.sin(a * 2) * 0.45 + (Math.random() - 0.5) * 0.3,
+                Math.sin(a) * 0.55);
+              b.castShadow = false;
+              const hl2 = add(b, S(r * 0.32), new THREE.MeshBasicMaterial({
+                color: 0xffffff, transparent: true, opacity: 0.8, depthWrite: false }),
+                -r * 0.4, r * 0.45, r * 0.8);
+              hl2.castShadow = false;
             }
           }
           grp.userData = { ...grp.userData, head, jaw, eyeMat, kind, eyelids, nostrilWings, neckFolds, baseScale: conf.scale * 0.75 };
@@ -1808,7 +2331,8 @@ export default {
           grp.traverse((o) => { // 角色最後繪製、不被透明物蓋住；材質強制寫深度
             o.renderOrder = 10;
             if (o.material) {
-              o.material.depthWrite = true;
+              // 虹彩泡泡等低不透明材質不寫深度，避免遮住內部星星/精靈
+              o.material.depthWrite = !(o.material.transparent && o.material.opacity < 0.5);
               o.material.clippingPlanes = [clipPlane];
             }
           });
@@ -1852,7 +2376,7 @@ export default {
                 o.material.envMapIntensity === 1) o.material.envMapIntensity = 0.15;
           });
         } catch (e) { /* 無 IBL 也能玩 */ }
-        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0 };
+        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0, bgFx };
         try {
           const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
             import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js"),
@@ -1883,8 +2407,73 @@ export default {
         (shake > 0 ? (Math.random() - 0.5) * shake * 0.012 : 0);
       t.camera.lookAt(0, 0, 0);
       const fever = mode === "fever" || mode === "rush";
+      // 背景聲光：通常冷藍紫（主題色）、聽牌粉紅脈衝、Fever 彩虹爆發+光束加速
+      {
+        const theme = THEMES[me ? me.theme : "cyber"];
+        const reach = !!(spin && spin.reach);
+        const bg = t.bgFx;
+        const spinSpeed = fever ? 0.00042 : reach ? 0.0002 : 0.000065;
+        bg.rays.rotation.z = now * spinSpeed;
+        bg.rays2.rotation.z = -now * spinSpeed * 1.45;
+        const pulse = reach ? 0.5 + 0.5 * Math.sin(now / 130) : 0;
+        if (fever) {
+          bg.rays.material.color.setHSL((now / 2600) % 1, 1, 0.62);
+          bg.rays2.material.color.setHSL((now / 2600 + 0.5) % 1, 1, 0.62);
+        } else if (reach) {
+          bg.rays.material.color.set("#ff2ea6");
+          bg.rays2.material.color.set("#ffe74c");
+        } else {
+          bg.rays.material.color.set(theme.neon);
+          bg.rays2.material.color.set(theme.neon2);
+        }
+        bg.rays.material.opacity = (fever ? 0.52 : reach ? 0.4 + pulse * 0.22 : 0.3) + lightFlash * 0.3;
+        bg.rays2.material.opacity = (fever ? 0.36 : reach ? 0.3 + pulse * 0.16 : 0.18) + lightFlash * 0.2;
+        bg.glows.forEach((sp, i) => {
+          sp.position.x = Math.sin(now / (2700 + i * 850) + i * 2.2) * 2.1;
+          sp.position.y = 0.6 + Math.cos(now / (3200 + i * 650) + i * 1.7) * 2.7;
+          if (fever) sp.material.color.setHSL((now / 2400 + i / 3) % 1, 1, 0.6);
+          else if (reach) sp.material.color.set(i % 2 ? "#ffe74c" : "#ff2ea6");
+          else sp.material.color.set([theme.neon, theme.neon2, theme.accent][i]);
+          sp.material.opacity = (fever ? 0.62 : reach ? 0.5 + pulse * 0.2 : 0.42) + lightFlash * 0.25;
+        });
+        // 星塵上漂 + 閃爍色
+        const pos = bg.particles.geometry.attributes.position;
+        const rise = fever ? 0.0035 : 0.0016;
+        for (let i = 0; i < bg.pSeed.length; i++) {
+          let y = bg.pPos[i * 3 + 1] + rise * (0.5 + (bg.pSeed[i] % 1));
+          if (y > 4.9) y = -4.9;
+          bg.pPos[i * 3 + 1] = y;
+          bg.pPos[i * 3] += Math.sin(now / 900 + bg.pSeed[i]) * 0.00045;
+        }
+        pos.needsUpdate = true;
+        if (fever) bg.particles.material.color.setHSL((now / 2000) % 1, 1, 0.72);
+        else if (reach) bg.particles.material.color.set("#ffb3e2");
+        else bg.particles.material.color.set(theme.pin);
+        bg.particles.material.opacity = 0.7 + lightFlash * 0.3;
+        // 舞台燈掃動（Fever 加速大掃、聽牌聚焦中央）
+        bg.beams.forEach(({ beam, spot, side }) => {
+          const sweep = fever ? Math.sin(now / 420 + side) * 0.62
+            : reach ? Math.sin(now / 700 + side * 2) * 0.16
+            : Math.sin(now / 1700 + side * 1.4) * 0.34;
+          beam.rotation.z = side * 0.34 + sweep;
+          beam.rotation.x = Math.sin(now / 1300 + side) * 0.1;
+          const col = fever ? null : reach ? "#ff2ea6" : side < 0 ? theme.neon : theme.neon2;
+          if (fever) {
+            beam.material.color.setHSL((now / 2200 + (side > 0 ? 0.5 : 0)) % 1, 1, 0.62);
+            spot.color.copy(beam.material.color);
+          } else {
+            beam.material.color.set(col);
+            spot.color.set(col);
+          }
+          beam.material.opacity = (fever ? 0.17 : reach ? 0.13 + pulse * 0.07 : 0.09) + lightFlash * 0.1;
+          spot.intensity = (fever ? 42 : reach ? 34 + pulse * 22 : 22) + lightFlash * 46;
+          spot.target.position.set(Math.sin(sweep) * -4.4 + side * 0.4, -2.2, 0.2);
+        });
+        t.scene.background.set(fever ? "#160a2e" : reach ? "#1c0718" : theme.bg[0]);
+      }
       t.ledMat.emissive.setHSL(fever ? (now / 900) % 1 : 0.52, 1, 0.55);
-      t.ledMat.emissiveIntensity = fever ? 1.6 : 0.85 + Math.sin(now / 700) * 0.15;
+      if (!fever && spin && spin.reach) t.ledMat.emissive.set("#ff2ea6");
+      t.ledMat.emissiveIntensity = (fever ? 1.6 : 0.85 + Math.sin(now / 700) * 0.15) + lightFlash * 0.7;
       t.rim.color.setHSL(fever ? (now / 700) % 1 : 0.52, 1, 0.6);
       t.rim2.color.setHSL(fever ? (now / 700 + 0.5) % 1 : 0.9, 1, 0.6);
       t.ornMesh.rotation.y = now / 480;
@@ -1938,6 +2527,25 @@ export default {
           (kind === "robot" ? 1.6 : 0.10) + (excited ? 0.55 + Math.sin(now / 90) * 0.25 : 0);
         if (grp.userData.tip)
           grp.userData.tip.material.emissiveIntensity = excited ? 1.8 : 1.0 + Math.sin(now / 300) * 0.3;
+        { // 角色專屬動畫：招財手揮動 / 火龍鼻煙 / 泡泡環繞漂浮
+          const ud2 = grp.userData;
+          if (ud2.paw) ud2.paw.rotation.z = -0.15 + Math.sin(now / (excited ? 160 : 320)) * 0.38;
+          if (ud2.orbit) { ud2.orbit.rotation.y = now / 2600; ud2.orbit.position.y = Math.sin(now / 700) * 0.05; }
+          if (ud2.star) { ud2.star.rotation.y = now / 500; ud2.star.position.y = -0.28 + Math.sin(now / 600) * 0.05; }
+          if (ud2.fairy) ud2.fairy.position.y = -0.20 + Math.sin(now / 480 + 2) * 0.07;
+          if (ud2.smoke) {
+            const { pos, seed } = ud2.smoke;
+            for (let i = 0; i < seed.length; i++) {
+              const life = (now / 1600 + seed[i]) % 1;
+              const side = i % 2 ? 1 : -1;
+              pos[i*3]   = side * (0.07 + life * 0.16) + Math.sin(now / 300 + i) * 0.02;
+              pos[i*3+1] = life * 0.42;
+              pos[i*3+2] = life * 0.34;
+            }
+            ud2.smoke.points.geometry.attributes.position.needsUpdate = true;
+            ud2.smoke.points.material.opacity = excited ? 0.55 : 0.32;
+          }
+        }
       }
       windmills.forEach((wm, i) => { t.wmMeshes[i].rotation.z = -wm.a; });
       t.ballPool.forEach((m, i) => {
@@ -1956,7 +2564,7 @@ export default {
       for (let i = confetti.length; i < 160; i++) t.confPos[i * 3 + 1] = -99;
       t.confGeo.attributes.position.needsUpdate = true;
       t.tex.needsUpdate = true;
-      if (t.bloom) t.bloom.strength = fever ? 0.8 : 0.45;
+      if (t.bloom) t.bloom.strength = (fever ? 0.8 : 0.45) + lightFlash * 0.55;
       if (t.composer) t.composer.render();
       else t.renderer.render(t.scene, t.camera);
     }
@@ -1970,6 +2578,12 @@ export default {
       const firing = fireRate > 0.01 && $("pk-auth").hidden && $("pk-rank").hidden;
       if (firing && now - lastFire > 1000 / fireRate) fire(); // 全自動，速度由左滾輪控制
       step(dt);
+      lightFlash = Math.max(0, lightFlash - dt * 2.6);
+      const reachNow = !!(spin && spin.reach);
+      if (reachNow !== loop._reach) {
+        loop._reach = reachNow;
+        $("pk-machine").classList.toggle("reach", reachNow);
+      }
       draw(now);
       if (three) renderThree(now);
       raf = requestAnimationFrame(loop);
@@ -1978,6 +2592,7 @@ export default {
 
     return () => {
       cancelAnimationFrame(raf);
+      stopBgm();
       
       canvas.removeEventListener("wheel", onWheel);
       $("pk-machine").removeEventListener("wheel", onWheel);

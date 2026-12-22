@@ -1,16 +1,17 @@
 // 記憶翻牌（Three.js 版）：4x4 立體卡牌翻轉，找出 8 對。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 export default {
   mount(root, ctx) {
     const icons = ["🍓", "🐱", "🚀", "🎈", "🍩", "🌻", "🎸", "🐳"];
     let best = ctx.storage.get("best", null);
     root.innerHTML = `
-      <div class="toolbar"><span class="counter">步數 <strong id="moves">0</strong></span>
-      <span class="counter">配對 <strong id="pairs">0</strong>/8</span>
-      <span class="counter">最佳 <strong id="best">${best === null ? "—" : best + " 步"}</strong></span>
-      <button class="btn" id="restart">重開</button></div>
-      <div id="stage"></div><p class="hint" id="msg">翻兩張，圖案一樣就配對成功。</p>`;
+      <div class="toolbar"><span class="counter">${t("memory.moves")} <strong id="moves">0</strong></span>
+      <span class="counter">${t("memory.pairs")} <strong id="pairs">0</strong>/8</span>
+      <span class="counter">${t("common.best")} <strong id="best">${best === null ? "—" : t("memory.bestMoves", { n: best })}</strong></span>
+      <button class="btn" id="restart">${t("memory.restart")}</button></div>
+      <div id="stage"></div><p class="hint" id="msg">${t("memory.hint")}</p>`;
     const movesEl = root.querySelector("#moves"), pairsEl = root.querySelector("#pairs"),
       bestEl = root.querySelector("#best"), msg = root.querySelector("#msg");
     let open = [], lock = false, moves = 0, pairs = 0, timer = null;
@@ -67,7 +68,7 @@ export default {
       if (timer) clearTimeout(timer);
       open = []; lock = false; moves = 0; pairs = 0;
       movesEl.textContent = 0; pairsEl.textContent = 0;
-      msg.textContent = "翻兩張，圖案一樣就配對成功。";
+      msg.textContent = t("memory.hint");
       buildCards();
     }
     function flip(card) {
@@ -83,10 +84,10 @@ export default {
         pairs++; pairsEl.textContent = pairs;
         ctx.audio.play("ding");
         if (pairs === 8) {
-          msg.textContent = `完成！用了 ${moves} 步。`;
+          msg.textContent = t("memory.done", { n: moves });
           if (best === null || moves < best) {
             best = moves; ctx.storage.set("best", best);
-            bestEl.textContent = best + " 步"; msg.textContent += " 新紀錄！";
+            bestEl.textContent = t("memory.bestMoves", { n: best }); msg.textContent += t("common.newRecord");
           }
         }
       } else {
@@ -100,7 +101,7 @@ export default {
 
     createStage(root.querySelector("#stage"), { height: 560, cameraZ: 10.6 }).then((s) => {
       if (disposed) { s && s.dispose(); return; }
-      if (!s) { msg.textContent = "3D 載入失敗，請檢查網路後重新整理。"; return; }
+      if (!s) { msg.textContent = t("site.3dFail"); return; }
       stage = s;
       s.onTick = (dt, now) => {
         cards.forEach((c, i) => {

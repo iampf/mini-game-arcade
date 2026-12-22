@@ -1,6 +1,7 @@
 // 捏泡泡紙（Three.js 版）：80 顆立體透明泡泡，點按或拖曳連捏，
 // 可切換材質顏色，隨時換一張新紙。工具列與音效沿用原版。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 const MATERIALS = {
   classic: { color: 0xbfe3f2, emissive: 0x1a3a4a },
@@ -15,19 +16,19 @@ export default {
     let count = 0;
     root.innerHTML = `
       <div class="toolbar">
-        <label>材質
+        <label>${t("bubble.material")}
           <select id="material">
-            <option value="classic">經典透明</option>
-            <option value="pink">櫻花粉</option>
-            <option value="mint">薄荷綠</option>
-            <option value="gold">金箔</option>
+            <option value="classic">${t("bubble.classic")}</option>
+            <option value="pink">${t("bubble.pink")}</option>
+            <option value="mint">${t("bubble.mint")}</option>
+            <option value="gold">${t("bubble.gold")}</option>
           </select>
         </label>
-        <span class="counter">已捏 <strong id="count">0</strong> 下</span>
-        <button class="primary" id="reset">↺ 換一張新紙</button>
+        <span class="counter">${t("bubble.count", { n: '<strong id="count">0</strong>' })}</span>
+        <button class="primary" id="reset">${t("bubble.reset")}</button>
       </div>
-      <section class="bubble-board" aria-label="泡泡紙"></section>
-      <p class="hint">按住拖曳可以連續捏一整排。</p>`;
+      <section class="bubble-board" aria-label="${t("bubble.board")}"></section>
+      <p class="hint">${t("bubble.hint")}</p>`;
 
     const board = root.querySelector(".bubble-board");
     const materialSelect = root.querySelector("#material");
@@ -92,7 +93,7 @@ export default {
       if (disposed) { if (s) s.dispose(); return; }
       stage = s;
       if (!stage) {
-        board.innerHTML = `<p class="hint">3D 載入失敗，請檢查網路後重新整理。</p>`;
+        board.innerHTML = `<p class="hint">${t("site.3dFail")}</p>`;
         return;
       }
       const { THREE, scene } = stage;

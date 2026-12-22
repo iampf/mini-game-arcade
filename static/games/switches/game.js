@@ -1,18 +1,19 @@
 // 開關板（Three.js 版）：6 個撥桿開關（底座+撥桿旋轉+標籤）
 // + 舒壓大紅鈕（圓柱大按鈕），隨時還原。工具列與音效沿用原版。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
-const LABELS = ["煩惱", "加班", "塞車", "考試", "老闆", "星期一"];
+const LABELS = t("switches.labels");
 
 export default {
   mount(root, ctx) {
     let count = 0;
     root.innerHTML = `
       <div class="toolbar">
-        <span class="counter">已切換 <strong id="count">0</strong> 下</span>
-        <button class="primary" id="reset">↺ 全部還原</button>
+        <span class="counter">${t("switches.count", { n: '<strong id="count">0</strong>' })}</span>
+        <button class="primary" id="reset">${t("common.resetAll")}</button>
       </div>
-      <section class="switch-board" aria-label="開關板"></section>`;
+      <section class="switch-board" aria-label="${t("switches.board")}"></section>`;
 
     const board = root.querySelector(".switch-board");
     const countEl = root.querySelector("#count");
@@ -94,10 +95,10 @@ export default {
       btn.position.z = 0.32;
       btn.castShadow = true;
       grp.add(btn);
-      const lab = stage.textSprite("按我", { size: 64, w: 1.1, color: "#ffffff", shadow: "#7f1005" });
+      const lab = stage.textSprite(t("switches.pressMe"), { size: 64, w: 1.1, color: "#ffffff", shadow: "#7f1005" });
       lab.position.set(0, 0, 0.72);
       grp.add(lab);
-      const sub = stage.textSprite("舒壓大紅鈕", { size: 52, w: 1.7, color: "#ffcdd2", shadow: "#0b1026" });
+      const sub = stage.textSprite(t("switches.bigRed"), { size: 52, w: 1.7, color: "#ffcdd2", shadow: "#0b1026" });
       sub.position.set(0, -1.55, 0.1);
       grp.add(sub);
       scene.add(grp);
@@ -114,7 +115,7 @@ export default {
       if (disposed) { if (s) s.dispose(); return; }
       stage = s;
       if (!stage) {
-        board.innerHTML = `<p class="hint">3D 載入失敗，請檢查網路後重新整理。</p>`;
+        board.innerHTML = `<p class="hint">${t("site.3dFail")}</p>`;
         return;
       }
       const { THREE, scene } = stage;

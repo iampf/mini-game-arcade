@@ -1,15 +1,16 @@
 // 反應速度（Three.js 版）：3D 燈球變綠立刻點，測毫秒數。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 export default {
   mount(root, ctx) {
     let best = ctx.storage.get("best", null);
     root.innerHTML = `
       <div class="toolbar">
-        <span class="counter">最佳紀錄 <strong id="best">${best === null ? "—" : best + " ms"}</strong></span>
+        <span class="counter">${t("common.bestRecord")} <strong id="best">${best === null ? "—" : best + " ms"}</strong></span>
       </div>
       <div id="stage"></div>
-      <p class="hint" id="msg">點一下燈球開始，變綠的瞬間立刻點下去，太早點會失敗喔。</p>`;
+      <p class="hint" id="msg">${t("reaction.hint")}</p>`;
     const bestEl = root.querySelector("#best"), msg = root.querySelector("#msg");
     let state = "idle", timer = null, startAt = 0, stage = null, disposed = false;
     let ballMat = null, ring = null, pulse = 0;
@@ -21,29 +22,29 @@ export default {
     function press() {
       if (state === "idle") {
         state = "waiting";
-        setState("等它變綠……", 0xd32f2f, 0x660000);
+        setState(t("reaction.wait"), 0xd32f2f, 0x660000);
         timer = setTimeout(() => {
           state = "ready"; startAt = performance.now(); pulse = 1;
-          setState("點！", 0x2ee66b, 0x00aa33);
+          setState(t("reaction.go"), 0x2ee66b, 0x00aa33);
         }, 1200 + Math.random() * 3000);
       } else if (state === "waiting") {
         clearTimeout(timer); state = "idle"; ctx.audio.play("buzz");
-        setState("太早了！點一下再試", 0x8d6e63, 0x331a00);
+        setState(t("reaction.tooEarly"), 0x8d6e63, 0x331a00);
       } else if (state === "ready") {
         const ms = Math.round(performance.now() - startAt);
         state = "idle"; ctx.audio.play("ding"); pulse = 1;
         let note = "";
         if (best === null || ms < best) {
           best = ms; ctx.storage.set("best", best);
-          bestEl.textContent = best + " ms"; note = "，新紀錄！";
+          bestEl.textContent = best + " ms"; note = t("common.newRecord");
         }
-        setState(`${ms} ms${note}　點一下再來`, 0x42a5f5, 0x0d47a1);
+        setState(t("reaction.result", { ms, note }), 0x42a5f5, 0x0d47a1);
       }
     }
 
     createStage(root.querySelector("#stage"), { height: 460 }).then((s) => {
       if (disposed) { s && s.dispose(); return; }
-      if (!s) { msg.textContent = "3D 載入失敗，請檢查網路後重新整理。"; return; }
+      if (!s) { msg.textContent = t("site.3dFail"); return; }
       stage = s;
       const { THREE, scene } = s;
       const base = new THREE.Mesh(
@@ -63,7 +64,7 @@ export default {
         new THREE.TorusGeometry(2.05, 0.07, 12, 64),
         new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x00e5ff, emissiveIntensity: 1.8 }));
       ring.position.y = 0.55; ring.rotation.x = Math.PI / 2.4; scene.add(ring);
-      const label = s.textSprite("點我", { size: 72, color: "#ffffff", shadow: "#00e5ff", w: 1.5 });
+      const label = s.textSprite(t("reaction.tapMe"), { size: 72, color: "#ffffff", shadow: "#00e5ff", w: 1.5 });
       label.position.set(0, 0.55, 1.7); scene.add(label);
       s.pickable(ball, press);
       s.pickable(base, press);

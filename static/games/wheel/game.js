@@ -1,14 +1,15 @@
 // 幸運轉盤（Three.js 版）：立體轉盤緩動停在選中格。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 export default {
   mount(root, ctx) {
-    const prizes = ["🍜 拉麵", "🍱 便當", "🍔 漢堡", "🥗 沙拉", "🍕 披薩", "🍣 壽司", "🌮 捲餅", "🍰 甜點先行"];
+    const prizes = t("wheel.prizes");
     const colors = ["#ffb3c8", "#ffd6a5", "#fdffb6", "#caffbf", "#9bf6ff", "#a0c4ff", "#bdb2ff", "#ffc6ff"];
     root.innerHTML = `
       <div id="stage"></div>
-      <div class="toolbar" style="justify-content:center"><button class="btn" id="spin">轉！</button></div>
-      <p class="hint" id="msg">今天吃什麼，轉盤說了算。</p>`;
+      <div class="toolbar" style="justify-content:center"><button class="btn" id="spin">${t("wheel.spin")}</button></div>
+      <p class="hint" id="msg">${t("wheel.hint")}</p>`;
     const msg = root.querySelector("#msg"), btn = root.querySelector("#spin");
     let angle = 0, timer = null, spinning = false;
     let stage = null, disposed = false, wheelGroup = null, spinAnim = null;
@@ -39,7 +40,7 @@ export default {
 
     createStage(root.querySelector("#stage"), { height: 560, cameraZ: 11 }).then((s) => {
       if (disposed) { s && s.dispose(); return; }
-      if (!s) { msg.textContent = "3D 載入失敗，請檢查網路後重新整理。"; return; }
+      if (!s) { msg.textContent = t("site.3dFail"); return; }
       stage = s;
       const { THREE, scene } = s;
       wheelGroup = new THREE.Group();
@@ -96,7 +97,7 @@ export default {
 
     btn.addEventListener("click", () => {
       if (spinning) return;
-      spinning = true; msg.textContent = "轉啊轉……"; ctx.audio.play("toggle", true);
+      spinning = true; msg.textContent = t("wheel.spinning"); ctx.audio.play("toggle", true);
       const idx = Math.floor(Math.random() * prizes.length);
       // 指針在正上方，要讓第 idx 格中心停在指針下（順時針轉 = rotation.z 遞減）
       const targetDeg = 360 * 5 + (360 - (idx * 45 + 22.5));
@@ -110,7 +111,7 @@ export default {
       }
       timer = setTimeout(() => {
         spinning = false; ctx.audio.play("ding");
-        msg.textContent = `就決定是 ${prizes[idx]}！`;
+        msg.textContent = t("wheel.result", { prize: prizes[idx] });
       }, 3300);
     });
     return () => { disposed = true; if (timer) clearTimeout(timer); if (stage) stage.dispose(); };

@@ -1,6 +1,7 @@
 // 機械鍵盤（Three.js 版）：3D 鍵帽陣列，點按或敲實體鍵盤，
 // 按下時鍵帽下沉回彈 + 青軸音效。含 SPACE 寬鍵。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 const ROWS = ["1234567890", "QWERTYUIOP", "ASDFGHJKL", "ZXCVBNM"];
 const ROW_COLORS = [0x8ecae6, 0xf4f6f8, 0xf4f6f8, 0xffd6a5];
@@ -10,10 +11,10 @@ export default {
     let count = 0;
     root.innerHTML = `
       <div class="toolbar">
-        <span class="counter">已敲 <strong id="count">0</strong> 下</span>
+        <span class="counter">${t("keyboard.count", { n: '<strong id="count">0</strong>' })}</span>
       </div>
-      <section class="kb-board" aria-label="機械鍵盤"></section>
-      <p class="hint">可以直接敲你的實體鍵盤。</p>`;
+      <section class="kb-board" aria-label="${t("keyboard.board")}"></section>
+      <p class="hint">${t("keyboard.hint")}</p>`;
 
     const board = root.querySelector(".kb-board");
     const countEl = root.querySelector("#count");
@@ -76,7 +77,7 @@ export default {
       if (disposed) { if (s) s.dispose(); return; }
       stage = s;
       if (!stage) {
-        board.innerHTML = `<p class="hint">3D 載入失敗，請檢查網路後重新整理。</p>`;
+        board.innerHTML = `<p class="hint">${t("site.3dFail")}</p>`;
         return;
       }
       const { THREE, scene } = stage;

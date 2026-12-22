@@ -1,7 +1,8 @@
 // 外殼：首頁遊戲列表 + 路由（/play/<id>，相容舊 #/<id>）+ 會員登入。
 // 不登入也能玩全部遊戲；登入後最佳紀錄可跨裝置保存。
 
-import { GAMES } from "/js/games.js";
+import { GAMES, gameText } from "/js/games.js";
+import { t, lang, setLang, LANGS } from "/js/i18n.js";
 import { audio } from "/js/audio.js";
 
 const homeEl = document.getElementById("home");
@@ -13,6 +14,22 @@ const soundBtn = document.getElementById("sound-toggle");
 const authBtn = document.getElementById("auth-btn");
 
 let currentUser = null; // { username, scores } | null
+
+/* ---------- i18n 靜態文字 ---------- */
+document.documentElement.lang =
+  (LANGS.find((l) => l.code === lang) || LANGS[0]).htmlLang;
+backBtn.textContent = t("site.back");
+document.getElementById("home").setAttribute("aria-label", t("site.homeLabel"));
+document.getElementById("footer-text").textContent = t("site.footer");
+document.getElementById("auth-username-label").textContent = t("auth.username");
+document.getElementById("auth-password-label").textContent = t("auth.password");
+document.getElementById("auth-hint").textContent = t("auth.hint");
+document.getElementById("auth-close").setAttribute("aria-label", t("auth.close"));
+document.getElementById("auth-modal").setAttribute("aria-label", t("auth.titleLogin"));
+const langSelect = document.getElementById("lang-select");
+langSelect.value = lang;
+langSelect.setAttribute("aria-label", t("site.langLabel"));
+langSelect.addEventListener("change", () => setLang(langSelect.value));
 
 soundBtn.addEventListener("click", () => {
   audio.setEnabled(!audio.enabled);
@@ -35,9 +52,9 @@ function renderHome() {
     card.href = "/play/" + game.id;
     card.innerHTML =
       `<span class="emoji">${game.emoji}</span>` +
-      `<span class="title">${game.title}</span>` +
-      `<span class="desc">${game.desc}</span>` +
-      `<span class="tag">${game.tag}</span>`;
+      `<span class="title">${gameText(game, "title")}</span>` +
+      `<span class="desc">${gameText(game, "desc")}</span>` +
+      `<span class="tag">${gameText(game, "tag")}</span>`;
     card.addEventListener("click", (e) => {
       e.preventDefault();
       navigate("/play/" + game.id);
@@ -55,14 +72,14 @@ let authMode = "login";
 function setAuthMode(mode) {
   authMode = mode;
   document.getElementById("auth-title").textContent =
-    mode === "login" ? "會員登入" : "註冊會員";
+    mode === "login" ? t("auth.titleLogin") : t("auth.titleRegister");
   document.getElementById("auth-submit").textContent =
-    mode === "login" ? "登入" : "註冊並登入";
+    mode === "login" ? t("auth.login") : t("auth.submitRegister");
   document.getElementById("auth-email-wrap").hidden = mode === "login";
   document.getElementById("auth-switch-text").textContent =
-    mode === "login" ? "還沒有帳號？" : "已經有帳號了？";
+    mode === "login" ? t("auth.noAccount") : t("auth.hasAccount");
   document.getElementById("auth-switch-btn").textContent =
-    mode === "login" ? "註冊" : "登入";
+    mode === "login" ? t("auth.register") : t("auth.login");
   errorEl.textContent = "";
 }
 document.getElementById("auth-switch-btn").addEventListener("click", () =>
@@ -73,11 +90,11 @@ document.getElementById("auth-close").addEventListener("click", () => {
 modal.addEventListener("click", (e) => { if (e.target === modal) modal.hidden = true; });
 
 function refreshAuthBtn() {
-  authBtn.textContent = currentUser ? "👤 " + currentUser.username : "登入";
+  authBtn.textContent = currentUser ? "👤 " + currentUser.username : t("auth.login");
 }
 authBtn.addEventListener("click", async () => {
   if (currentUser) {
-    if (confirm(`要登出 ${currentUser.username} 嗎？`)) {
+    if (confirm(t("auth.logoutConfirm", { name: currentUser.username }))) {
       await fetch("/api/logout", { method: "POST" }).catch(() => {});
       currentUser = null;
       refreshAuthBtn();
@@ -98,7 +115,7 @@ form.addEventListener("submit", async (e) => {
       body: JSON.stringify(data),
     });
     const payload = await res.json();
-    if (!res.ok) throw new Error(payload.error || "失敗，請再試一次");
+    if (!res.ok) throw new Error(payload.error || t("auth.fail"));
     await loadMe();
     modal.hidden = true;
     form.reset();
@@ -133,6 +150,8 @@ function makeCtx(gameId) {
   const prefix = "arcade:" + gameId + ":";
   return {
     audio,
+    t,
+    lang,
     get user() { return currentUser; },
     storage: {
       get(key, fallback) {
@@ -181,18 +200,22 @@ async function route() {
     homeEl.hidden = false;
     rootEl.hidden = true;
     backBtn.hidden = true;
-    titleEl.textContent = "啵啵小遊戲所";
-    taglineEl.textContent = "選一個遊戲，玩膩了隨時換下一個。不用登入也能玩，登入可跨裝置保存紀錄。";
-    document.title = "啵啵小遊戲所｜免費線上小遊戲集合，捏泡泡紙、打地鼠、反應速度";
+    titleEl.textContent = t("site.title");
+    taglineEl.textContent = t("site.tagline");
+    if (lang === "zh") {
+      document.title = "啵啵小遊戲所｜免費線上小遊戲集合，捏泡泡紙、打地鼠、反應速度";
+    } else {
+      document.title = t("site.title");
+    }
     return;
   }
 
   homeEl.hidden = true;
   rootEl.hidden = false;
   backBtn.hidden = false;
-  titleEl.textContent = game.emoji + " " + game.title;
-  taglineEl.textContent = game.desc;
-  document.title = game.title + "｜啵啵小遊戲所";
+  titleEl.textContent = game.emoji + " " + gameText(game, "title");
+  taglineEl.textContent = gameText(game, "desc");
+  document.title = gameText(game, "title") + "｜" + t("site.title");
 
   const link = document.createElement("link");
   link.rel = "stylesheet";
@@ -205,7 +228,7 @@ async function route() {
     if (currentGameId() !== game.id) return;
     currentCleanup = mod.default.mount(rootEl, makeCtx(game.id)) || null;
   } catch (e) {
-    rootEl.innerHTML = "<p class='hint'>遊戲載入失敗，請重新整理再試一次。</p>";
+    rootEl.innerHTML = `<p class="hint">${t("site.loadFail")}</p>`;
   }
 }
 

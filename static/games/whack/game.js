@@ -1,18 +1,19 @@
 // 打地鼠（Three.js 版）：3x3 土丘與 3D 地鼠，30 秒速度遞增。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 export default {
   mount(root, ctx) {
     let best = ctx.storage.get("best", 0);
     root.innerHTML = `
       <div class="toolbar">
-        <span class="counter">分數 <strong id="score">0</strong></span>
-        <span class="counter">時間 <strong id="time">30</strong></span>
-        <span class="counter">最佳 <strong id="best">${best}</strong></span>
-        <button class="btn" id="start">開始</button>
+        <span class="counter">${t("whack.score")} <strong id="score">0</strong></span>
+        <span class="counter">${t("common.time")} <strong id="time">30</strong></span>
+        <span class="counter">${t("common.best")} <strong id="best">${best}</strong></span>
+        <button class="btn" id="start">${t("common.start")}</button>
       </div>
       <div id="stage"></div>
-      <p class="hint" id="msg">地鼠冒頭就點它，30 秒看你能打幾隻。</p>`;
+      <p class="hint" id="msg">${t("whack.hint")}</p>`;
     const scoreEl = root.querySelector("#score"), timeEl = root.querySelector("#time"),
       bestEl = root.querySelector("#best"), msg = root.querySelector("#msg");
     let score = 0, left = 30, active = -1, timers = [], playing = false;
@@ -37,7 +38,7 @@ export default {
 
     createStage(root.querySelector("#stage"), { height: 520, cameraY: 2.4, cameraZ: 10.5, groundY: -2.9 }).then((s) => {
       if (disposed) { s && s.dispose(); return; }
-      if (!s) { msg.textContent = "3D 載入失敗，請檢查網路後重新整理。"; return; }
+      if (!s) { msg.textContent = t("site.3dFail"); return; }
       stage = s;
       const { THREE, scene } = s;
       const field = new THREE.Mesh(

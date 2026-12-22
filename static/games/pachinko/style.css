@@ -278,3 +278,41 @@
   .pk-dial-value { font-size: .85rem; }
   .pk-dial-hint { font-size: .68rem; }
 }
+
+/* 背景聲光：機台外圍極光暈染 + 聽牌/Fever 外發光（與盤面光效同步） */
+.pk-wrap { position: relative; isolation: isolate; }
+.pk-wrap::before {
+  content: ""; position: absolute; inset: -6% -8%; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(42% 34% at 18% 22%, rgba(0,229,255,.34), transparent 70%),
+    radial-gradient(46% 38% at 84% 30%, rgba(255,46,166,.30), transparent 70%),
+    radial-gradient(55% 42% at 50% 92%, rgba(124,77,255,.34), transparent 72%);
+  filter: blur(26px) saturate(1.35);
+  animation: pk-aurora 11s ease-in-out infinite alternate;
+}
+@keyframes pk-aurora {
+  from { transform: translate(-2.5%, -1.5%) rotate(-1.2deg) scale(1); opacity: .75; }
+  to   { transform: translate(2.5%, 2%) rotate(1.4deg) scale(1.07); opacity: 1; }
+}
+.pk-machine { transition: box-shadow .35s ease; }
+.pk-machine.reach {
+  box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 44px rgba(255,46,166,.65),
+    0 0 0 2px rgba(255,46,166,.55), inset 0 1px 0 rgba(255,255,255,.22);
+  animation: pk-reach-pulse .52s ease-in-out infinite alternate;
+}
+@keyframes pk-reach-pulse {
+  from { box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 26px rgba(255,46,166,.45), 0 0 0 2px rgba(255,46,166,.4); }
+  to   { box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 58px rgba(255,46,166,.85), 0 0 0 2px rgba(255,231,76,.7); }
+}
+.pk-machine.fever {
+  animation: pk-fever-hue 1.6s linear infinite;
+}
+@keyframes pk-fever-hue {
+  0%   { box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 52px rgba(255,46,166,.8), 0 0 0 2px rgba(255,231,76,.7); }
+  33%  { box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 52px rgba(0,229,255,.8), 0 0 0 2px rgba(255,46,166,.7); }
+  66%  { box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 52px rgba(255,214,64,.85), 0 0 0 2px rgba(0,229,255,.7); }
+  100% { box-shadow: 0 30px 70px rgba(0,0,0,.6), 0 0 52px rgba(255,46,166,.8), 0 0 0 2px rgba(255,231,76,.7); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pk-wrap::before, .pk-machine.reach, .pk-machine.fever { animation: none; }
+}

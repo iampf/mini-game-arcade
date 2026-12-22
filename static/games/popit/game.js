@@ -1,5 +1,6 @@
 // 矽膠推泡泡 Pop It（Three.js 版）：6x8 彩虹圓頂，點擊推入/推出，隨時還原。
 import { createStage } from "../../js/three-stage.js";
+import { t } from "../../js/i18n.js";
 
 const COLORS = [0xef5350, 0xff9800, 0xffca28, 0x66bb6a, 0x26a69a, 0x42a5f5, 0x7e57c2, 0xec407a];
 const ROWS = 6, COLS = 8;
@@ -9,10 +10,10 @@ export default {
     let count = 0;
     root.innerHTML = `
       <div class="toolbar">
-        <span class="counter">已推 <strong id="count">0</strong> 下</span>
-        <button class="primary" id="reset">↺ 全部還原</button>
+        <span class="counter">${t("popit.count", { n: '<strong id="count">0</strong>' })}</span>
+        <button class="primary" id="reset">${t("common.resetAll")}</button>
       </div>
-      <section class="popit-board" aria-label="矽膠推泡泡"></section>`;
+      <section class="popit-board" aria-label="${t("popit.board")}"></section>`;
 
     const board = root.querySelector(".popit-board");
     const countEl = root.querySelector("#count");
@@ -64,7 +65,7 @@ export default {
       if (disposed) { if (s) s.dispose(); return; }
       stage = s;
       if (!stage) {
-        board.innerHTML = `<p class="hint">3D 載入失敗，請檢查網路後重新整理。</p>`;
+        board.innerHTML = `<p class="hint">${t("site.3dFail")}</p>`;
         return;
       }
       const { THREE, scene } = stage;
