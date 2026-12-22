@@ -929,7 +929,7 @@ export default {
     });
 
     /* ---------- 機會按鈕：聽牌連打，滿格當下判定+框立刻消失 ---------- */
-    const CHANCE_GOAL = 15;
+    const CHANCE_GOAL = 8; // 連打放寬：8 次滿格，手機連點也來得及
     function chanceFx(success, weak) { // 成功/失敗特效當下播放，明確區分
       if (success) {
         flash(t("chanceSuccess"), "win");
@@ -959,7 +959,7 @@ export default {
       if (!spin || !spin.reach || spin.chanceDone) return;
       spin.chanceClicks = (spin.chanceClicks || 0) + 1;
       lightFlash = Math.max(lightFlash, 0.45);
-      tone(520 + spin.chanceClicks * 36, 0.09, "square", 0.06);
+      tone(520 + spin.chanceClicks * 70, 0.09, "square", 0.06);
       $("pk-chance-fill").style.width = Math.min(100, spin.chanceClicks / CHANCE_GOAL * 100) + "%";
       if (spin.chanceClicks >= CHANCE_GOAL) { // 滿格當下判定，框立刻消失
         spin.chanceDone = true; spin.chanceRolled = true;
@@ -1409,9 +1409,9 @@ export default {
 
     /* 吃角子老虎機滾輪：三個直式窗格，數字條連續捲動（reelPos 位移驅動）
        窗格在液晶下半部（LCD.y+126 起），角色縮小在上方，互不遮擋 */
-    const REEL = { w: 56, h: 78, cell: 39, gap: 64 };
+    const REEL = { w: 56, h: 96, cell: 32, gap: 64 }; // 每窗顯示 3 個數字（上/中讀線/下），cell=h/3
     function drawReels(now, theme) {
-      const reelTop = LCD.y + LCD.h - 92;
+      const reelTop = LCD.y + LCD.h - 110; // 窗高 96，底部維持 LCD 下緣內 14px
       const housingW = REEL.gap * 2 + REEL.w + 20;
       const hx = W / 2 - housingW / 2, hy = reelTop - 7;
       g.save();
@@ -1449,7 +1449,7 @@ export default {
         for (let k = -2; k <= 2; k++) {
           const d = ((base + k) % 9 + 9) % 9 + 1;
           const y = centerY + (k + frac) * REEL.cell;
-          g.font = "bold 34px sans-serif";
+          g.font = "bold 27px sans-serif";
           g.fillStyle = d === 7 ? "#d32f2f" : "#1a2a6b";
           g.fillText(String(d), cx, y + 1);
           // 格線
@@ -1458,8 +1458,8 @@ export default {
         }
         // 上下漸層遮罩（滾輪弧面陰影）
         const mask = g.createLinearGradient(0, reelTop, 0, reelTop + REEL.h);
-        mask.addColorStop(0, "rgba(10,8,20,.88)"); mask.addColorStop(0.28, "rgba(10,8,20,0)");
-        mask.addColorStop(0.72, "rgba(10,8,20,0)"); mask.addColorStop(1, "rgba(10,8,20,.88)");
+        mask.addColorStop(0, "rgba(10,8,20,.5)"); mask.addColorStop(0.2, "rgba(10,8,20,0)");
+        mask.addColorStop(0.8, "rgba(10,8,20,0)"); mask.addColorStop(1, "rgba(10,8,20,.5)");
         g.fillStyle = mask; g.fillRect(x, reelTop, REEL.w, REEL.h);
         // 玻璃反光斜紋
         g.fillStyle = "rgba(255,255,255,.16)";
@@ -3038,7 +3038,7 @@ export default {
           grp.scale.setScalar(conf.scale * 0.75);
           grp.visible = false;
           // 裁切平面：角色身體不得垂到滾輪窗格（LCD.y+119）以下，數字永遠完整可見
-          const [, clipY] = to3D(W / 2, LCD.y + 119);
+          const [, clipY] = to3D(W / 2, LCD.y + LCD.h - 110); // 滾輪窗頂，角色不遮三排數字
           const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -clipY);
           grp.traverse((o) => { // 角色最後繪製、不被透明物蓋住；材質強制寫深度
             o.renderOrder = 10;
