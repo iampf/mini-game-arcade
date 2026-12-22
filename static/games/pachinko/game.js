@@ -789,15 +789,18 @@ export default {
       g.strokeStyle = "rgba(220,235,245,.75)"; g.lineWidth = 3;
       g.beginPath(); g.moveTo(W - 46, 330); g.lineTo(W - 46, ATTACKER.y); g.stroke();
       const plate = g.createLinearGradient(0, 38, 0, 72);
-      plate.addColorStop(0, "#f4f7fa"); plate.addColorStop(0.5, "#9aa7ba"); plate.addColorStop(1, "#e6ecf3");
+      plate.addColorStop(0, "#2a3550"); plate.addColorStop(0.5, "#0d1424"); plate.addColorStop(1, "#1c2740");
       g.fillStyle = plate;
       g.beginPath(); g.roundRect(W/2 - 128, 38, 256, 34, 17); g.fill();
       g.strokeStyle = theme.accent; g.lineWidth = 2; g.stroke();
-      g.fillStyle = "#26324a"; g.font = "bold 20px sans-serif"; g.textAlign = "center";
-      g.fillText("柏青哥 PACHINKO", W / 2, 62);
-      g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.4)";
-      g.font = "bold 15px sans-serif"; g.fillText("◀ 左打", 74, 104);
-      g.fillStyle = mode !== "normal" ? theme.accent : "rgba(255,255,255,.4)";
+      g.font = "bold 20px sans-serif"; g.textAlign = "center";
+      g.lineWidth = 4; g.strokeStyle = "#000000"; g.strokeText("柏青哥 PACHINKO", W / 2, 62);
+      g.fillStyle = "#ffd75e"; g.fillText("柏青哥 PACHINKO", W / 2, 62);
+      g.font = "bold 15px sans-serif"; g.lineWidth = 4; g.strokeStyle = "rgba(0,0,0,.85)";
+      g.strokeText("◀ 左打", 74, 104); g.strokeText("右打 ▶", W - 74, 104);
+      g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.55)";
+      g.fillText("◀ 左打", 74, 104);
+      g.fillStyle = mode !== "normal" ? theme.accent : "rgba(255,255,255,.55)";
       g.fillText("右打 ▶", W - 74, 104);
 
       // 液晶演出畫面
@@ -1145,10 +1148,10 @@ export default {
         key.castShadow = true;
         key.shadow.mapSize.set(1024, 1024);
         scene.add(key);
-        const rim = new THREE.PointLight(0x00e5ff, 18, 30);
+        const rim = new THREE.PointLight(0x00e5ff, 6, 30);
         rim.position.set(-4, 2, 4);
         scene.add(rim);
-        const rim2 = new THREE.PointLight(0xff2ea6, 14, 30);
+        const rim2 = new THREE.PointLight(0xff2ea6, 5, 30);
         rim2.position.set(4, -2, 4);
         scene.add(rim2);
 
@@ -1175,7 +1178,7 @@ export default {
         // 玻璃罩
         const glass = new THREE.Mesh(
           new THREE.PlaneGeometry(W * 0.01, H * 0.01),
-          new THREE.MeshPhysicalMaterial({ transparent: true, opacity: 0.07, roughness: 0.05, metalness: 0 })
+          new THREE.MeshPhysicalMaterial({ transparent: true, opacity: 0.03, roughness: 0.05, metalness: 0 })
         );
         glass.position.z = 0.42;
         scene.add(glass);
@@ -1443,7 +1446,7 @@ export default {
         function buildCharacter(kind) {
           const conf = {
             trex:   { skin: ["#5c5a36", "#2e2c1a", "#82804f"], belly: 0x55543c, eye: 0xc97e16,
-                      snout: 1.48, headW: 0.94, teeth: 1.2, extras: "bumps", scale: 1.06 },
+                      snout: 1.48, headW: 0.94, teeth: 1.2, extras: "bumps", scale: 1.0 },
             dragon: { skin: ["#7e2a22", "#471410", "#a84a34"], belly: 0xc99a5b, eye: 0xff7a1a,
                       snout: 1.34, headW: 0.96, teeth: 1.12, extras: "horns", scale: 1.05 },
             cat:    { skin: ["#c98a4b", "#8a5a28", "#e8b878"], belly: 0xf2e2c4, eye: 0x3f7a3a,
@@ -1466,13 +1469,15 @@ export default {
               ...skinTextures(conf.skin[0], conf.skin[1], conf.skin[2], conf.stripe),
               normalScale: new THREE.Vector2(0.9, 0.9), bumpScale: 0.25,
               roughness: 0.95, metalness: 0, envMapIntensity: 0.2,
-              clearcoat: 0.45, clearcoatRoughness: 0.46,
+              transparent: false, opacity: 1, depthWrite: true,
+              clearcoat: 0.25, clearcoatRoughness: 0.46,
             });
           }
           const bellyMat = new THREE.MeshPhysicalMaterial({
             ...(kind === "trex" ? skinTextures("#6e6c4c", "#3c3a26", "#8f8c64") : {}),
             color: kind === "trex" ? 0xa8a58c : conf.belly, roughness: 0.85,
             metalness: conf.metal ? 0.8 : 0, clearcoat: conf.metal ? 0 : 0.18, clearcoatRoughness: 0.55,
+            transparent: false, opacity: 1, depthWrite: true,
             envMapIntensity: 0.18 });
           const mouthMat = new THREE.MeshPhysicalMaterial({ color: 0x38070d, roughness: 0.38,
             clearcoat: 0.8, clearcoatRoughness: 0.25, emissive: 0x120103, emissiveIntensity: 0.5 });
@@ -1481,10 +1486,10 @@ export default {
           const tongueMat = new THREE.MeshPhysicalMaterial({ color: 0x57121e, roughness: 0.28,
             clearcoat: 1, clearcoatRoughness: 0.18 });
           const toothMat = new THREE.MeshPhysicalMaterial({
-            color: conf.metal ? 0xd7e6f5 : 0xffffff,
+            color: conf.metal ? 0xd7e6f5 : 0xd8c9a3,
             map: conf.metal ? null : toothTexture(),
-            roughness: 0.42, metalness: conf.metal ? 0.9 : 0, envMapIntensity: 0.3,
-            clearcoat: 0.4, clearcoatRoughness: 0.36 });
+            roughness: 0.55, metalness: conf.metal ? 0.9 : 0, envMapIntensity: 0.15,
+            clearcoat: 0.25, clearcoatRoughness: 0.36 });
           const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => {
             const m = new THREE.Mesh(geo, mat);
             m.position.set(x, y, z); m.scale.set(sx, sy, sz);
@@ -1519,9 +1524,9 @@ export default {
           if (organic) sculpt(neckGeo, 0.016, 7, 3.1);
           const neck = add(grp, neckGeo, skinMat, 0, -0.72, -0.42);
           neck.rotation.x = 0.52;
-          add(grp, S(0.42, 0.014), skinMat, 0, -0.34, -0.36, 1.08, 0.92, 0.98); // 頸根肌肉
+          add(grp, S(0.42, 0.014), skinMat, 0, -0.34, -0.36, kind === "trex" ? 1.20 : 1.08, 0.92, 0.98); // 頸根肌肉
           add(grp, S(0.36), bellyMat, 0, -0.95, -0.16, 0.78, 1.30, 0.56); // 喉部深橄欖灰，下移藏入液晶下緣
-          add(grp, S(0.55, 0.02), skinMat, 0, -1.46, -0.55, 1.45, 0.85, 1.0); // 肩部（藏入下緣）
+          add(grp, S(0.55, 0.02), skinMat, 0, -1.46, -0.55, kind === "trex" ? 1.60 : 1.45, 0.85, 1.0); // 肩部（藏入下緣）
           // 頸部皮膚皺褶環（多道，咆哮時縮放繃緊）
           const neckFolds = [];
           for (let i = 0; i < 5; i++) {
@@ -1595,38 +1600,22 @@ export default {
               skinMat, side * 0.335 * conf.headW, 0.27, 0.33);
             lidFold.rotation.set(0.35, side * 0.4, side > 0 ? 0.15 : Math.PI - 0.15);
           }
-          if (organic) { // 吻側疤痕：淺色細長曲線貼在皮膚表面
-            const scarMat = new THREE.MeshStandardMaterial({ color: 0xc9b58c, roughness: 0.85 });
-            for (const [sx, sy, sz, bend] of [[0.20, 0.10, 0.62, 0.10], [-0.23, 0.02, 0.40, -0.08]]) {
-              const pts = [];
-              for (let i = 0; i <= 8; i++) {
-                const t = i / 8;
-                pts.push(new THREE.Vector3(
-                  sx * conf.headW + Math.sin(t * 2.4) * 0.012,
-                  sy - t * 0.30,
-                  (sz + bend * t) * conf.snout));
-              }
-              const scar = new THREE.Mesh(
-                new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 16, 0.008, 5), scarMat);
-              head.add(scar);
-            }
-          }
           // 口腔深處（暗紅喉嚨）+ 上牙齦
           add(head, S(0.31), mouthMat, 0, -0.12, snoutZ - 0.10, 0.80, 0.66, 1.45 * conf.snout);
           add(head, S(0.30), gumMat, 0, -0.155, snoutZ + 0.10, 0.86 * conf.headW, 0.34, 1.35 * conf.snout);
           // 上排尖牙：象牙色、大小不一、微向後彎
-          const toothGeo = new THREE.ConeGeometry(0.050, 0.19, 9); // 牙根加粗
+          const toothGeo = new THREE.ConeGeometry(0.060, 0.19, 9); // 牙根再加粗
           toothGeo.translate(0, 0.095, 0); // 樞紐在牙根、牙尖朝 +Y，旋轉決定朝向
           const nTeeth = conf.teeth ? 12 : 0; // 數量減少約 1/3
           if (nTeeth) {
             const upper = new THREE.InstancedMesh(toothGeo, toothMat, nTeeth);
             for (let i = 0; i < nTeeth; i++) {
               const a = (i / (nTeeth - 1) - 0.5) * Math.PI * 1.18 + (rnd() - 0.5) * 0.11; // 間距不均
-              const len = (0.55 + Math.cos(a) * 0.55) * conf.teeth * 0.65 * (0.55 + rnd() * 0.95); // 短 35%、長短差加大
+              const len = (0.55 + Math.cos(a) * 0.55) * conf.teeth * 0.65 * 0.7 * (0.4 + rnd() * 1.1); // 上排再短 30%、長短差加大
               dummy.position.set(Math.sin(a) * 0.265 * conf.headW, -0.17,
                 snoutZ + 0.10 + Math.cos(a) * 0.42 * conf.snout);
               dummy.rotation.set(Math.PI - 0.10 - rnd() * 0.14, 0, Math.sin(a) * 0.30); // 微向內傾
-              dummy.scale.set(1.0 + rnd() * 0.55, len, 1.0 + rnd() * 0.55);
+              dummy.scale.set(1.15 + rnd() * 0.55, len, 1.15 + rnd() * 0.55);
               dummy.updateMatrix();
               upper.setMatrixAt(i, dummy.matrix);
             }
@@ -1730,7 +1719,7 @@ export default {
         heroSpot.shadow.bias = -0.0004;
         { const [hx, hy] = to3D(W / 2, LCD.y + 74); heroSpot.target.position.set(hx, hy, 0.3); }
         scene.add(heroSpot, heroSpot.target);
-        const heroRim = new THREE.PointLight(0x7fd8ff, 9, 9, 1.8);
+        const heroRim = new THREE.PointLight(0x7fd8ff, 4, 9, 1.8);
         { const [hx, hy] = to3D(W / 2, LCD.y + 60); heroRim.position.set(hx - 1.7, hy + 0.7, 0.9); }
         scene.add(heroRim);
 
