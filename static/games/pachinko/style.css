@@ -385,3 +385,33 @@
   .pk-skill small { font-size: .56rem; }
   #pk-chance { font-size: 1.25rem; bottom: 10%; }
 }
+
+/* 設定摺疊：設定類控制收進 ⚙️ 按鈕，主畫面只留技能+雙滾輪，機台放大 */
+.pk-console { display: flex; flex-direction: column; gap: 5px; }
+.pk-skills { order: -3; width: 100%; }
+.pk-console .pk-dials { order: -2; width: 100%; }
+#pk-settings-btn {
+  order: -1; align-self: center; cursor: pointer; font-family: inherit;
+  background: rgba(255,255,255,.09); color: #d9f4ff;
+  border: 1px solid rgba(140,170,220,.45); border-radius: 999px;
+  padding: 4px 18px; font-size: .8rem; font-weight: 700;
+}
+#pk-settings-panel {
+  width: 100%; display: grid; grid-template-columns: 1fr 1fr; gap: 6px 12px;
+  padding: 9px 10px; border-radius: 12px;
+  background: rgba(6,10,24,.72); border: 1px solid rgba(140,170,220,.3);
+}
+#pk-settings-panel[hidden] { display: none; }
+#pk-settings-panel label { display: block; }
+#pk-settings-panel select { width: 100%; margin-top: 3px; }
+#pk-custom-box { grid-column: 1 / -1; display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; }
+#pk-custom-box[hidden] { display: none; }
+.pk-layout-desc { grid-column: 1 / -1; color: #8fb3cc; font-size: .7rem; line-height: 1.4; }
+#pk-settings-panel .pk-dial-hint { grid-column: 1 / -1; display: block; }
+.pk-machine { width: min(620px, 97vw); }
+@media (max-width: 640px) {
+  .pk-machine { width: min(98vw, calc((100dvh - 208px) * 0.6667 + 16px)); }
+  #pk-settings-panel { grid-template-columns: 1fr 1fr; padding: 7px 8px; gap: 5px 9px; }
+  #pk-custom-box { grid-template-columns: 1fr; }
+  #pk-settings-btn { padding: 3px 15px; font-size: .74rem; }
+}

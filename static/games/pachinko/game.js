@@ -80,7 +80,7 @@ const I18N = {
     boardTitle: "柏青哥 PACHINKO", feverFull: "◀ Fever 全力", normalShot: "通常發射 ▶",
     hold: "保留", heso: "啟動口", attacker: "大入賞口", out: "回收口", feverMode: "大獎模式",
     full: "全力", normal: "通常", paused: "暫停", perSec: "{0} 顆/秒",
-    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有 15% 機會翻盤", chanceWin: "機會翻盤成功！", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +30",
+    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有 15% 機會翻盤", chanceWin: "機會翻盤成功！", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +30",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -112,7 +112,7 @@ const I18N = {
     boardTitle: "パチンコ PACHINKO", feverFull: "◀ Fever MAX", normalShot: "通常打ち ▶",
     hold: "保留", heso: "ヘソ", attacker: "アタッカー", out: "アウト", feverMode: "大当たりモード",
     full: "MAX", normal: "通常", paused: "一時停止", perSec: "{0}個/秒",
-    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで15%逆転チャンス", chanceWin: "逆転成功！", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+30",
+    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで15%逆転チャンス", chanceWin: "逆転成功！", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+30",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -144,7 +144,7 @@ const I18N = {
     boardTitle: "PACHINKO", feverFull: "◀ Fever FULL", normalShot: "Normal shot ▶",
     hold: "Hold", heso: "START", attacker: "ATTACKER", out: "OUT", feverMode: "JACKPOT MODE",
     full: "FULL", normal: "Normal", paused: "Paused", perSec: "{0}/sec",
-    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a 15% comeback chance", chanceWin: "Comeback success!", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +30",
+    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutOcean: "🌊 Ocean", layoutStorm: "🌀 Storm", layoutRetro: "🪶 Showa Wing", settings: "⚙️ Settings", warp: "WARP", denchu: "⚡E-TULIP", layoutDescClassic: "Standard real-machine flow: top pins → windmills → paths → life pins", layoutDescWaterfall: "Twin slopes funnel balls to center, 4 windmills", layoutDescFortress: "Dense side walls, high payouts but hard to enter", layoutDescOcean: "Wave pin rows + warp straight to the stage, wide tulips", layoutDescStorm: "Spiral pin arms + 4 windmills, narrow high-pay pockets", layoutDescRetro: "Showa wing-machine style: wide pin spacing, 3 tulips", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a 15% comeback chance", chanceWin: "Comeback success!", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +30",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -170,7 +170,8 @@ const DIFFICULTIES = {
 };
 const GUEST_DIFF_KEY = "pachinko:difficulty:v1";
 const GUEST_KEY = "pachinko:guest:v2";
-const LAYOUTS = { classic: "layoutClassic", waterfall: "layoutWaterfall", fortress: "layoutFortress" };
+const LAYOUTS = { classic: "layoutClassic", waterfall: "layoutWaterfall", fortress: "layoutFortress", ocean: "layoutOcean", storm: "layoutStorm", retro: "layoutRetro" };
+const LAYOUT_DESCS = { classic: "layoutDescClassic", waterfall: "layoutDescWaterfall", fortress: "layoutDescFortress", ocean: "layoutDescOcean", storm: "layoutDescStorm", retro: "layoutDescRetro" };
 const SIGNIN_REWARDS = [50, 80, 120, 180, 250, 350, 600];
 const HOLD_COLORS = { white: "#f5f7fa", blue: "#29b6f6", green: "#66bb6a", red: "#ef5350", gold: "#ffd700" };
 
@@ -208,6 +209,8 @@ export default {
               <button class="pk-skill" data-skill="shield">🛡️<small>${t("skillShield")} 35</small></button>
             </div>
           </div>
+          <button type="button" id="pk-settings-btn" aria-expanded="false">${t("settings")} ▾</button>
+          <div id="pk-settings-panel" hidden>
           <label>${t("theme")}
             <select id="pk-theme">
               ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
@@ -237,7 +240,10 @@ export default {
               ${Object.entries(LAYOUTS).map(([k, v]) => `<option value="${k}">${t(v)}</option>`).join("")}
             </select>
           </label>
+          <small id="pk-layout-desc" class="pk-layout-desc"></small>
           <label class="pk-row"><input type="checkbox" id="pk-mute"> ${t("mute")}</label>
+          <div class="pk-dial-hint">${t("dialHint")}</div>
+          </div>
           <div class="pk-dials">
             <div class="pk-dial">
               <div class="pk-knob" id="pk-speed-knob" title="${t("speedTitle")}">
@@ -254,7 +260,6 @@ export default {
               <div class="pk-dial-value" id="pk-power-value">42%</div>
             </div>
           </div>
-          <div class="pk-dial-hint">${t("dialHint")}</div>
         </aside>
         </div>
       </div>
@@ -353,6 +358,7 @@ export default {
       $("pk-character").value = (me && me.character) || "trex";
       $("pk-difficulty").value = (me && me.difficulty) || "normal";
       $("pk-layout").value = (me && me.layout) || "classic";
+      if (typeof updateLayoutDesc === "function") updateLayoutDesc();
       if (me) $("pk-pity").textContent = t("pity", Math.min(me.pity | 0, diff().pityMax), diff().pityMax);
       updateSkillUI();
       $("pk-custom-box").hidden = !me || me.theme !== "custom";
@@ -579,44 +585,98 @@ export default {
     const windmills = [], tulips = [], generalPockets = [];
     /* 盤面佈局 x3：經典（原盤面）/ 瀑布（斜坡分流+4 風車）/ 要塞（兩側密釘+高派彩口袋）
        物理/2D 繪圖/3D 釘子風車共用同一份座標，切換時同步重建。 */
+    let warpGate = null; // ワープ入口（液晶旁）→ 舞台（液晶下方）→ 啟動口，實機近道
     function buildLayout(name) {
       pins.length = 0; windmills.length = 0; tulips.length = 0; generalPockets.length = 0;
-      const spacing = name === "fortress" ? 30 : 34;
-      for (let row = 0; row < 17; row++) {
-        const y = 86 + row * 34;
-        const offset = row % 2 ? spacing / 2 : 0;
-        for (let x = 58 + offset; x <= W - 58; x += spacing) {
-          if (x > LCD.x - 16 && x < LCD.x + LCD.w + 16 && y > LCD.y - 14 && y < LCD.y + LCD.h + 26) continue;
-          if (y > 400 && Math.abs(x - W / 2) < 52) continue;
-          if (x < 72 && y > 330) continue; // 左側全力通道留空
-          if (name === "waterfall" && y > 360 && y < 470 && Math.abs(x - W / 2) < 120) continue; // 瀑布中央斜坡區
-          if (name === "fortress" && y > 330 && y < 470 && Math.abs(x - W / 2) > 150) { /* 兩側密釘保留 */ }
-          pins.push({ x, y });
-        }
-      }
-      if (name === "waterfall") { // 兩道斜坡釘列把鋼珠往中央瀑布口導
-        for (let i = 0; i < 6; i++) {
-          pins.push({ x: 96 + i * 22, y: 372 + i * 15 }, { x: 384 - i * 22, y: 372 + i * 15 });
-        }
+      warpGate = null;
+      const seen = new Set();
+      const add = (x, y) => { // 去重 + 避開液晶/左全力通道/啟動口上方舞台
+        x = Math.round(x); y = Math.round(y);
+        if (x < 34 || x > W - 34 || y < 84 || y > 600) return;
+        if (x > LCD.x - 14 && x < LCD.x + LCD.w + 14 && y > LCD.y - 12 && y < LCD.y + LCD.h + 18) return;
+        if (x < 70 && y > 336) return; // 左側全力通道（電鬱金香/大入賞口）留空
+        if (y > 398 && Math.abs(x - W / 2) < 34) return; // 舞台→命釘區
+        const k = x + "," + y;
+        if (seen.has(k)) return;
+        seen.add(k); pins.push({ x, y });
+      };
+      const row = (y, x0, x1, step, wave = 0) => {
+        for (let x = x0; x <= x1; x += step) add(x, y + (wave ? Math.sin(x / 46) * wave : 0));
+      };
+      const path = (x0, y0, x1, y1, n) => { // 道釘：風車→啟動口的導引釘列
+        for (let i = 0; i <= n; i++) add(x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * i / n);
+      };
+      const mirrorPath = (x0, y0, x1, y1, n) => { path(x0, y0, x1, y1, n); path(W - x0, y0, W - x1, y1, n); };
+      /* 實機共通骨架（鏡像版）：天釘（最上排）→ 風車 → 寄り釘（液晶兩側）
+         → 道釘（導向中央）→ 舞台 → 命釘（啟動口正上方一對）+ ジャンプ釘（兩側）
+         一般入賞口在下部左右，電鬱金香在左通道，大入賞口左下。 */
+      const skeleton = (step) => {
+        row(92, 78, W - 78, 30); // 天釘
+        for (let y = 168; y <= 336; y += step) { add(104, y); add(W - 104, y + step / 2); } // 寄り釘
+        mirrorPath(88, 356, 196, 408, 4); // 道釘
+        mirrorPath(76, 404, 168, 452, 4);
+        row(500, 120, W - 90, step);
+        row(556, 150, W - 80, step);
+      };
+      if (name === "waterfall") {
+        skeleton(36);
+        for (let i = 0; i < 6; i++) { add(96 + i * 22, 372 + i * 15); add(384 - i * 22, 372 + i * 15); }
         windmills.push({ x: 72, y: 252, a: 0, v: 0 }, { x: 408, y: 252, a: 0, v: 0 },
-                       { x: 118, y: 438, a: 0, v: 0 }, { x: 362, y: 438, a: 0, v: 0 });
+                       { x: 118, y: 462, a: 0, v: 0 }, { x: 362, y: 462, a: 0, v: 0 });
         tulips.push({ x: 104, y: 540 }, { x: 376, y: 540 });
         generalPockets.push({ x: 424, y: 612, w: 36, pay: 5 }, { x: 336, y: 630, w: 44, pay: 8 },
                             { x: 240, y: 630, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 });
       } else if (name === "fortress") {
-        for (let y = 350; y <= 500; y += 30) pins.push({ x: 78, y }, { x: 402, y }); // 要塞城牆
+        skeleton(30);
+        for (let y = 350; y <= 510; y += 30) { add(80, y); add(400, y); }
+        row(470, 110, W - 110, 30);
         windmills.push({ x: 64, y: 300, a: 0, v: 0 }, { x: 416, y: 300, a: 0, v: 0 });
         tulips.push({ x: 76, y: 548 }, { x: 404, y: 548 });
         generalPockets.push({ x: 418, y: 612, w: 36, pay: 8 }, { x: 330, y: 628, w: 40, pay: 12 },
                             { x: 240, y: 628, w: 40, pay: 15 }, { x: 162, y: 612, w: 36, pay: 8 });
-      } else {
-        windmills.push({ x: 84, y: 318, a: 0, v: 0 }, { x: 396, y: 318, a: 0, v: 0 });
+      } else if (name === "ocean") { // 海洋風：波浪釘陣 + ワープ/ステージ + 寬鬱金香
+        row(92, 78, W - 78, 30);
+        for (let y = 380; y <= 580; y += 38) row(y, 84, W - 70, 36, 9);
+        for (let y = 168; y <= 336; y += 36) { add(104, y); add(W - 104, y + 18); }
+        mirrorPath(88, 356, 196, 408, 4);
+        warpGate = { x: 392, y: 158 };
+        windmills.push({ x: 76, y: 262, a: 0, v: 0 }, { x: 404, y: 262, a: 0, v: 0 }, { x: 240, y: 520, a: 0, v: 0 });
+        tulips.push({ x: 96, y: 540 }, { x: 384, y: 540 });
+        generalPockets.push({ x: 420, y: 612, w: 42, pay: 6 }, { x: 332, y: 630, w: 46, pay: 8 },
+                            { x: 240, y: 630, w: 46, pay: 6 }, { x: 162, y: 612, w: 40, pay: 6 });
+      } else if (name === "storm") { // 暴風風：螺旋釘臂 + 4 風車 + 窄口高派彩
+        skeleton(32);
+        for (let i = 0; i < 14; i++) { // 液晶兩側螺旋臂
+          const a = i * 0.55, r = 26 + i * 7;
+          add(92 + Math.cos(a) * r * 0.55, 300 + Math.sin(a) * r);
+          add(W - 92 - Math.cos(a) * r * 0.55, 300 + Math.sin(a) * r);
+        }
+        warpGate = { x: 392, y: 158 };
+        windmills.push({ x: 70, y: 210, a: 0, v: 0 }, { x: 410, y: 210, a: 0, v: 0 },
+                       { x: 110, y: 470, a: 0, v: 0 }, { x: 370, y: 470, a: 0, v: 0 });
+        tulips.push({ x: 92, y: 544 }, { x: 388, y: 544 });
+        generalPockets.push({ x: 422, y: 612, w: 32, pay: 10 }, { x: 334, y: 630, w: 36, pay: 15 },
+                            { x: 240, y: 630, w: 36, pay: 10 }, { x: 164, y: 612, w: 32, pay: 10 });
+      } else if (name === "retro") { // 昭和羽根風：寬釘距 + 3 鬱金香 + 低派彩悠閒
+        row(96, 84, W - 84, 42);
+        for (let y = 400; y <= 580; y += 46) row(y, 96, W - 80, 44);
+        for (let y = 180; y <= 330; y += 44) { add(102, y); add(W - 102, y + 22); }
+        mirrorPath(90, 364, 198, 412, 3);
+        windmills.push({ x: 80, y: 286, a: 0, v: 0 }, { x: 400, y: 286, a: 0, v: 0 });
+        tulips.push({ x: 96, y: 536 }, { x: 240, y: 566 }, { x: 384, y: 536 });
+        generalPockets.push({ x: 418, y: 612, w: 44, pay: 4 }, { x: 330, y: 630, w: 48, pay: 5 },
+                            { x: 240, y: 630, w: 48, pay: 5 }, { x: 162, y: 612, w: 42, pay: 4 });
+      } else { // classic：標準實機
+        skeleton(34);
+        warpGate = { x: 392, y: 158 };
+        windmills.push({ x: 84, y: 262, a: 0, v: 0 }, { x: 396, y: 262, a: 0, v: 0 });
         tulips.push({ x: 88, y: 532 }, { x: 392, y: 532 });
         generalPockets.push({ x: 418, y: 612, w: 40, pay: 5 }, { x: 330, y: 628, w: 44, pay: 5 },
                             { x: 240, y: 628, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 });
       }
-      pins.push({ x: HESO.x - 30, y: 414 }, { x: HESO.x + 30, y: 414 },
-                { x: HESO.x - 44, y: 392 }, { x: HESO.x + 44, y: 392 });
+      // 命釘（啟動口正上方一對，開口決定回轉率）+ ジャンプ釘（兩側跳入）
+      pins.push({ x: HESO.x - 19, y: 424 }, { x: HESO.x + 19, y: 424 },
+                { x: HESO.x - 52, y: 436 }, { x: HESO.x + 52, y: 436 });
     }
     function rebuildThreeLayout() {
       if (!three || !three.pinMesh) return;
@@ -661,10 +721,21 @@ export default {
     const isBurning = () => mode === "fever" || mode === "rush" || performance.now() < burnUntil;
     setLayout((me && me.layout) || "classic");
     if ($("pk-auth").hidden) setTimeout(checkSignin, 600);
+    function updateLayoutDesc() {
+      const el = $("pk-layout-desc");
+      if (el) el.textContent = t(LAYOUT_DESCS[currentLayout] || "layoutDescClassic");
+    }
+    updateLayoutDesc();
     $("pk-layout").addEventListener("change", (e) => {
       if (!me || !LAYOUTS[e.target.value]) return;
-      me.layout = e.target.value; setLayout(me.layout); saveMe();
+      me.layout = e.target.value; setLayout(me.layout); saveMe(); updateLayoutDesc();
       lcdMsg = t("layoutChanged", t(LAYOUTS[me.layout])); flash(lcdMsg);
+    });
+    $("pk-settings-btn").addEventListener("click", () => {
+      const panel = $("pk-settings-panel"), btn = $("pk-settings-btn");
+      panel.hidden = !panel.hidden;
+      btn.setAttribute("aria-expanded", String(!panel.hidden));
+      btn.textContent = t("settings") + (panel.hidden ? " ▾" : " ▴");
     });
 
     /* ---------- 技能系統 ---------- */
@@ -989,6 +1060,15 @@ export default {
         // 舞台：液晶下方斜面把球導向啟動口
         if (b.y > 392 && b.y < 448 && Math.abs(b.x - W / 2) < 92 && b.vy > 0) {
           b.vx += (W / 2 - b.x) * 3.4 * dt;
+        }
+        // ワープ：入口（液晶旁）→ ステージ（液晶下方舞台）→ 滾向啟動口
+        if (warpGate && !b.warped && Math.hypot(b.x - warpGate.x, b.y - warpGate.y) < 17) {
+          b.warped = true;
+          b.x = W / 2 + (Math.random() - 0.5) * 60; b.y = 384;
+          b.vx = (Math.random() - 0.5) * 60; b.vy = 40;
+          pocketFlashes.push({ x: warpGate.x, y: warpGate.y, life: 1.2 });
+          pocketFlashes.push({ x: b.x, y: b.y, life: 1.2 });
+          sfx.pin();
         }
         // 釘子
         for (const pin of pins) {
@@ -1483,6 +1563,17 @@ export default {
         draw._pinSprite = c; draw._pinColor = theme.pin;
       }
       for (const pin of pins) g.drawImage(draw._pinSprite, pin.x - 8, pin.y - 8);
+      // ワープ入口 + ステージ舞台（液晶下方斜面）
+      if (warpGate) {
+        g.strokeStyle = theme.accent; g.lineWidth = 3;
+        g.shadowColor = theme.accent; g.shadowBlur = 12;
+        g.beginPath(); g.arc(warpGate.x, warpGate.y, 15, 0, Math.PI * 2); g.stroke();
+        g.shadowBlur = 0;
+        g.fillStyle = theme.accent; g.font = "bold 10px sans-serif";
+        g.fillText(t("warp"), warpGate.x, warpGate.y + 30);
+      }
+      g.strokeStyle = "rgba(220,235,245,.55)"; g.lineWidth = 4;
+      g.beginPath(); g.moveTo(W / 2 - 92, 398); g.quadraticCurveTo(W / 2, 414, W / 2 + 92, 398); g.stroke();
       // 風車
       for (const wm of windmills) {
         g.save(); g.translate(wm.x, wm.y); g.rotate(wm.a);
@@ -1523,7 +1614,7 @@ export default {
         g.lineTo(tu.x + 12, tu.y + 14); g.lineTo(tu.x + w / 2, tu.y - 12);
         g.stroke();
         g.fillStyle = "rgba(255,255,255,.7)"; g.font = "11px sans-serif";
-        g.fillText("🌷+10", tu.x, tu.y + 34);
+        g.fillText(tu.x < W / 2 ? t("denchu") : "🌷+10", tu.x, tu.y + 34);
       }
       // 一般入賞口
       for (const p of generalPockets) {
