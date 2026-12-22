@@ -234,3 +234,17 @@ async function route() {
 
 renderHome();
 loadMe().then(route);
+
+// 螢幕常亮：遊玩時防止手機自動變暗/鎖屏（Wake Lock API，不支援的瀏覽器自動略過）
+let wakeLock = null;
+async function acquireWakeLock() {
+  try {
+    if ("wakeLock" in navigator && document.visibilityState === "visible")
+      wakeLock = await navigator.wakeLock.request("screen");
+  } catch (e) { /* 使用者拒絕或不支援就略過 */ }
+}
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") acquireWakeLock();
+});
+document.addEventListener("pointerdown", acquireWakeLock, { once: true });
+acquireWakeLock();

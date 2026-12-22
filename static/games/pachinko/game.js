@@ -2628,6 +2628,10 @@ export default {
     /* ---------- 主迴圈 ---------- */
     let raf = 0, last = performance.now();
     function loop(now) {
+      raf = requestAnimationFrame(loop); // 先排下一幀：任何一幀出錯都不凍結畫面
+      try { loopBody(now); } catch (e) { if (!loop._err) { loop._err = true; console.error(e); } }
+    }
+    function loopBody(now) {
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
       const effRate = mode === "fever" ? Math.max(fireRate, 1.6) : fireRate; // Fever 期間不停發射
@@ -2642,7 +2646,6 @@ export default {
       }
       draw(now);
       if (three) renderThree(now);
-      raf = requestAnimationFrame(loop);
     }
     raf = requestAnimationFrame(loop);
 
