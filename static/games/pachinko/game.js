@@ -945,6 +945,7 @@ export default {
     /* ---------- 繪圖：機台外觀 ---------- */
     function draw(now) {
       const theme = THEMES[me ? me.theme : "cyber"];
+      g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; // 防上一幀出錯時 transform 洩漏累積成巢狀小機台
       g.save();
       if (shake > 0) {
         g.translate((Math.random() - 0.5) * shake, (Math.random() - 0.5) * shake);
@@ -1339,8 +1340,8 @@ export default {
       g.closePath(); g.fill();
       // FEVER 巨大發光字（縮放彈跳）
       if (feverTextT > 0) {
-        const t = 2.6 - feverTextT;
-        const scale = t < 0.35 ? 0.4 + (t / 0.35) * 0.75 : 1.15 - Math.min(0.15, (t - 0.35) * 0.3);
+        const ft = 2.6 - feverTextT; // 不可命名 t：會遮蔽翻譯函數 t()，中獎當幀就丟 TypeError 凍結畫面
+        const scale = ft < 0.35 ? 0.4 + (ft / 0.35) * 0.75 : 1.15 - Math.min(0.15, (ft - 0.35) * 0.3);
         g.save();
         g.translate(W / 2, 330); g.scale(scale, scale);
         g.globalAlpha = Math.min(1, feverTextT);
