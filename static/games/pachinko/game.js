@@ -80,7 +80,7 @@ const I18N = {
     boardTitle: "柏青哥 PACHINKO", feverFull: "◀ Fever 全力", normalShot: "通常發射 ▶",
     hold: "保留", heso: "啟動口", attacker: "大入賞口", out: "回收口", feverMode: "大獎模式",
     full: "全力", normal: "通常", paused: "暫停", perSec: "{0} 顆/秒",
-    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有 15% 機會翻盤", chanceWin: "機會翻盤成功！", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +30",
+    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有 15% 機會翻盤", chanceWin: "機會翻盤成功！", chanceSuccess: "🔥 連打成功！期待度UP", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打未滿…失敗", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +30",
     shape: "盤面外形", shapeTomb: "🪦 墓碑型", shapeCircle: "⭕ 正圓形", shapeChamfer: "⬢ 切角長方", shapeSpire: "▲ 尖頂墓碑", topper: "框體頂飾", topperNone: "無", topperTrex: "🦖 暴龍頭", topperDragon: "🐉 龍角", topperCat: "🐱 貓耳", topperRobot: "📡 天線", topperBubble: "🫧 泡泡冠", fxFreq: "先読み頻率", fxLow: "少", fxStd: "標準", fxHigh: "多", fullFx: "全屏先読み演出", fullAuto: "依主題自動", fullBubbles: "🫧 泡泡群", fullStars: "⭐ 星群", fullMeteor: "☄️ 流星雨", fullOff: "關閉", yakumono: "角色役物動作告知", holdColorOn: "保留變色", layoutBiglcd: "📺 大液晶", layoutHane: "🪶 真羽根", layoutDescBiglcd: "大液晶佔 55%，釘陣只剩兩側窄帶+下部，接近實機", layoutDescHane: "真羽根玩法：羽根開合拾球，進中央 V 入賞大獎+Fever", vWin: "🎯 V 入賞！", yakumonoHot: "角色役物動作！期待度上升",
     shape: "盤面形状", shapeTomb: "🪦 墓石型", shapeCircle: "⭕ 正円", shapeChamfer: "⬢ 面取り長方形", shapeSpire: "▲ 尖塔墓石", topper: "枠トップ飾り", topperNone: "なし", topperTrex: "🦖 恐竜ヘッド", topperDragon: "🐉 竜の角", topperCat: "🐱 猫耳", topperRobot: "📡 アンテナ", topperBubble: "🫧 泡の冠", fxFreq: "先読み頻度", fxLow: "少なめ", fxStd: "標準", fxHigh: "多め", fullFx: "全画面先読み演出", fullAuto: "テーマ自動", fullBubbles: "🫧 泡群", fullStars: "⭐ 星群", fullMeteor: "☄️ 流星雨", fullOff: "オフ", yakumono: "キャラ役物告知", holdColorOn: "保留変化", layoutBiglcd: "📺 大液晶", layoutHane: "🪶 本格羽根", layoutDescBiglcd: "大液晶55%、釘は両側の細帯+下部のみ、実機風", layoutDescHane: "羽根が開閉して玉を拾い、中央V入賞で大当たり+Fever", vWin: "🎯 V入賞！", yakumonoHot: "役物が動いた！期待度アップ",
     shape: "Board shape", shapeTomb: "🪦 Tombstone", shapeCircle: "⭕ Circle", shapeChamfer: "⬢ Chamfered", shapeSpire: "▲ Spire tomb", topper: "Cabinet topper", topperNone: "None", topperTrex: "🦖 Dino head", topperDragon: "🐉 Dragon horns", topperCat: "🐱 Cat ears", topperRobot: "📡 Antenna", topperBubble: "🫧 Bubble crown", fxFreq: "Pre-read frequency", fxLow: "Low", fxStd: "Standard", fxHigh: "High", fullFx: "Full-screen pre-read", fullAuto: "Auto by theme", fullBubbles: "🫧 Bubble swarm", fullStars: "⭐ Star swarm", fullMeteor: "☄️ Meteor rain", fullOff: "Off", yakumono: "Character gimmick tell", holdColorOn: "Hold color change", layoutBiglcd: "📺 Big LCD", layoutHane: "🪶 True Wings", layoutDescBiglcd: "55% LCD, pins only in side bands + bottom, like real machines", layoutDescHane: "Wings open/close to scoop balls; center V wins big + Fever", vWin: "🎯 V WIN!", yakumonoHot: "Gimmick moved! Expectation up",
@@ -115,7 +115,7 @@ const I18N = {
     boardTitle: "パチンコ PACHINKO", feverFull: "◀ Fever MAX", normalShot: "通常打ち ▶",
     hold: "保留", heso: "ヘソ", attacker: "アタッカー", out: "アウト", feverMode: "大当たりモード",
     full: "MAX", normal: "通常", paused: "一時停止", perSec: "{0}個/秒",
-    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで15%逆転チャンス", chanceWin: "逆転成功！", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+30",
+    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで15%逆転チャンス", chanceWin: "逆転成功！", chanceSuccess: "🔥 連打成功！期待度アップ", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打不足…失敗", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+30",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -147,7 +147,7 @@ const I18N = {
     boardTitle: "PACHINKO", feverFull: "◀ Fever FULL", normalShot: "Normal shot ▶",
     hold: "Hold", heso: "START", attacker: "ATTACKER", out: "OUT", feverMode: "JACKPOT MODE",
     full: "FULL", normal: "Normal", paused: "Paused", perSec: "{0}/sec",
-    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutOcean: "🌊 Ocean", layoutStorm: "🌀 Storm", layoutRetro: "🪶 Showa Wing", settings: "⚙️ Settings", warp: "WARP", denchu: "⚡E-TULIP", layoutDescClassic: "Standard real-machine flow: top pins → windmills → paths → life pins", layoutDescWaterfall: "Twin slopes funnel balls to center, 4 windmills", layoutDescFortress: "Dense side walls, high payouts but hard to enter", layoutDescOcean: "Wave pin rows + warp straight to the stage, wide tulips", layoutDescStorm: "Spiral pin arms + 4 windmills, narrow high-pay pockets", layoutDescRetro: "Showa wing-machine style: wide pin spacing, 3 tulips", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a 15% comeback chance", chanceWin: "Comeback success!", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +30",
+    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutOcean: "🌊 Ocean", layoutStorm: "🌀 Storm", layoutRetro: "🪶 Showa Wing", settings: "⚙️ Settings", warp: "WARP", denchu: "⚡E-TULIP", layoutDescClassic: "Standard real-machine flow: top pins → windmills → paths → life pins", layoutDescWaterfall: "Twin slopes funnel balls to center, 4 windmills", layoutDescFortress: "Dense side walls, high payouts but hard to enter", layoutDescOcean: "Wave pin rows + warp straight to the stage, wide tulips", layoutDescStorm: "Spiral pin arms + 4 windmills, narrow high-pay pockets", layoutDescRetro: "Showa wing-machine style: wide pin spacing, 3 tulips", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a 15% comeback chance", chanceWin: "Comeback success!", chanceSuccess: "🔥 MASH SUCCESS! Expectation UP", chanceFail: "💔 Mash failed...", chanceFailWeak: "Meter not full... failed", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +30",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -802,7 +802,9 @@ export default {
         b.vx += (W / 2 - b.x) * 1.1 * dt; // 斜邊上給一點向中央的切向速度，不貼邊滑落
       }
     }
+    let chanceFxUntil = 0;
     function expLevel() { // 期待度 0-3，誠實對應抽選結果/保留顏色
+      if (performance.now() < chanceFxUntil) return 3; // 連打成功：角色役物大動作
       if (spin && spin.hit) return 3;
       if (spin && spin.reach) return 2;
       if (holds.some((h) => h.holdColor === "gold" || h.holdColor === "red")) return 2;
@@ -926,34 +928,62 @@ export default {
       sfx.fever(); saveMe(); applyMe();
     });
 
-    /* ---------- 機會按鈕：聽牌連打，滿格在揭曉前 15% 翻盤 ---------- */
+    /* ---------- 機會按鈕：聽牌連打，滿格當下判定+框立刻消失 ---------- */
     const CHANCE_GOAL = 15;
+    function chanceFx(success, weak) { // 成功/失敗特效當下播放，明確區分
+      if (success) {
+        flash(t("chanceSuccess"), "win");
+        lightFlash = 1.4; shake = Math.max(shake, 8);
+        chanceFxUntil = performance.now() + 2600; // 角色役物大動作
+        [659, 880, 1174, 1568].forEach((f, i) => setTimeout(() => tone(f, 0.2, "square", 0.07), i * 90));
+        for (let i = 0; i < 90; i++) { // 金光粒子爆發
+          const a = Math.random() * Math.PI * 2, v = 120 + Math.random() * 340;
+          confetti.push({ x: W / 2, y: 430, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 170,
+            rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.1 + Math.random(),
+            color: ["#ffd700", "#fff3b0", "#ffb300", "#ffffff"][i % 4] });
+        }
+      } else {
+        flash(t(weak ? "chanceFailWeak" : "chanceFail"), "fail");
+        lightFlash = 0; shake = Math.max(shake, weak ? 3 : 6);
+        tone(330, 0.35, "sawtooth", 0.06, -190); // 低沉下滑
+        setTimeout(() => tone(196, 0.45, "sawtooth", 0.05, -80), 160);
+        for (let i = 0; i < (weak ? 22 : 45); i++) { // 灰暗碎裂粒子往下掉
+          confetti.push({ x: W / 2 + (Math.random() - 0.5) * 190, y: 410 + Math.random() * 50,
+            vx: (Math.random() - 0.5) * 90, vy: 30 + Math.random() * 90,
+            rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 8, life: 0.9 + Math.random() * 0.6,
+            color: ["#5a5a66", "#3c3c46", "#7a7a88"][i % 3] });
+        }
+      }
+    }
     $("pk-chance").addEventListener("click", () => {
-      if (!spin || !spin.reach) return;
+      if (!spin || !spin.reach || spin.chanceDone) return;
       spin.chanceClicks = (spin.chanceClicks || 0) + 1;
       lightFlash = Math.max(lightFlash, 0.45);
       tone(520 + spin.chanceClicks * 36, 0.09, "square", 0.06);
       $("pk-chance-fill").style.width = Math.min(100, spin.chanceClicks / CHANCE_GOAL * 100) + "%";
-      if (spin.chanceClicks >= CHANCE_GOAL && !spin.chanceRolled) {
-        spin.chanceRolled = true;
-        if (!spin.hit && Math.random() < 0.15) { // 誠實機制：揭曉前判定，改中間輪目標
+      if (spin.chanceClicks >= CHANCE_GOAL) { // 滿格當下判定，框立刻消失
+        spin.chanceDone = true; spin.chanceRolled = true;
+        $("pk-chance").hidden = true;
+        const success = spin.hit || Math.random() < 0.15; // 誠實機制：15% 翻盤
+        if (success && !spin.hit) { // 結果先套用，揭曉時呈現
           spin.hit = true; spin.digits[2] = spin.digits[0];
           const r = spin.reels[2];
           r.to += ((spin.digits[2] - 1 - Math.floor(r.to)) % 9 + 9) % 9;
-          flash(t("chanceWin")); sfx.fever(); lightFlash = 1.2;
         }
+        chanceFx(success, false);
       }
     });
     function syncChanceBtn() {
-      const show = !!(spin && spin.reach && mode !== "fever");
+      const show = !!(spin && spin.reach && !spin.chanceDone && mode !== "fever");
       const btn = $("pk-chance");
       if (show && btn.hidden) $("pk-chance-fill").style.width = "0%";
       btn.hidden = !show;
     }
 
-    function flash(text) {
+    function flash(text, cls) {
       const b = $("pk-banner");
       b.textContent = text; b.hidden = false;
+      b.className = "pk-banner" + (cls ? " " + cls : "");
       clearTimeout(flash._t);
       flash._t = setTimeout(() => { b.hidden = true; }, 1800);
     }
@@ -1105,7 +1135,9 @@ export default {
     }
     function finishSpin() {
       const wasHit = spin.hit, digit = spin.digits[0];
+      const chanceWeakFail = spin.reach && !spin.chanceRolled && !wasHit;
       spin = null;
+      if (chanceWeakFail) chanceFx(false, true);
       stopBgm();
       if (wasHit) {
         chain++;

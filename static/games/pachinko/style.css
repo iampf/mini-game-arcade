@@ -421,3 +421,7 @@
 /* 演出カスタム設定列（外形/頂飾/先読み） */
 #pk-settings-panel { max-height: 46vh; overflow-y: auto; }
 #pk-settings-panel .pk-row { display: flex; align-items: center; gap: 6px; font-size: .78rem; }
+
+.pk-banner.win { color: #ffd700; font-size: clamp(1.8rem, 7vw, 3rem);
+  text-shadow: 0 0 26px rgba(255,215,0,.95), 0 0 60px rgba(255,160,0,.7), 0 3px 0 #8a5a00; }
+.pk-banner.fail { color: #9a9aa8; text-shadow: 0 0 10px rgba(0,0,0,.8), 0 2px 0 #2c2c34; }
