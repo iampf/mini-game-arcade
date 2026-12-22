@@ -425,3 +425,20 @@
 .pk-banner.win { color: #ffd700; font-size: clamp(1.8rem, 7vw, 3rem);
   text-shadow: 0 0 26px rgba(255,215,0,.95), 0 0 60px rgba(255,160,0,.7), 0 3px 0 #8a5a00; }
 .pk-banner.fail { color: #9a9aa8; text-shadow: 0 0 10px rgba(0,0,0,.8), 0 2px 0 #2c2c34; }
+
+/* Roguelike 升級 */
+.pk-upgrades { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; margin-top: 4px; font-size: .72rem; color: #ffd166; }
+.pk-up-icon { background: rgba(255,209,102,.14); border: 1px solid rgba(255,209,102,.45); border-radius: 999px; padding: 1px 7px; }
+.pk-up-icon b { color: #ffe74c; margin-left: 2px; }
+.pk-upgrade-box { max-width: 560px; }
+.pk-upgrade-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.pk-upgrade-card { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 8px 12px;
+  background: linear-gradient(180deg, #1d2a52, #101736); border: 2px solid #ffd166; border-radius: 14px;
+  color: #fff; cursor: pointer; transition: transform .12s, box-shadow .12s; }
+.pk-upgrade-card:hover { transform: translateY(-4px) scale(1.03); box-shadow: 0 8px 24px rgba(255,209,102,.45); }
+.pk-up-emoji { font-size: 2rem; }
+.pk-upgrade-card small { color: #a9c6de; line-height: 1.35; }
+.pk-upgrade-card em { color: #ffd166; font-style: normal; font-weight: 700; }
+@media (max-width: 560px) { .pk-upgrade-cards { grid-template-columns: 1fr; } .pk-upgrade-card { padding: 10px; } }
+@keyframes pk-pity-pop { 0% { transform: scale(1); } 35% { transform: scale(1.45); color: #ffe74c; } 100% { transform: scale(1); } }
+.pk-pity-pop { display: inline-block; animation: pk-pity-pop .7s ease-out; }
