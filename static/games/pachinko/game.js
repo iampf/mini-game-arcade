@@ -80,6 +80,7 @@ const I18N = {
     boardTitle: "柏青哥 PACHINKO", feverFull: "◀ Fever 全力", normalShot: "通常發射 ▶",
     hold: "保留", heso: "啟動口", attacker: "大入賞口", out: "回收口", feverMode: "大獎模式",
     full: "全力", normal: "通常", paused: "暫停", perSec: "{0} 顆/秒",
+    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有 15% 機會翻盤", chanceWin: "機會翻盤成功！", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +30",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -111,6 +112,7 @@ const I18N = {
     boardTitle: "パチンコ PACHINKO", feverFull: "◀ Fever MAX", normalShot: "通常打ち ▶",
     hold: "保留", heso: "ヘソ", attacker: "アタッカー", out: "アウト", feverMode: "大当たりモード",
     full: "MAX", normal: "通常", paused: "一時停止", perSec: "{0}個/秒",
+    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで15%逆転チャンス", chanceWin: "逆転成功！", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+30",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -142,6 +144,7 @@ const I18N = {
     boardTitle: "PACHINKO", feverFull: "◀ Fever FULL", normalShot: "Normal shot ▶",
     hold: "Hold", heso: "START", attacker: "ATTACKER", out: "OUT", feverMode: "JACKPOT MODE",
     full: "FULL", normal: "Normal", paused: "Paused", perSec: "{0}/sec",
+    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a 15% comeback chance", chanceWin: "Comeback success!", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +30",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -161,11 +164,15 @@ const THEMES = {
 
 /* 機台難度：大當機率 / RUSH 機率 / 派彩倍率 / 鬱金香開啟門檻（sin 值，越低越常開）/ 啟動口判定寬度倍率 */
 const DIFFICULTIES = {
-  easy:   { labelKey: "diffEasy",   odds: 60,  rushOdds: 20, pay: 1.5, tulipThr: 0.25, hesoScale: 1.35 },
-  normal: { labelKey: "diffNormal", odds: 99,  rushOdds: 30, pay: 1,   tulipThr: 0.7,  hesoScale: 1 },
-  hard:   { labelKey: "diffHard",   odds: 199, rushOdds: 50, pay: 0.7, tulipThr: 0.85, hesoScale: 0.7 },
+  easy:   { labelKey: "diffEasy",   odds: 60,  rushOdds: 20, pay: 1.5, tulipThr: 0.25, hesoScale: 1.35, pityMax: 100 },
+  normal: { labelKey: "diffNormal", odds: 99,  rushOdds: 30, pay: 1,   tulipThr: 0.7,  hesoScale: 1, pityMax: 150 },
+  hard:   { labelKey: "diffHard",   odds: 199, rushOdds: 50, pay: 0.7, tulipThr: 0.85, hesoScale: 0.7, pityMax: 250 },
 };
 const GUEST_DIFF_KEY = "pachinko:difficulty:v1";
+const GUEST_KEY = "pachinko:guest:v2";
+const LAYOUTS = { classic: "layoutClassic", waterfall: "layoutWaterfall", fortress: "layoutFortress" };
+const SIGNIN_REWARDS = [50, 80, 120, 180, 250, 350, 600];
+const HOLD_COLORS = { white: "#f5f7fa", blue: "#29b6f6", green: "#66bb6a", red: "#ef5350", gold: "#ffd700" };
 
 export default {
   mount(root, ctx) {
@@ -178,6 +185,7 @@ export default {
         <span class="pk-stat">${t("balls")} <b id="pk-balls">100</b></span>
         <span class="pk-stat">${t("best")} <b id="pk-best">0</b></span>
         <span class="pk-stat" id="pk-fever-state">${t("modeNormal")}</span>
+        <span class="pk-stat pk-pity" id="pk-pity"></span>
         <span class="pk-actions">
           <button id="pk-rank-btn">${t("rank")}</button>
           <button id="pk-refill">${t("refill")}</button>
@@ -188,8 +196,18 @@ export default {
           <div class="pk-stage">
           <canvas id="pk-canvas" width="480" height="720"></canvas>
           <div class="pk-banner" id="pk-banner" hidden>FEVER!</div>
+          <button id="pk-chance" hidden>${t("chance")}<span class="pk-chance-bar"><i id="pk-chance-fill"></i></span><small>${t("chanceHint")}</small></button>
           </div>
         <aside class="pk-side pk-console">
+          <div class="pk-skills">
+            <div class="pk-energy" title="${t("energy")}"><span>⚡</span><div class="pk-energy-track"><i id="pk-energy-fill"></i></div><b id="pk-energy-num">0</b></div>
+            <div class="pk-skill-row">
+              <button class="pk-skill" data-skill="magnet">🧲<small>${t("skillMagnet")} 30</small></button>
+              <button class="pk-skill" data-skill="slow">⏳<small>${t("skillSlow")} 25</small></button>
+              <button class="pk-skill" data-skill="double">✨<small>${t("skillDouble")} 40</small></button>
+              <button class="pk-skill" data-skill="shield">🛡️<small>${t("skillShield")} 35</small></button>
+            </div>
+          </div>
           <label>${t("theme")}
             <select id="pk-theme">
               ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
@@ -212,6 +230,11 @@ export default {
           <label>${t("difficulty")}
             <select id="pk-difficulty">
               ${Object.entries(DIFFICULTIES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
+            </select>
+          </label>
+          <label>${t("layout")}
+            <select id="pk-layout">
+              ${Object.entries(LAYOUTS).map(([k, v]) => `<option value="${k}">${t(v)}</option>`).join("")}
             </select>
           </label>
           <label class="pk-row"><input type="checkbox" id="pk-mute"> ${t("mute")}</label>
@@ -250,6 +273,15 @@ export default {
         </div>
       </div>
 
+      <div class="pk-modal" id="pk-signin" hidden>
+        <div class="pk-box pk-signin-box">
+          <h3>${t("signinTitle")}</h3>
+          <div class="pk-signin-days" id="pk-signin-days"></div>
+          <p class="hint">${t("signinHint")}</p>
+          <button class="pk-primary" id="pk-signin-claim"></button>
+        </div>
+      </div>
+
       <div class="pk-modal" id="pk-rank" hidden>
         <div class="pk-box pk-rank-box">
           <button class="pk-close" id="pk-rank-close">✕</button>
@@ -276,15 +308,43 @@ export default {
     let customImg = null;
     let me = null; // { name, balls, best, feverMax, theme, customBg, dark, blur }
     let sessionScore = 0; // 本次連續得分（算歷史最高單次）
+    // 技能狀態（能量存帳號，冷卻/持續時間為本次遊玩）
+    const SKILLS = {
+      magnet: { cost: 30, cd: 20, dur: 5, labelKey: "skillMagnet" },
+      slow:   { cost: 25, cd: 25, dur: 5, labelKey: "skillSlow" },
+      double: { cost: 40, cd: 45, dur: 15, labelKey: "skillDouble" },
+      shield: { cost: 35, cd: 30, dur: 0, labelKey: "skillShield" },
+    };
+    const skillCd = { magnet: 0, slow: 0, double: 0, shield: 0 };
+    const skillOn = { magnet: 0, slow: 0, double: 0 };
+    let currentLayout = null;
+    function normalizeMe(m) { // 舊存檔相容：補齊新欄位
+      m.pity = m.pity | 0; m.energy = Math.max(0, Math.min(100, m.energy | 0));
+      m.lastSignin = m.lastSignin || ""; m.signinDay = m.signinDay | 0;
+      if (!LAYOUTS[m.layout]) m.layout = "classic";
+      if (!m.character) m.character = "trex";
+      return m;
+    }
+    function guestSave() {
+      try { localStorage.setItem(GUEST_KEY, JSON.stringify({
+        pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
+        signinDay: me.signinDay, layout: me.layout, difficulty: me.difficulty })); } catch (e) { /* ignore */ }
+    }
+    function guestLoad() {
+      try { return JSON.parse(localStorage.getItem(GUEST_KEY)) || {}; } catch (e) { return {}; }
+    }
 
     function saveMe() {
-      if (!me || me.guest) return;
+      if (!me) return;
+      if (me.guest) { guestSave(); return; }
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
         dark: me.dark, blur: me.blur, character: me.character || "trex",
-        difficulty: me.difficulty || "normal" };
+        difficulty: me.difficulty || "normal", pity: me.pity | 0, energy: me.energy | 0,
+        lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic" };
       DB.save(db);
     }
+    const diff = () => DIFFICULTIES[(me && me.difficulty) || "normal"] || DIFFICULTIES.normal;
     function applyMe() {
       $("pk-name").textContent = me && !me.guest ? me.name : t("guest");
       $("pk-balls").textContent = me ? me.balls : 0;
@@ -292,6 +352,9 @@ export default {
       $("pk-theme").value = me ? me.theme : "cyber";
       $("pk-character").value = (me && me.character) || "trex";
       $("pk-difficulty").value = (me && me.difficulty) || "normal";
+      $("pk-layout").value = (me && me.layout) || "classic";
+      if (me) $("pk-pity").textContent = t("pity", Math.min(me.pity | 0, diff().pityMax), diff().pityMax);
+      updateSkillUI();
       $("pk-custom-box").hidden = !me || me.theme !== "custom";
       if (me) { $("pk-dark").value = me.dark; $("pk-blur").value = me.blur; loadCustomBg(); }
     }
@@ -305,18 +368,23 @@ export default {
         DB.save(db);
       }
       const u = db.users[name];
-      me = { name, balls: u.balls, best: u.best, feverMax: u.feverMax,
+      me = normalizeMe({ name, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal" };
+        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout });
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
       sessionScore = 0;
       applyMe();
     }
     function guest() {
+      const saved = guestLoad();
       let diff = "normal";
       try { const v = localStorage.getItem(GUEST_DIFF_KEY); if (DIFFICULTIES[v]) diff = v; } catch (e) { /* ignore */ }
-      me = { name: t("guest"), guest: true, balls: 100, best: 0, feverMax: 0,
-        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff };
+      if (DIFFICULTIES[saved.difficulty]) diff = saved.difficulty;
+      me = normalizeMe({ name: t("guest"), guest: true, balls: 100, best: 0, feverMax: 0,
+        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff,
+        pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
+        signinDay: saved.signinDay, layout: saved.layout });
       applyMe();
     }
 
@@ -326,12 +394,13 @@ export default {
       try {
         await login(String(data.username).trim(), String(data.password));
         $("pk-auth").hidden = true;
+        setLayout(me.layout); checkSignin();
         $("pk-auth-error").textContent = "";
       } catch (err) {
         $("pk-auth-error").textContent = err.message;
       }
     });
-    $("pk-guest").addEventListener("click", () => { guest(); $("pk-auth").hidden = true; });
+    $("pk-guest").addEventListener("click", () => { guest(); $("pk-auth").hidden = true; setLayout(me.layout); checkSignin(); });
     $("pk-account-btn").addEventListener("click", () => {
       saveMe();
       try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
@@ -347,9 +416,10 @@ export default {
     const lastUser = (() => { try { return localStorage.getItem(SESSION_KEY); } catch (e) { return null; } })();
     if (lastUser && db.users[lastUser]) {
       const u = db.users[lastUser];
-      me = { name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
+      me = normalizeMe({ name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal" };
+        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout });
       applyMe();
     } else {
       guest();
@@ -503,27 +573,75 @@ export default {
     const LCD = { x: 124, y: 138, w: 232, h: 212 };
     const HESO = { x: W / 2, y: 448, w: 46 };
     const ATTACKER = { x: 88, y: 612, w: 96 }; // 鏡像後在左側：全力發射走左通道進大入賞口
+    let three = null;
+    const to3D = (x, y, z = 0) => [(x - W / 2) * 0.01, (H / 2 - y) * 0.01, z];
     const pins = [];
-    // 密集釘陣：避開液晶與右側通道，間距 34px > 珠徑 12px
-    for (let row = 0; row < 17; row++) {
-      const y = 86 + row * 34;
-      const offset = row % 2 ? 17 : 0;
-      for (let x = 58 + offset; x <= W - 58; x += 34) {
-        if (x > LCD.x - 16 && x < LCD.x + LCD.w + 16 && y > LCD.y - 14 && y < LCD.y + LCD.h + 26) continue;
-        if (y > 400 && Math.abs(x - W / 2) < 52) continue; // 舞台/啟動口上方留空
-        if (x < 72 && y > 330) continue; // 左側全力通道（大入賞口上方留空）
-        pins.push({ x, y });
+    const windmills = [], tulips = [], generalPockets = [];
+    /* 盤面佈局 x3：經典（原盤面）/ 瀑布（斜坡分流+4 風車）/ 要塞（兩側密釘+高派彩口袋）
+       物理/2D 繪圖/3D 釘子風車共用同一份座標，切換時同步重建。 */
+    function buildLayout(name) {
+      pins.length = 0; windmills.length = 0; tulips.length = 0; generalPockets.length = 0;
+      const spacing = name === "fortress" ? 30 : 34;
+      for (let row = 0; row < 17; row++) {
+        const y = 86 + row * 34;
+        const offset = row % 2 ? spacing / 2 : 0;
+        for (let x = 58 + offset; x <= W - 58; x += spacing) {
+          if (x > LCD.x - 16 && x < LCD.x + LCD.w + 16 && y > LCD.y - 14 && y < LCD.y + LCD.h + 26) continue;
+          if (y > 400 && Math.abs(x - W / 2) < 52) continue;
+          if (x < 72 && y > 330) continue; // 左側全力通道留空
+          if (name === "waterfall" && y > 360 && y < 470 && Math.abs(x - W / 2) < 120) continue; // 瀑布中央斜坡區
+          if (name === "fortress" && y > 330 && y < 470 && Math.abs(x - W / 2) > 150) { /* 兩側密釘保留 */ }
+          pins.push({ x, y });
+        }
       }
+      if (name === "waterfall") { // 兩道斜坡釘列把鋼珠往中央瀑布口導
+        for (let i = 0; i < 6; i++) {
+          pins.push({ x: 96 + i * 22, y: 372 + i * 15 }, { x: 384 - i * 22, y: 372 + i * 15 });
+        }
+        windmills.push({ x: 72, y: 252, a: 0, v: 0 }, { x: 408, y: 252, a: 0, v: 0 },
+                       { x: 118, y: 438, a: 0, v: 0 }, { x: 362, y: 438, a: 0, v: 0 });
+        tulips.push({ x: 104, y: 540 }, { x: 376, y: 540 });
+        generalPockets.push({ x: 424, y: 612, w: 36, pay: 5 }, { x: 336, y: 630, w: 44, pay: 8 },
+                            { x: 240, y: 630, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 });
+      } else if (name === "fortress") {
+        for (let y = 350; y <= 500; y += 30) pins.push({ x: 78, y }, { x: 402, y }); // 要塞城牆
+        windmills.push({ x: 64, y: 300, a: 0, v: 0 }, { x: 416, y: 300, a: 0, v: 0 });
+        tulips.push({ x: 76, y: 548 }, { x: 404, y: 548 });
+        generalPockets.push({ x: 418, y: 612, w: 36, pay: 8 }, { x: 330, y: 628, w: 40, pay: 12 },
+                            { x: 240, y: 628, w: 40, pay: 15 }, { x: 162, y: 612, w: 36, pay: 8 });
+      } else {
+        windmills.push({ x: 84, y: 318, a: 0, v: 0 }, { x: 396, y: 318, a: 0, v: 0 });
+        tulips.push({ x: 88, y: 532 }, { x: 392, y: 532 });
+        generalPockets.push({ x: 418, y: 612, w: 40, pay: 5 }, { x: 330, y: 628, w: 44, pay: 5 },
+                            { x: 240, y: 628, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 });
+      }
+      pins.push({ x: HESO.x - 30, y: 414 }, { x: HESO.x + 30, y: 414 },
+                { x: HESO.x - 44, y: 392 }, { x: HESO.x + 44, y: 392 });
     }
-    // 命釘（啟動口兩側的關鍵釘）
-    pins.push({ x: HESO.x - 30, y: 414 }, { x: HESO.x + 30, y: 414 },
-              { x: HESO.x - 44, y: 392 }, { x: HESO.x + 44, y: 392 });
-    const windmills = [{ x: 84, y: 318, a: 0, v: 0 }, { x: 396, y: 318, a: 0, v: 0 }];
-    const tulips = [{ x: 88, y: 532 }, { x: 392, y: 532 }];
-    const generalPockets = [
-      { x: 418, y: 612, w: 40, pay: 5 }, { x: 330, y: 628, w: 44, pay: 5 },
-      { x: 240, y: 628, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 },
-    ];
+    function rebuildThreeLayout() {
+      if (!three || !three.pinMesh) return;
+      const { THREE, pinMesh, wmMeshes } = three;
+      const dummy = new THREE.Object3D();
+      pinMesh.count = Math.min(pins.length, pinMesh.instanceMatrix.count);
+      pins.slice(0, pinMesh.count).forEach((pin, i) => {
+        const [x, y] = to3D(pin.x, pin.y);
+        dummy.position.set(x, y, 0.1); dummy.updateMatrix();
+        pinMesh.setMatrixAt(i, dummy.matrix);
+      });
+      pinMesh.instanceMatrix.needsUpdate = true;
+      wmMeshes.forEach((grp, i) => {
+        const wm = windmills[i];
+        grp.visible = !!wm;
+        if (wm) { const [x, y] = to3D(wm.x, wm.y); grp.position.set(x, y, 0.16); }
+      });
+    }
+    function setLayout(name) {
+      if (!LAYOUTS[name]) name = "classic";
+      if (name === currentLayout) return;
+      currentLayout = name;
+      buildLayout(name);
+      rebuildThreeLayout();
+    }
 
     let balls = [], sparks = [], floaters = [], confetti = [], pocketFlashes = [];
     let feverTextT = 0;
@@ -539,8 +657,102 @@ export default {
     const REEL_ORDER = [0.42, 0.68, 0.97]; // 停輪順序：左 → 右 → 中
     let lcdMsg = t("lcdAim");
     let lcdFace = "🫧";
+    let awardStreak = 0, lastAwardAt = 0, burnUntil = 0; // 連續入賞燃燒
+    const isBurning = () => mode === "fever" || mode === "rush" || performance.now() < burnUntil;
+    setLayout((me && me.layout) || "classic");
+    if ($("pk-auth").hidden) setTimeout(checkSignin, 600);
+    $("pk-layout").addEventListener("change", (e) => {
+      if (!me || !LAYOUTS[e.target.value]) return;
+      me.layout = e.target.value; setLayout(me.layout); saveMe();
+      lcdMsg = t("layoutChanged", t(LAYOUTS[me.layout])); flash(lcdMsg);
+    });
 
-    const diff = () => DIFFICULTIES[(me && me.difficulty) || "normal"] || DIFFICULTIES.normal;
+    /* ---------- 技能系統 ---------- */
+    function gainEnergy(n) {
+      if (!me) return;
+      me.energy = Math.max(0, Math.min(100, (me.energy | 0) + n));
+    }
+    function updateSkillUI() {
+      const en = me ? me.energy | 0 : 0;
+      const fill = $("pk-energy-fill"); if (!fill) return;
+      fill.style.width = en + "%";
+      $("pk-energy-num").textContent = en;
+      root.querySelectorAll(".pk-skill").forEach((btn) => {
+        const k = btn.dataset.skill, sk = SKILLS[k];
+        if (!sk) return;
+        const cd = skillCd[k];
+        btn.disabled = cd > 0 || en < sk.cost;
+        btn.classList.toggle("active", (skillOn[k] || 0) > 0);
+        btn.style.setProperty("--cd", cd > 0 ? Math.round(cd / sk.cd * 100) + "%" : "0%");
+        btn.title = cd > 0 ? Math.ceil(cd) + "s" : t(sk.labelKey) + " ⚡" + sk.cost;
+      });
+    }
+    function useSkill(k) {
+      const sk = SKILLS[k];
+      if (!me || !sk || skillCd[k] > 0) return;
+      if ((me.energy | 0) < sk.cost) { flash(t("noEnergy")); return; }
+      me.energy -= sk.cost; skillCd[k] = sk.cd;
+      if (k === "shield") {
+        me.pity = Math.min(diff().pityMax - 1, (me.pity | 0) + 30);
+        flash(t("shieldGain"));
+      } else {
+        skillOn[k] = sk.dur;
+        flash(t("skillOn", { magnet: "🧲", slow: "⏳", double: "✨", shield: "🛡️" }[k] + " " + t(sk.labelKey)));
+      }
+      lightFlash = Math.max(lightFlash, 0.8);
+      tone(660, 0.14, "triangle", 0.09, 440);
+      saveMe(); applyMe();
+    }
+    root.querySelectorAll(".pk-skill").forEach((btn) =>
+      btn.addEventListener("click", () => useSkill(btn.dataset.skill)));
+
+    /* ---------- 7 日簽到 ---------- */
+    const todayStr = () => { const d = new Date();
+      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+    function checkSignin() {
+      if (!me || me.lastSignin === todayStr() || !$("pk-auth").hidden) return;
+      const day = (me.signinDay % 7) + 1; // 斷簽不歸零，停在下一格
+      $("pk-signin-days").innerHTML = SIGNIN_REWARDS.map((r, i) =>
+        `<div class="pk-signin-day${i + 1 === day ? " today" : ""}${i + 1 < day ? " done" : ""}">
+           <small>${t("signinDay", i + 1)}</small><b>+${r}</b></div>`).join("");
+      $("pk-signin-claim").textContent = t("signinClaim", SIGNIN_REWARDS[day - 1]);
+      $("pk-signin").hidden = false;
+    }
+    $("pk-signin-claim").addEventListener("click", () => {
+      if (!me || me.lastSignin === todayStr()) { $("pk-signin").hidden = true; return; }
+      const day = (me.signinDay % 7) + 1;
+      me.signinDay = day; me.lastSignin = todayStr();
+      me.balls += SIGNIN_REWARDS[day - 1];
+      $("pk-signin").hidden = true;
+      flash(t("signinDone", SIGNIN_REWARDS[day - 1]));
+      sfx.fever(); saveMe(); applyMe();
+    });
+
+    /* ---------- 機會按鈕：聽牌連打，滿格在揭曉前 15% 翻盤 ---------- */
+    const CHANCE_GOAL = 15;
+    $("pk-chance").addEventListener("click", () => {
+      if (!spin || !spin.reach) return;
+      spin.chanceClicks = (spin.chanceClicks || 0) + 1;
+      lightFlash = Math.max(lightFlash, 0.45);
+      tone(520 + spin.chanceClicks * 36, 0.09, "square", 0.06);
+      $("pk-chance-fill").style.width = Math.min(100, spin.chanceClicks / CHANCE_GOAL * 100) + "%";
+      if (spin.chanceClicks >= CHANCE_GOAL && !spin.chanceRolled) {
+        spin.chanceRolled = true;
+        if (!spin.hit && Math.random() < 0.15) { // 誠實機制：揭曉前判定，改中間輪目標
+          spin.hit = true; spin.digits[2] = spin.digits[0];
+          const r = spin.reels[2];
+          r.to += ((spin.digits[2] - 1 - Math.floor(r.to)) % 9 + 9) % 9;
+          flash(t("chanceWin")); sfx.fever(); lightFlash = 1.2;
+        }
+      }
+    });
+    function syncChanceBtn() {
+      const show = !!(spin && spin.reach && mode !== "fever");
+      const btn = $("pk-chance");
+      if (show && btn.hidden) $("pk-chance-fill").style.width = "0%";
+      btn.hidden = !show;
+    }
+
     function flash(text) {
       const b = $("pk-banner");
       b.textContent = text; b.hidden = false;
@@ -581,8 +793,9 @@ export default {
         x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0, power: effPower,
         rail: true, railS: 0, railV: 760 + effPower * 1050,
         exitX: 342 - effPower * 235, // 通常≈243（中間偏右）、全力≈107（左通道）
-        trail: [], slowTime: 0, done: false,
+        trail: [], slowTime: 0, done: false, gold: mode === "normal" && Math.random() < 0.02,
       });
+      if (balls[balls.length - 1].gold) flash(t("goldBall"));
       sfx.launch();
       lastFire = performance.now();
     }
@@ -607,8 +820,13 @@ export default {
         b.vy = 26;
       }
     }
-    function award(n, label, fx, fy) {
-      n = Math.max(1, Math.round(n * diff().pay)); // 難度派彩倍率（簡單 x1.5 / 普通 x1 / 困難 x0.7）
+    function award(n, label, fx, fy, mult = 1) {
+      n = Math.max(1, Math.round(n * diff().pay * mult * (skillOn.double > 0 ? 2 : 1))); // 難度倍率 x 金珠x3 x 雙倍技能
+      gainEnergy(2);
+      const nowMs = performance.now();
+      awardStreak = nowMs - lastAwardAt < 8000 ? awardStreak + 1 : 1;
+      lastAwardAt = nowMs;
+      if (awardStreak >= 3) burnUntil = nowMs + 6000; // 連續入賞鋼珠燃燒 6 秒
       me.balls += n;
       sessionScore += n;
       if (sessionScore > me.best) me.best = sessionScore;
@@ -624,19 +842,30 @@ export default {
     }
 
     /* 抽選：進啟動口瞬間決定，液晶演出只是呈現結果 */
+    function holdColorFor(hit, reach) {
+      // 先読み顏色由結果+噪聲決定，誠實對應期待度：金=必大當；紅≈85%+聽牌以上；綠聽牌濃厚；藍/白多通常
+      const r = Math.random();
+      if (hit) return r < 0.4 ? "gold" : r < 0.8 ? "red" : "green";
+      if (reach) return r < 0.25 ? "red" : r < 0.6 ? "green" : r < 0.85 ? "blue" : "white";
+      return r < 0.01 ? "red" : r < 0.1 ? "green" : r < 0.3 ? "blue" : "white";
+    }
     function drawLottery() {
       const d = diff();
-      const odds = mode === "rush" ? d.rushOdds : d.odds; // 依難度：簡單 1/60・普通 1/99・困難 1/199（RUSH 1/20・1/30・1/50）
-      const hit = Math.random() < 1 / odds;
+      const odds = mode === "rush" ? d.rushOdds : d.odds;
+      gainEnergy(3);
+      let hit = Math.random() < 1 / odds;
+      if (!hit && (me.pity | 0) + 1 >= d.pityMax) hit = true; // 保底天井必大當
+      if (hit) me.pity = 0; else me.pity = (me.pity | 0) + 1;
+      saveMe(); applyMe();
       const digit = 1 + Math.floor(Math.random() * 9);
-      if (hit) return { hit: true, digits: [digit, digit, digit], reach: true };
+      if (hit) return { hit: true, digits: [digit, digit, digit], reach: true, holdColor: holdColorFor(true, true) };
       const reach = Math.random() < 0.22;
       if (reach) {
         let third = 1 + Math.floor(Math.random() * 9);
         if (third === digit) third = digit % 9 + 1;
-        return { hit: false, digits: [digit, digit, third], reach: true };
+        return { hit: false, digits: [digit, digit, third], reach: true, holdColor: holdColorFor(false, true) };
       }
-      return { hit: false, digits: [digit, 1 + Math.floor(Math.random() * 9), 1 + Math.floor(Math.random() * 9)], reach: false };
+      return { hit: false, digits: [digit, 1 + Math.floor(Math.random() * 9), 1 + Math.floor(Math.random() * 9)], reach: false, holdColor: holdColorFor(false, false) };
     }
     function startSpin(result) {
       const dur = result.reach ? 4.2 : 2.2;
@@ -658,9 +887,15 @@ export default {
         setModeLabel();
       }
     }
-    function onHeso() {
-      award(3, null, HESO.x, HESO.y - 8);
+    function onHeso(mult = 1) {
+      award(3, null, HESO.x, HESO.y - 8, mult);
       const result = drawLottery();
+      if (["green", "red", "gold"].includes(result.holdColor)) { // 先読み告知
+        lightFlash = Math.max(lightFlash, result.holdColor === "gold" ? 1.2 : 0.85);
+        pocketFlashes.push({ x: HESO.x, y: HESO.y, life: 1.4 });
+        [880, 1174, 1568].forEach((f, i) => setTimeout(() => tone(f, 0.14, "triangle", 0.09), i * 80));
+        if (result.holdColor !== "green") flash(t("holdHot"));
+      }
       if (spin) {
         if (holds.length < 4) holds.push(result);
         // 保留滿了再進洞就浪費，這是實機的止打時機
@@ -672,6 +907,7 @@ export default {
       stopBgm();
       if (wasHit) {
         chain++;
+        gainEnergy(20);
         if (chain > me.feverMax) me.feverMax = chain;
         mode = "fever";
         feverRounds = feverTotalRounds = digit % 2 === 1 ? 10 : 5;
@@ -718,10 +954,14 @@ export default {
       for (const b of balls) {
         if (b.rail) { stepRail(b, dt); b.trail.push({x:b.x,y:b.y}); if (b.trail.length>8) b.trail.shift(); continue; }
         b.vy += GRAV * dt;
+        if (skillOn.magnet > 0 && b.y > 300) { // 磁力：吸向啟動口
+          const dx = HESO.x - b.x, dy = HESO.y - b.y, dd = Math.hypot(dx, dy) || 1;
+          if (dd < 190) { b.vx += dx / dd * 620 * dt; b.vy += dy / dd * 300 * dt; }
+        }
         b.vx *= (1 - 0.1 * dt);
         b.x += b.vx * dt; b.y += b.vy * dt;
         b.trail.push({ x: b.x, y: b.y });
-        if (b.trail.length > 8) b.trail.shift();
+        if (b.trail.length > (isBurning() || b.gold ? 16 : 8)) b.trail.shift();
 
         // 機台邊框硬性夾限：鋼珠絕不跑出框外
         if (b.x < BALL_R + 18) { b.x = BALL_R + 18; b.vx = Math.abs(b.vx) * 0.7; }
@@ -786,11 +1026,11 @@ export default {
         // 入賞判定
         if (!b.done) {
           if (Math.abs(b.x - HESO.x) < (HESO.w * diff().hesoScale) / 2 && b.y > HESO.y && b.y < HESO.y + 26) {
-            b.done = true; b.y = H + 40; onHeso();
+            b.done = true; b.y = H + 40; onHeso(b.gold ? 3 : 1);
           } else if (mode === "fever" && Math.abs(b.x - ATTACKER.x) < ATTACKER.w / 2 &&
                      b.y > ATTACKER.y - 8 && b.y < ATTACKER.y + 30) {
             b.done = true; b.y = H + 40;
-            feverTotal += award(15, null, ATTACKER.x, ATTACKER.y - 10);
+            feverTotal += award(15, null, ATTACKER.x, ATTACKER.y - 10, b.gold ? 3 : 1);
             if (++feverRoundBalls >= 10) {
               feverRoundBalls = 0; feverRoundT = 0;
               if (--feverRounds <= 0) endFever();
@@ -803,18 +1043,20 @@ export default {
               const w = tulipOpen ? 46 : 24;
               if (Math.abs(b.x - tu.x) < w / 2 && b.y > tu.y && b.y < tu.y + 24) {
                 b.done = true; b.y = H + 40;
-                if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16); onHeso(); } // 左側電鬱金香（全力通道側）
-                else award(10, t("tulip"), tu.x, tu.y - 16);
+                if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16, b.gold ? 3 : 1); onHeso(); }
+                else award(10, t("tulip"), tu.x, tu.y - 16, b.gold ? 3 : 1);
               }
             }
             for (const p of generalPockets) {
               if (!b.done && Math.abs(b.x - p.x) < p.w / 2 && b.y > p.y && b.y < p.y + 24) {
-                b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8);
+                b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8, b.gold ? 3 : 1);
               }
             }
           }
         }
       }
+      if (isBurning() && sparks.length < 90) for (const b of balls)
+        if (!b.rail && Math.random() < 0.35) sparks.push({ x: b.x + (Math.random() - 0.5) * 8, y: b.y + 4, life: 0.7 });
       balls = balls.filter((b) => b.y < H + 30);
       sparks = sparks.filter((s) => (s.life -= dt * 3.2) > 0);
       floaters = floaters.filter((f) => { f.y -= 42 * dt; return (f.life -= dt * 0.9) > 0; });
@@ -1218,8 +1460,9 @@ export default {
       // 保留玉燈
       for (let i = 0; i < 4; i++) {
         g.beginPath(); g.arc(W / 2 - 45 + i * 30, LCD.y + LCD.h + 20, 9, 0, Math.PI * 2);
-        g.fillStyle = i < holds.length ? theme.accent : "rgba(255,255,255,.18)";
-        g.shadowColor = theme.accent; g.shadowBlur = i < holds.length ? 12 : 0;
+        const hc = i < holds.length ? (HOLD_COLORS[holds[i].holdColor] || theme.accent) : null;
+        g.fillStyle = hc || "rgba(255,255,255,.18)";
+        g.shadowColor = hc || theme.accent; g.shadowBlur = hc ? (holds[i].holdColor === "gold" || holds[i].holdColor === "red" ? 20 : 12) : 0;
         g.fill(); g.shadowBlur = 0;
       }
       g.fillStyle = "rgba(255,255,255,.65)"; g.font = "11px sans-serif";
@@ -1276,11 +1519,11 @@ export default {
         const w = tulipOpen ? 46 : 24;
         g.strokeStyle = theme.accent; g.lineWidth = 4;
         g.beginPath();
-        g.moveTo(t.x - w / 2, t.y - 12); g.lineTo(t.x - 12, t.y + 14);
-        g.lineTo(t.x + 12, t.y + 14); g.lineTo(t.x + w / 2, t.y - 12);
+        g.moveTo(tu.x - w / 2, tu.y - 12); g.lineTo(tu.x - 12, tu.y + 14);
+        g.lineTo(tu.x + 12, tu.y + 14); g.lineTo(tu.x + w / 2, tu.y - 12);
         g.stroke();
         g.fillStyle = "rgba(255,255,255,.7)"; g.font = "11px sans-serif";
-        g.fillText("🌷+10", t.x, t.y + 34);
+        g.fillText("🌷+10", tu.x, tu.y + 34);
       }
       // 一般入賞口
       for (const p of generalPockets) {
@@ -1326,17 +1569,22 @@ export default {
       }
       // 鋼珠：鉻金屬徑向漸層 + 高光 + 投影
       for (const b of balls) {
-        b.trail.forEach((t, i) => {
-          g.globalAlpha = (i / b.trail.length) * 0.35;
-          g.fillStyle = (mode === "fever" || mode === "rush") ? "#ffd700" : theme.neon;
-          g.beginPath(); g.arc(t.x, t.y, BALL_R * 0.7, 0, Math.PI * 2); g.fill();
+        const burning = isBurning();
+        b.trail.forEach((tp, i) => {
+          const f = i / b.trail.length;
+          g.globalAlpha = f * (burning || b.gold ? 0.75 : 0.35);
+          g.fillStyle = b.gold ? "#ffd700" : burning ? ["#ff5722", "#ff9800", "#ffc107"][i % 3] : theme.neon;
+          g.beginPath(); g.arc(tp.x, tp.y, BALL_R * (burning ? 0.35 + f * 0.75 : 0.7), 0, Math.PI * 2); g.fill();
         });
+        if (burning || b.gold) { g.globalAlpha = 0.55; g.fillStyle = b.gold ? "#ffd700" : "#ff7043";
+          g.shadowColor = g.fillStyle; g.shadowBlur = 18;
+          g.beginPath(); g.arc(b.x, b.y, BALL_R + 2.5, 0, Math.PI * 2); g.fill(); g.shadowBlur = 0; }
         g.globalAlpha = 1;
         g.fillStyle = "rgba(0,0,0,.35)";
         g.beginPath(); g.ellipse(b.x + 2, b.y + 3, BALL_R * 0.9, BALL_R * 0.7, 0, 0, Math.PI * 2); g.fill();
         const bg = g.createRadialGradient(b.x - 2.4, b.y - 2.6, 0.6, b.x, b.y, BALL_R);
-        bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.35, theme.ball);
-        bg.addColorStop(0.75, "#9fb2c8"); bg.addColorStop(1, "#46536a");
+        bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.35, b.gold ? "#ffe082" : theme.ball);
+        bg.addColorStop(0.75, b.gold ? "#ffb300" : "#9fb2c8"); bg.addColorStop(1, b.gold ? "#8a5a00" : "#46536a");
         g.fillStyle = bg;
         g.beginPath(); g.arc(b.x, b.y, BALL_R, 0, Math.PI * 2); g.fill();
         g.fillStyle = "rgba(255,255,255,.95)";
@@ -1462,8 +1710,6 @@ export default {
        盤面/LCD 以原 2D 繪圖作為貼圖，釘子、鋼珠、軌道、LED、
        中央役物改為真正的 3D 物件（金屬材質 + 環境光 + 陰影）。
        CDN 載入失敗時自動退回 2D Canvas。 */
-    let three = null;
-    const to3D = (x, y, z = 0) => [(x - W / 2) * 0.01, (H / 2 - y) * 0.01, z];
     async function initThree() {
       try {
         const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
@@ -1620,9 +1866,10 @@ export default {
         const pinGeo = new THREE.CylinderGeometry(0.026, 0.026, 0.16, 10);
         pinGeo.rotateX(Math.PI / 2);
         const pinMat = new THREE.MeshStandardMaterial({ color: 0xd7e6f5, roughness: 0.22, metalness: 0.95 });
-        const pinMesh = new THREE.InstancedMesh(pinGeo, pinMat, pins.length);
+        const pinMesh = new THREE.InstancedMesh(pinGeo, pinMat, 340); // 容量預留三種盤面，切換時改 count
         const dummy = new THREE.Object3D();
-        pins.forEach((pin, i) => {
+        pinMesh.count = Math.min(pins.length, 340);
+        pins.slice(0, pinMesh.count).forEach((pin, i) => {
           const [x, y] = to3D(pin.x, pin.y);
           dummy.position.set(x, y, 0.1);
           dummy.updateMatrix();
@@ -1656,7 +1903,7 @@ export default {
         scene.add(ornMesh);
 
         // 風車
-        const wmMeshes = windmills.map((wm) => {
+        const wmMeshes = [0, 1, 2, 3].map((wi) => { const wm = windmills[wi] || { x: -100, y: -100 };
           const grp = new THREE.Group();
           const bladeMat = new THREE.MeshStandardMaterial({ color: 0xff2ea6, roughness: 0.35, metalness: 0.4, emissive: 0x55002e });
           for (let i = 0; i < 4; i++) {
@@ -1670,6 +1917,7 @@ export default {
           }
           const [x, y] = to3D(wm.x, wm.y);
           grp.position.set(x, y, 0.16);
+          grp.visible = !!windmills[wi];
           scene.add(grp);
           return grp;
         });
@@ -1695,7 +1943,7 @@ export default {
         const ballMat = new THREE.MeshStandardMaterial({ color: 0xf2f7fc, roughness: 0.08, metalness: 1 });
         const ballPool = [];
         for (let i = 0; i < 48; i++) {
-          const m = new THREE.Mesh(ballGeo, ballMat);
+          const m = new THREE.Mesh(ballGeo, ballMat.clone()); // 各自材質：金珠/燃燒染色
           m.castShadow = true;
           m.visible = false;
           scene.add(m);
@@ -2466,7 +2714,7 @@ export default {
                 o.material.envMapIntensity === 1) o.material.envMapIntensity = 0.15;
           });
         } catch (e) { /* 無 IBL 也能玩 */ }
-        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0, bgFx };
+        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, pinMesh, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0, bgFx };
         try {
           const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
             import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js"),
@@ -2637,13 +2885,16 @@ export default {
           }
         }
       }
-      windmills.forEach((wm, i) => { t.wmMeshes[i].rotation.z = -wm.a; });
+      windmills.forEach((wm, i) => { if (t.wmMeshes[i]) t.wmMeshes[i].rotation.z = -wm.a; });
       t.ballPool.forEach((m, i) => {
         const b = balls[i];
         if (!b) { m.visible = false; return; }
         const [x, y] = to3D(b.x, b.y);
         m.position.set(x, y, 0.18);
         m.rotation.x += 0.12; m.rotation.y += 0.05;
+        if (b.gold) { m.material.color.set("#ffd700"); m.material.emissive.set("#8a5a00"); m.material.emissiveIntensity = 0.9; }
+        else if (isBurning()) { m.material.color.set("#ffb74d"); m.material.emissive.set("#ff5722"); m.material.emissiveIntensity = 0.85 + Math.sin(now / 60 + i) * 0.3; }
+        else { m.material.color.set("#f2f7fc"); m.material.emissive.set("#000000"); m.material.emissiveIntensity = 0; }
         m.visible = true;
       });
       confetti.forEach((c, i) => {
@@ -2670,9 +2921,13 @@ export default {
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
       const effRate = mode === "fever" ? Math.max(fireRate, 1.6) : fireRate; // Fever 期間不停發射
-      const firing = effRate > 0.01 && $("pk-auth").hidden && $("pk-rank").hidden;
+      const firing = effRate > 0.01 && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden;
       if (firing && now - lastFire > 1000 / effRate) fire(); // 全自動，速度由左滾輪控制
-      step(dt);
+      for (const k in skillCd) if (skillCd[k] > 0) skillCd[k] = Math.max(0, skillCd[k] - dt);
+      for (const k in skillOn) if (skillOn[k] > 0) skillOn[k] = Math.max(0, skillOn[k] - dt);
+      step(skillOn.slow > 0 ? dt * 0.35 : dt); // 時間減速：物理+轉輪慢動作
+      syncChanceBtn();
+      if ((loopBody._ui = (loopBody._ui || 0) + dt) > 0.2) { loopBody._ui = 0; updateSkillUI(); }
       lightFlash = Math.max(0, lightFlash - dt * 2.6);
       const reachNow = !!(spin && spin.reach);
       if (reachNow !== loop._reach) {

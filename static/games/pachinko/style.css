@@ -345,3 +345,43 @@
   .pk-dial-value { font-size: .76rem; }
   .pk-dial-hint { display: none; }
 }
+
+/* 黏著度包：技能列 / 機會按鈕 / 簽到 / 保底 */
+.pk-pity { color: #ffd166; font-weight: 700; }
+.pk-skills { grid-column: 1 / -1; order: -3; }
+.pk-energy { display: flex; align-items: center; gap: 6px; font-size: .74rem; color: #ffe74c; margin-bottom: 4px; }
+.pk-energy-track { flex: 1; height: 9px; border-radius: 999px; background: rgba(255,255,255,.12); overflow: hidden; }
+.pk-energy-track i { display: block; height: 100%; width: 0%; border-radius: 999px;
+  background: linear-gradient(90deg, #00e5ff, #ffe74c, #ff2ea6); transition: width .25s ease; }
+.pk-skill-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+.pk-skill { position: relative; overflow: hidden; border-radius: 12px; padding: 6px 2px 4px;
+  font-size: 1.15rem; line-height: 1.1; color: #eaf6ff; cursor: pointer;
+  background: linear-gradient(180deg, rgba(0,229,255,.22), rgba(255,46,166,.18));
+  border: 1px solid rgba(0,229,255,.5); font-family: inherit; touch-action: manipulation; }
+.pk-skill small { display: block; font-size: .62rem; color: #a9c6de; }
+.pk-skill::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: var(--cd, 0%);
+  background: rgba(4,8,20,.68); pointer-events: none; }
+.pk-skill:disabled { opacity: .55; cursor: default; }
+.pk-skill.active { box-shadow: 0 0 16px rgba(255,231,76,.85); border-color: #ffe74c; }
+#pk-chance { position: absolute; left: 50%; bottom: 12%; transform: translateX(-50%); z-index: 5;
+  width: min(62%, 280px); padding: 14px 10px 10px; border-radius: 18px; cursor: pointer;
+  font-size: 1.5rem; font-weight: 900; color: #fff; font-family: inherit; touch-action: manipulation;
+  background: linear-gradient(135deg, #ff5722, #ff2ea6); border: 3px solid #ffe74c;
+  box-shadow: 0 0 34px rgba(255,46,166,.85); animation: pk-chance-pulse .4s ease-in-out infinite alternate; }
+#pk-chance[hidden] { display: none; }
+#pk-chance small { display: block; font-size: .68rem; font-weight: 600; opacity: .92; margin-top: 4px; }
+.pk-chance-bar { display: block; height: 10px; margin-top: 7px; border-radius: 999px; background: rgba(0,0,0,.4); overflow: hidden; }
+.pk-chance-bar i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #ffe74c, #fff); }
+@keyframes pk-chance-pulse { from { transform: translateX(-50%) scale(1); } to { transform: translateX(-50%) scale(1.06); } }
+.pk-signin-days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; margin-bottom: 12px; }
+.pk-signin-day { text-align: center; padding: 8px 1px; border-radius: 10px; background: rgba(255,255,255,.07);
+  border: 1px solid rgba(255,255,255,.16); }
+.pk-signin-day small { display: block; font-size: .6rem; color: #a9c6de; }
+.pk-signin-day b { color: #ffe74c; font-size: .82rem; }
+.pk-signin-day.today { border-color: #ffe74c; box-shadow: 0 0 14px rgba(255,231,76,.7); background: rgba(255,231,76,.16); }
+.pk-signin-day.done { opacity: .45; }
+@media (max-width: 640px) {
+  .pk-skill { font-size: 1rem; padding: 4px 1px 3px; }
+  .pk-skill small { font-size: .56rem; }
+  #pk-chance { font-size: 1.25rem; bottom: 10%; }
+}
