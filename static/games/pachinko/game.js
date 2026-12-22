@@ -499,7 +499,7 @@ export default {
     let feverTextT = 0;
     let power = 0.42, fireRate = 1.6, lastFire = 0; // 全自動發射：速度 0-4 顆/秒（0=停）
     let mode = "normal"; // normal | fever | rush | jitan
-    let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0;
+    let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0, feverRoundT = 0, feverHintT = 0;
     let stSpinsLeft = 0, chain = 0;
     let shake = 0;
     let lightFlash = 0; // 聲光同步閃爍強度（得分/聽牌/Fever 觸發，逐幀衰減）
@@ -639,7 +639,7 @@ export default {
         if (chain > me.feverMax) me.feverMax = chain;
         mode = "fever";
         feverRounds = digit % 2 === 1 ? 10 : 5;
-        feverRoundBalls = 0; feverTotal = 0;
+        feverRoundBalls = 0; feverTotal = 0; feverRoundT = 0; feverHintT = 0;
         shake = 18; sfx.fever(); feverTextT = 2.6; lightFlash = 1.4; startBgm("fever");
         for (let i = 0; i < 130; i++) {
           const a = Math.random() * Math.PI * 2, v = 130 + Math.random() * 380;
@@ -757,7 +757,7 @@ export default {
             b.done = true; b.y = H + 40;
             feverTotal += 15; award(15, null, ATTACKER.x, ATTACKER.y - 10);
             if (++feverRoundBalls >= 10) {
-              feverRoundBalls = 0;
+              feverRoundBalls = 0; feverRoundT = 0;
               if (--feverRounds <= 0) endFever();
               else { flash(t("round", feverRounds)); setModeLabel(); }
             }
@@ -789,6 +789,14 @@ export default {
         return (c.life -= dt * 0.55) > 0 && c.y < H + 20;
       });
       if (feverTextT > 0) feverTextT -= dt;
+      if (mode === "fever") {
+        feverRoundT += dt; feverHintT += dt;
+        if (power < 0.8 && feverHintT > 6) { feverHintT = 0; flash(t("jackpotFlash", spin ? spin.digits[0] : 7)); }
+        if (feverRoundT > 18) { // 逾時自動進下一回合，絕不卡住
+          feverRoundT = 0; feverRoundBalls = 0;
+          if (--feverRounds <= 0) endFever(); else setModeLabel();
+        }
+      }
       if (spin) {
         spin.t += dt;
         spin.reels.forEach((r, i) => {
