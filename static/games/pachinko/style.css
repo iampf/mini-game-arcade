@@ -410,8 +410,14 @@
 #pk-settings-panel .pk-dial-hint { grid-column: 1 / -1; display: block; }
 .pk-machine { width: min(620px, 97vw); }
 @media (max-width: 640px) {
-  .pk-machine { width: min(98vw, calc((100dvh - 208px) * 0.6667 + 16px)); }
+  /* 一屏預算：站台標頭約52 + HUD兩列約47 + 技能列約61 + 雙滾輪約86
+     + 設定鈕約26 + 間距/內距約48 ≈ 320px，盤面高度扣完這些才不捲動。
+     先前扣 208px 會把技能/滾輪/設定鈕推到首屏外；扣 340px 留邊際。 */
+  .pk-machine { width: min(98vw, calc((100dvh - 340px) * 0.6667 + 16px)); }
   #pk-settings-panel { grid-template-columns: 1fr 1fr; padding: 7px 8px; gap: 5px 9px; }
   #pk-custom-box { grid-template-columns: 1fr; }
   #pk-settings-btn { padding: 3px 15px; font-size: .74rem; }
 }
+/* 演出カスタム設定列（外形/頂飾/先読み） */
+#pk-settings-panel { max-height: 46vh; overflow-y: auto; }
+#pk-settings-panel .pk-row { display: flex; align-items: center; gap: 6px; font-size: .78rem; }
