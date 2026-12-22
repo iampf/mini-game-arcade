@@ -316,3 +316,32 @@
 @media (prefers-reduced-motion: reduce) {
   .pk-wrap::before, .pk-machine.reach, .pk-machine.fever { animation: none; }
 }
+
+/* 上下欄壓縮、機台本體放大 */
+.pk-machine { width: min(580px, 97vw); padding: 6px 8px 8px; }
+.pk-machine .pk-hud { padding: 3px 7px; margin-bottom: 4px; font-size: .7rem; gap: 3px 8px; }
+.pk-machine .pk-actions button { padding: 1px 7px; font-size: .68rem; }
+.pk-console { margin-top: 6px; padding: 6px 9px; gap: 4px 10px; }
+.pk-console label { font-size: .74rem; }
+.pk-console select { padding: 2px 4px; font-size: .78rem; }
+.pk-knob { width: 60px; height: 60px; }
+.pk-knob-cap { inset: 19px; }
+.pk-knob-mark { height: 17px; }
+.pk-dial-label { margin-top: 5px; font-size: .74rem; }
+.pk-dial-value { font-size: .82rem; min-height: 1.05em; }
+.pk-dial-hint { font-size: .66rem; line-height: 1.3; }
+@media (max-width: 640px) {
+  .pk-machine { width: min(98vw, calc((100dvh - 292px) * 0.6667 + 16px)); padding: 5px 6px 6px; }
+  .pk-machine .pk-hud { font-size: .64rem; padding: 2px 5px; gap: 2px 6px; margin-bottom: 3px; }
+  .pk-machine .pk-actions { gap: 4px; }
+  .pk-machine .pk-actions button { padding: 1px 4px; font-size: .64rem; }
+  .pk-console { padding: 5px 7px; gap: 3px 8px; margin-top: 4px; }
+  .pk-console label { font-size: .68rem; }
+  .pk-console select { padding: 1px 3px; font-size: .72rem; }
+  .pk-knob { width: 50px; height: 50px; }
+  .pk-knob-cap { inset: 16px; }
+  .pk-knob-mark { height: 14px; width: 6px; margin-left: -3px; }
+  .pk-dial-label { margin-top: 4px; font-size: .68rem; }
+  .pk-dial-value { font-size: .76rem; }
+  .pk-dial-hint { display: none; }
+}

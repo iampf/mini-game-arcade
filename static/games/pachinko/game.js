@@ -69,7 +69,7 @@ const I18N = {
     lcdAim: "通常發射瞄準啟動口！", modeNormal: "通常時・通常發射",
     modeFever: "大當中・全力！ {0}R", modeRush: "RUSH 剩 {0} 次・全力", modeJitan: "時短 剩 {0} 次・全力",
     noBalls: "沒鋼珠了，按補充鋼珠", reach: "聽牌了！", drawing: "抽選中…",
-    jackpotMsg: "大獎！{0}{0}{0} 全力發射！", jackpotFlash: "🎉 大當 {0}{0}{0}！力道轉滿全力！",
+    jackpotMsg: "大獎！{0}{0}{0} 自動全力發射中", jackpotFlash: "🎉 大當 {0}{0}{0}！自動全力發射中",
     keepFull: "繼續全力發射！", backNormal: "回到通常時…通常發射",
     backNormalFlash: "回到通常時，力道調回通常",
     rushMsg: "進入 RUSH！繼續全力發射", rushFlash: "🔥 RUSH！本次大當共 +{0} 顆",
@@ -99,7 +99,7 @@ const I18N = {
     lcdAim: "通常打ちでヘソを狙え！", modeNormal: "通常時・通常打ち",
     modeFever: "大当たり中・MAX打ち！ {0}R", modeRush: "RUSH 残り{0}回・MAX打ち", modeJitan: "時短 残り{0}回・MAX打ち",
     noBalls: "玉がありません。玉を補充してください", reach: "リーチ！", drawing: "抽選中…",
-    jackpotMsg: "大当たり！{0}{0}{0} MAX打ち！", jackpotFlash: "🎉 大当たり {0}{0}{0}！ハンドルMAX！",
+    jackpotMsg: "大当たり！{0}{0}{0} 自動MAX打ち中", jackpotFlash: "🎉 大当たり {0}{0}{0}！自動MAX打ち中",
     keepFull: "MAX打ち継続！", backNormal: "通常時へ…通常打ち",
     backNormalFlash: "通常時へ戻りました。強さを通常に",
     rushMsg: "RUSH突入！MAX打ち継続", rushFlash: "🔥 RUSH！今回の大当たり合計 +{0}個",
@@ -129,7 +129,7 @@ const I18N = {
     lcdAim: "Aim for the start pocket!", modeNormal: "Normal · normal shot",
     modeFever: "JACKPOT · FULL POWER! {0}R", modeRush: "RUSH {0} spins left · FULL", modeJitan: "Time-saver {0} left · FULL",
     noBalls: "Out of balls — hit Refill", reach: "REACH!", drawing: "Drawing…",
-    jackpotMsg: "JACKPOT! {0}{0}{0} FULL POWER!", jackpotFlash: "🎉 JACKPOT {0}{0}{0}! Crank the power!",
+    jackpotMsg: "JACKPOT! {0}{0}{0} Auto full power!", jackpotFlash: "🎉 JACKPOT {0}{0}{0}! Auto full power!",
     keepFull: "Keep firing full power!", backNormal: "Back to normal… normal shot",
     backNormalFlash: "Back to normal — ease the power down",
     rushMsg: "RUSH! Keep full power", rushFlash: "🔥 RUSH! Jackpot total +{0} balls",
@@ -499,7 +499,7 @@ export default {
     let feverTextT = 0;
     let power = 0.42, fireRate = 1.6, lastFire = 0; // 全自動發射：速度 0-4 顆/秒（0=停）
     let mode = "normal"; // normal | fever | rush | jitan
-    let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0, feverRoundT = 0, feverHintT = 0;
+    let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0, feverRoundT = 0, feverTotalRounds = 0;
     let stSpinsLeft = 0, chain = 0;
     let shake = 0;
     let lightFlash = 0; // 聲光同步閃爍強度（得分/聽牌/Fever 觸發，逐幀衰減）
@@ -538,16 +538,18 @@ export default {
       return { x: RAIL.cx - (sDist - RAIL_VERT - RAIL_ARC), y: RAIL.cy - RAIL.r };
     }
     function fire() {
+      if (me && mode === "fever" && me.balls <= 0) { me.balls += 50; saveMe(); applyMe(); } // Fever 不中斷自動補珠
       if (!me || me.balls <= 0) {
         lastFire = performance.now();
         if (lastFire - (fire._warn || 0) > 3000) { flash(t("noBalls")); fire._warn = lastFire; }
         return;
       }
       me.balls--; saveMe(); applyMe();
+      const effPower = mode === "fever" ? Math.max(power, 0.95) : power; // Fever 自動全力，不用轉滾輪
       balls.push({
-        x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0,
-        rail: true, railS: 0, railV: 760 + power * 1050,
-        exitX: 342 - power * 235, // 通常≈243（中間偏右）、全力≈107（左通道）
+        x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0, power: effPower,
+        rail: true, railS: 0, railV: 760 + effPower * 1050,
+        exitX: 342 - effPower * 235, // 通常≈243（中間偏右）、全力≈107（左通道）
         trail: [], slowTime: 0, done: false,
       });
       sfx.launch();
@@ -570,7 +572,7 @@ export default {
       if (b.x <= b.exitX && b.railS > RAIL_VERT + RAIL_ARC) {
         // 從頂部通道落下進入盤面
         b.rail = false;
-        b.vx = power > 0.8 ? -60 : 70 + Math.random() * 50; // 通常落下時帶向右分速（鏡像）
+        b.vx = (b.power ?? power) > 0.8 ? -60 : 70 + Math.random() * 50; // 通常落下時帶向右分速（鏡像）
         b.vy = 26;
       }
     }
@@ -638,8 +640,8 @@ export default {
         chain++;
         if (chain > me.feverMax) me.feverMax = chain;
         mode = "fever";
-        feverRounds = digit % 2 === 1 ? 10 : 5;
-        feverRoundBalls = 0; feverTotal = 0; feverRoundT = 0; feverHintT = 0;
+        feverRounds = feverTotalRounds = digit % 2 === 1 ? 10 : 5;
+        feverRoundBalls = 0; feverTotal = 0; feverRoundT = 0;
         shake = 18; sfx.fever(); feverTextT = 2.6; lightFlash = 1.4; startBgm("fever");
         for (let i = 0; i < 130; i++) {
           const a = Math.random() * Math.PI * 2, v = 130 + Math.random() * 380;
@@ -663,8 +665,7 @@ export default {
     }
     function endFever() {
       stopBgm(); lightFlash = 1;
-      const digit = feverRounds >= 10 ? 7 : 4;
-      if (feverRounds >= 10) {
+      if (feverTotalRounds >= 10) {
         mode = "rush"; stSpinsLeft = 50;
         lcdMsg = t("rushMsg");
         flash(t("rushFlash", feverTotal));
@@ -790,9 +791,8 @@ export default {
       });
       if (feverTextT > 0) feverTextT -= dt;
       if (mode === "fever") {
-        feverRoundT += dt; feverHintT += dt;
-        if (power < 0.8 && feverHintT > 6) { feverHintT = 0; flash(t("jackpotFlash", spin ? spin.digits[0] : 7)); }
-        if (feverRoundT > 18) { // 逾時自動進下一回合，絕不卡住
+        feverRoundT += dt;
+        if (feverRoundT > 10) { // 逾時自動進下一回合，絕不卡住
           feverRoundT = 0; feverRoundBalls = 0;
           if (--feverRounds <= 0) endFever(); else setModeLabel();
         }
@@ -2630,8 +2630,9 @@ export default {
     function loop(now) {
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
-      const firing = fireRate > 0.01 && $("pk-auth").hidden && $("pk-rank").hidden;
-      if (firing && now - lastFire > 1000 / fireRate) fire(); // 全自動，速度由左滾輪控制
+      const effRate = mode === "fever" ? Math.max(fireRate, 1.6) : fireRate; // Fever 期間不停發射
+      const firing = effRate > 0.01 && $("pk-auth").hidden && $("pk-rank").hidden;
+      if (firing && now - lastFire > 1000 / effRate) fire(); // 全自動，速度由左滾輪控制
       step(dt);
       lightFlash = Math.max(0, lightFlash - dt * 2.6);
       const reachNow = !!(spin && spin.reach);
