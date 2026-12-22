@@ -54,7 +54,8 @@ const I18N = {
   zh: {
     guest: "訪客", balls: "鋼珠", best: "最高分", rank: "🏆 排行榜", refill: "補充鋼珠",
     account: "切換帳號 / 登出", theme: "主題背景", upload: "上傳背景照片", dark: "背景暗度",
-    blur: "模糊度", character: "中間角色", mute: "靜音", speed: "發射速度", power: "力道",
+    blur: "模糊度", character: "中間角色", mute: "靜音", difficulty: "機台難度",
+    diffEasy: "🌱 簡單", diffNormal: "⚖️ 普通", diffHard: "🔥 困難", diffChanged: "已切換為{0}機台", speed: "發射速度", power: "力道",
     speedTitle: "拖曳旋轉或滾輪調整發射速度", powerTitle: "拖曳旋轉或滾輪調整力道",
     dialHint: "全自動發射（右側出珠）・速度轉到 0 暫停・通常力道瞄準啟動口，Fever 轉滿全力走左通道",
     loginTitle: "🎰 柏青哥登入", username: "帳號名稱", password: "密碼",
@@ -84,7 +85,8 @@ const I18N = {
   ja: {
     guest: "ゲスト", balls: "持ち玉", best: "最高得点", rank: "🏆 ランキング", refill: "玉を補充",
     account: "アカウント切替 / ログアウト", theme: "背景テーマ", upload: "背景写真をアップロード", dark: "背景の暗さ",
-    blur: "ぼかし", character: "中央キャラ", mute: "ミュート", speed: "発射速度", power: "打ち出しの強さ",
+    blur: "ぼかし", character: "中央キャラ", mute: "ミュート", difficulty: "台の難易度",
+    diffEasy: "🌱 簡単", diffNormal: "⚖️ 普通", diffHard: "🔥 辛口", diffChanged: "難易度を{0}に変更しました", speed: "発射速度", power: "打ち出しの強さ",
     speedTitle: "ドラッグ回転またはホイールで発射速度を調整", powerTitle: "ドラッグ回転またはホイールで強さを調整",
     dialHint: "全自動発射（右側から発射）・速度0で一時停止・通常はヘソ狙い、FeverはMAXで左ルート",
     loginTitle: "🎰 パチンコ ログイン", username: "アカウント名", password: "パスワード",
@@ -114,7 +116,8 @@ const I18N = {
   en: {
     guest: "Guest", balls: "Balls", best: "Best", rank: "🏆 Leaderboard", refill: "Refill balls",
     account: "Switch account / Log out", theme: "Theme", upload: "Upload background photo", dark: "Background darkness",
-    blur: "Blur", character: "Center character", mute: "Mute", speed: "Fire rate", power: "Power",
+    blur: "Blur", character: "Center character", mute: "Mute", difficulty: "Machine difficulty",
+    diffEasy: "🌱 Easy", diffNormal: "⚖️ Normal", diffHard: "🔥 Hard", diffChanged: "Switched to {0} machine", speed: "Fire rate", power: "Power",
     speedTitle: "Drag to rotate or scroll to adjust fire rate", powerTitle: "Drag to rotate or scroll to adjust power",
     dialHint: "Fully automatic fire (right-side launch) · rate 0 pauses · normal power aims at the start pocket, Fever = full power down the left lane",
     loginTitle: "🎰 Pachinko Login", username: "Username", password: "Password",
@@ -156,6 +159,14 @@ const THEMES = {
   custom: { labelKey: "themeCustom", bg: ["#101418", "#1a2129", "#0c0f13"], neon: "#4aa8c7", neon2: "#ffb347", pin: "#e6f2f8", ball: "#ffffff", accent: "#ffe74c" },
 };
 
+/* 機台難度：大當機率 / RUSH 機率 / 派彩倍率 / 鬱金香開啟門檻（sin 值，越低越常開）/ 啟動口判定寬度倍率 */
+const DIFFICULTIES = {
+  easy:   { labelKey: "diffEasy",   odds: 60,  rushOdds: 20, pay: 1.5, tulipThr: 0.25, hesoScale: 1.35 },
+  normal: { labelKey: "diffNormal", odds: 99,  rushOdds: 30, pay: 1,   tulipThr: 0.7,  hesoScale: 1 },
+  hard:   { labelKey: "diffHard",   odds: 199, rushOdds: 50, pay: 0.7, tulipThr: 0.85, hesoScale: 0.7 },
+};
+const GUEST_DIFF_KEY = "pachinko:difficulty:v1";
+
 export default {
   mount(root, ctx) {
     root.innerHTML = `
@@ -196,6 +207,11 @@ export default {
               <option value="cat">${t("charCat")}</option>
               <option value="robot">${t("charRobot")}</option>
               <option value="bubble">${t("charBubble")}</option>
+            </select>
+          </label>
+          <label>${t("difficulty")}
+            <select id="pk-difficulty">
+              ${Object.entries(DIFFICULTIES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
             </select>
           </label>
           <label class="pk-row"><input type="checkbox" id="pk-mute"> ${t("mute")}</label>
@@ -265,7 +281,8 @@ export default {
       if (!me || me.guest) return;
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
-        dark: me.dark, blur: me.blur, character: me.character || "trex" };
+        dark: me.dark, blur: me.blur, character: me.character || "trex",
+        difficulty: me.difficulty || "normal" };
       DB.save(db);
     }
     function applyMe() {
@@ -274,6 +291,7 @@ export default {
       $("pk-best").textContent = me ? me.best : 0;
       $("pk-theme").value = me ? me.theme : "cyber";
       $("pk-character").value = (me && me.character) || "trex";
+      $("pk-difficulty").value = (me && me.difficulty) || "normal";
       $("pk-custom-box").hidden = !me || me.theme !== "custom";
       if (me) { $("pk-dark").value = me.dark; $("pk-blur").value = me.blur; loadCustomBg(); }
     }
@@ -283,19 +301,22 @@ export default {
       if (existing && existing.pw !== hash) throw new Error(t("wrongPassword"));
       if (!existing) {
         db.users[name] = { pw: hash, balls: 100, best: 0, feverMax: 0,
-          theme: "cyber", customBg: null, dark: 55, blur: 2 };
+          theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: "normal" };
         DB.save(db);
       }
       const u = db.users[name];
       me = { name, balls: u.balls, best: u.best, feverMax: u.feverMax,
-        theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2 };
+        theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
+        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal" };
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
       sessionScore = 0;
       applyMe();
     }
     function guest() {
+      let diff = "normal";
+      try { const v = localStorage.getItem(GUEST_DIFF_KEY); if (DIFFICULTIES[v]) diff = v; } catch (e) { /* ignore */ }
       me = { name: t("guest"), guest: true, balls: 100, best: 0, feverMax: 0,
-        theme: "cyber", customBg: null, dark: 55, blur: 2 };
+        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff };
       applyMe();
     }
 
@@ -327,7 +348,8 @@ export default {
     if (lastUser && db.users[lastUser]) {
       const u = db.users[lastUser];
       me = { name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
-        theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2 };
+        theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
+        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal" };
       applyMe();
     } else {
       guest();
@@ -387,6 +409,14 @@ export default {
     }
     $("pk-character").addEventListener("change", (e) => {
       if (me) { me.character = e.target.value; saveMe(); }
+    });
+    $("pk-difficulty").addEventListener("change", (e) => {
+      if (!me || !DIFFICULTIES[e.target.value]) return;
+      me.difficulty = e.target.value; // 即時生效：抽選/派彩/鬱金香/啟動口都即時讀 diff()
+      if (me.guest) { try { localStorage.setItem(GUEST_DIFF_KEY, me.difficulty); } catch (err) { /* ignore */ } }
+      else saveMe();
+      lcdMsg = t("diffChanged", t(DIFFICULTIES[me.difficulty].labelKey));
+      flash(lcdMsg);
     });
     $("pk-theme").addEventListener("change", (e) => {
       if (!me) return;
@@ -510,6 +540,7 @@ export default {
     let lcdMsg = t("lcdAim");
     let lcdFace = "🫧";
 
+    const diff = () => DIFFICULTIES[(me && me.difficulty) || "normal"] || DIFFICULTIES.normal;
     function flash(text) {
       const b = $("pk-banner");
       b.textContent = text; b.hidden = false;
@@ -577,6 +608,7 @@ export default {
       }
     }
     function award(n, label, fx, fy) {
+      n = Math.max(1, Math.round(n * diff().pay)); // 難度派彩倍率（簡單 x1.5 / 普通 x1 / 困難 x0.7）
       me.balls += n;
       sessionScore += n;
       if (sessionScore > me.best) me.best = sessionScore;
@@ -588,11 +620,13 @@ export default {
         pocketFlashes.push({ x: fx, y: fy + 10, life: 1 });
       }
       if (label) flash(`${label} +${n}`);
+      return n;
     }
 
     /* 抽選：進啟動口瞬間決定，液晶演出只是呈現結果 */
     function drawLottery() {
-      const odds = mode === "rush" ? 30 : 99; // 實機約 1/319，這裡調成好玩的 1/99
+      const d = diff();
+      const odds = mode === "rush" ? d.rushOdds : d.odds; // 依難度：簡單 1/60・普通 1/99・困難 1/199（RUSH 1/20・1/30・1/50）
       const hit = Math.random() < 1 / odds;
       const digit = 1 + Math.floor(Math.random() * 9);
       if (hit) return { hit: true, digits: [digit, digit, digit], reach: true };
@@ -751,12 +785,12 @@ export default {
 
         // 入賞判定
         if (!b.done) {
-          if (Math.abs(b.x - HESO.x) < HESO.w / 2 && b.y > HESO.y && b.y < HESO.y + 26) {
+          if (Math.abs(b.x - HESO.x) < (HESO.w * diff().hesoScale) / 2 && b.y > HESO.y && b.y < HESO.y + 26) {
             b.done = true; b.y = H + 40; onHeso();
           } else if (mode === "fever" && Math.abs(b.x - ATTACKER.x) < ATTACKER.w / 2 &&
                      b.y > ATTACKER.y - 8 && b.y < ATTACKER.y + 30) {
             b.done = true; b.y = H + 40;
-            feverTotal += 15; award(15, null, ATTACKER.x, ATTACKER.y - 10);
+            feverTotal += award(15, null, ATTACKER.x, ATTACKER.y - 10);
             if (++feverRoundBalls >= 10) {
               feverRoundBalls = 0; feverRoundT = 0;
               if (--feverRounds <= 0) endFever();
@@ -764,7 +798,7 @@ export default {
             }
           } else {
             const tulipOpen = (mode === "rush" || mode === "jitan") ||
-              Math.sin(performance.now() / 1400) > 0.55;
+              Math.sin(performance.now() / 1400) > diff().tulipThr; // 簡單常開 / 普通下調 / 困難少開
             for (const tu of tulips) {
               const w = tulipOpen ? 46 : 24;
               if (Math.abs(b.x - tu.x) < w / 2 && b.y > tu.y && b.y < tu.y + 24) {
@@ -1237,7 +1271,7 @@ export default {
       g.fillStyle = "#fff"; g.font = "bold 12px sans-serif";
       g.fillText(t("heso"), HESO.x, HESO.y + 40);
       // 鬱金香（チューリップ）
-      const tulipOpen = (mode === "rush" || mode === "jitan") || Math.sin(now / 1400) > 0.55;
+      const tulipOpen = (mode === "rush" || mode === "jitan") || Math.sin(now / 1400) > diff().tulipThr;
       for (const tu of tulips) {
         const w = tulipOpen ? 46 : 24;
         g.strokeStyle = theme.accent; g.lineWidth = 4;
