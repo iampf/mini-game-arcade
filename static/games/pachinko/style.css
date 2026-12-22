@@ -229,3 +229,52 @@
   /* 狀態列多一列的高度從機台高度扣回，維持一屏 */
   .pk-machine { width: min(97vw, calc((100dvh - 423px) * 0.6667 + 24px)); }
 }
+
+/* 雙滾輪操作台：左=發射速度、右=力道（全自動發射） */
+.pk-console .pk-dials {
+  grid-column: 1 / -1; order: -2;
+  display: flex; justify-content: space-around; align-items: flex-start;
+  padding: 4px 6px 0;
+}
+.pk-dial { display: flex; flex-direction: column; align-items: center; gap: 2px; }
+.pk-knob {
+  width: 74px; height: 74px; border-radius: 50%; cursor: grab; position: relative; flex: none;
+  touch-action: none; user-select: none; -webkit-user-select: none;
+  background:
+    radial-gradient(circle at 35% 30%, #f4f7fa, #9aa7ba 55%, #4a5568);
+  box-shadow: 0 6px 18px rgba(0,0,0,.5), inset 0 2px 3px rgba(255,255,255,.8),
+    0 0 0 5px rgba(20,28,51,.9), 0 0 0 7px rgba(140,170,220,.45);
+}
+.pk-knob::before { /* 刻度環 */
+  content: ""; position: absolute; inset: -11px; border-radius: 50%;
+  background: repeating-conic-gradient(from -120deg,
+    rgba(217,244,255,.85) 0deg 2deg, transparent 2deg 24deg);
+  -webkit-mask: radial-gradient(circle, transparent 62%, #000 63%, #000 72%, transparent 73%);
+  mask: radial-gradient(circle, transparent 62%, #000 63%, #000 72%, transparent 73%);
+  pointer-events: none;
+}
+.pk-knob:active { cursor: grabbing; }
+.pk-knob-mark {
+  position: absolute; left: 50%; top: 5px; width: 8px; height: 22px; margin-left: -4px;
+  border-radius: 4px; background: #e53935; box-shadow: 0 0 8px rgba(229,57,53,.8);
+}
+.pk-knob-cap {
+  position: absolute; inset: 24px; border-radius: 50%;
+  background: radial-gradient(circle at 40% 35%, #fff, #8d99ae 70%, #3d4756);
+}
+.pk-dial-label { font-size: .82rem; color: #a9c6de; margin-top: 8px; }
+.pk-dial-value {
+  font-size: .92rem; font-weight: 800; color: #ffe74c;
+  text-shadow: 0 0 8px rgba(255,200,0,.6); min-height: 1.2em;
+}
+.pk-dial-hint {
+  grid-column: 1 / -1; text-align: center;
+  font-size: .74rem; color: rgba(169,198,222,.75); line-height: 1.45;
+}
+@media (max-width: 640px) {
+  .pk-knob { width: 62px; height: 62px; }
+  .pk-knob-cap { inset: 20px; }
+  .pk-dial-label { margin-top: 6px; font-size: .78rem; }
+  .pk-dial-value { font-size: .85rem; }
+  .pk-dial-hint { font-size: .68rem; }
+}

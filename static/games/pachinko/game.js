@@ -57,7 +57,7 @@ export default {
         <span class="pk-player">👤 <b id="pk-name">訪客</b></span>
         <span class="pk-stat">鋼珠 <b id="pk-balls">100</b></span>
         <span class="pk-stat">最高分 <b id="pk-best">0</b></span>
-        <span class="pk-stat" id="pk-fever-state">通常時・左打</span>
+        <span class="pk-stat" id="pk-fever-state">通常時・通常發射</span>
         <span class="pk-actions">
           <button id="pk-rank-btn">🏆 排行榜</button>
           <button id="pk-refill">補充鋼珠</button>
@@ -89,22 +89,24 @@ export default {
               <option value="bubble">🫧 泡泡</option>
             </select>
           </label>
-          <label class="pk-row"><input type="checkbox" id="pk-auto"> 自動發射（免按住）</label>
           <label class="pk-row"><input type="checkbox" id="pk-mute"> 靜音</label>
-          <div class="pk-power">
-            <span>把手（滾輪轉動調整力道）</span>
-            <div style="display:flex;align-items:center;gap:14px;justify-content:center">
-              <div id="pk-knob" title="拖曳旋轉把手" style="width:74px;height:74px;border-radius:50%;cursor:grab;position:relative;flex:none;background:radial-gradient(circle at 35% 30%,#f4f7fa,#9aa7ba 55%,#4a5568);box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 2px 3px rgba(255,255,255,.8)">
-                <div id="pk-knob-mark" style="position:absolute;left:50%;top:5px;width:8px;height:22px;margin-left:-4px;border-radius:4px;background:#e53935;box-shadow:0 0 8px rgba(229,57,53,.8)"></div>
-                <div style="position:absolute;inset:24px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,#8d99ae 70%,#3d4756)"></div>
+          <div class="pk-dials">
+            <div class="pk-dial">
+              <div class="pk-knob" id="pk-speed-knob" title="拖曳旋轉或滾輪調整發射速度">
+                <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
               </div>
-              <div style="flex:1">
-                <div class="pk-power-bar"><div id="pk-power-fill"></div></div>
-                <div style="display:flex;justify-content:space-between;font-size:.78rem;opacity:.8;margin-top:3px"><span>◀ 左打</span><span>右打 ▶</span></div>
+              <div class="pk-dial-label">發射速度</div>
+              <div class="pk-dial-value" id="pk-speed-value">1.6 顆/秒</div>
+            </div>
+            <div class="pk-dial">
+              <div class="pk-knob" id="pk-power-knob" title="拖曳旋轉或滾輪調整力道">
+                <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
               </div>
+              <div class="pk-dial-label">力道</div>
+              <div class="pk-dial-value" id="pk-power-value">42%</div>
             </div>
           </div>
-          <button id="pk-fire" class="pk-fire">按住蓄力發射</button>
+          <div class="pk-dial-hint">全自動發射（右側出珠）・速度轉到 0 暫停・通常力道瞄準啟動口，Fever 轉滿全力走左通道</div>
         </aside>
         </div>
       </div>
@@ -327,19 +329,20 @@ export default {
       fever: () => [523, 659, 784, 1046, 1318].forEach((f, i) => setTimeout(() => tone(f, 0.22, "square", 0.06), i * 110)),
     };
 
-    /* ---------- 實機盤面（依現代數位柏青哥設計） ----------
-       左打：把手轉約 1/3，鋼珠沿左軌道上弧、從盤面左側落下，
-             經釘子與風車，最後瞄準液晶下方的啟動口（ヘソ）。
+    /* ---------- 實機盤面（鏡像版：右側發射） ----------
+       通常發射：力道約 42%，鋼珠沿右軌道上弧、從盤面中間偏右落下，
+             經釘子與風車，最後瞄準液晶下方的啟動口。
        進啟動口：+3 顆並進行一次抽選（結果在進洞瞬間決定），
-             液晶轉輪只是演出；保留最多 4 個（保留玉）。
-       大當：三個數字相同，畫面指示右打，把手轉到底，
-             鋼珠走右側通道進大入賞口（アタッカー），每顆 +15，
+             液晶老虎機滾輪只是演出；保留最多 4 個（保留玉）。
+       大當：三個數字相同，畫面指示全力發射，力道轉滿，
+             鋼珠走左側通道進大入賞口，每顆 +15，
              每回合進 10 顆換下一回合。奇數大當進 RUSH（ST），
-             偶數大當進時短，右側電チューリップ開啟。 */
+             偶數大當進時短，左側電鬱金香開啟。
+       操作：全自動發射，左滾輪=速度（0-4 顆/秒），右滾輪=力道。 */
     const BALL_R = 6, PIN_R = 2.6;
     const LCD = { x: 124, y: 138, w: 232, h: 212 };
     const HESO = { x: W / 2, y: 448, w: 46 };
-    const ATTACKER = { x: 392, y: 612, w: 96 };
+    const ATTACKER = { x: 88, y: 612, w: 96 }; // 鏡像後在左側：全力發射走左通道進大入賞口
     const pins = [];
     // 密集釘陣：避開液晶與右側通道，間距 34px > 珠徑 12px
     for (let row = 0; row < 17; row++) {
@@ -348,7 +351,7 @@ export default {
       for (let x = 58 + offset; x <= W - 58; x += 34) {
         if (x > LCD.x - 16 && x < LCD.x + LCD.w + 16 && y > LCD.y - 14 && y < LCD.y + LCD.h + 26) continue;
         if (y > 400 && Math.abs(x - W / 2) < 52) continue; // 舞台/啟動口上方留空
-        if (x > 408 && y > 330) continue; // 右打通道
+        if (x < 72 && y > 330) continue; // 左側全力通道（大入賞口上方留空）
         pins.push({ x, y });
       }
     }
@@ -358,20 +361,22 @@ export default {
     const windmills = [{ x: 84, y: 318, a: 0, v: 0 }, { x: 396, y: 318, a: 0, v: 0 }];
     const tulips = [{ x: 88, y: 532 }, { x: 392, y: 532 }];
     const generalPockets = [
-      { x: 62, y: 612, w: 40, pay: 5 }, { x: 150, y: 628, w: 44, pay: 5 },
-      { x: 240, y: 628, w: 44, pay: 10 }, { x: 318, y: 612, w: 40, pay: 5 },
+      { x: 418, y: 612, w: 40, pay: 5 }, { x: 330, y: 628, w: 44, pay: 5 },
+      { x: 240, y: 628, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 },
     ];
 
     let balls = [], sparks = [], floaters = [], confetti = [], pocketFlashes = [];
     let feverTextT = 0;
-    let power = 0.42, holding = false, lastFire = 0;
+    let power = 0.42, fireRate = 1.6, lastFire = 0; // 全自動發射：速度 0-4 顆/秒（0=停）
     let mode = "normal"; // normal | fever | rush | jitan
     let feverRounds = 0, feverRoundBalls = 0, feverTotal = 0;
     let stSpinsLeft = 0, chain = 0;
     let shake = 0;
     const holds = []; // 保留玉（最多 4）
-    let spin = null;  // { result, reach, t, dur, digits }
-    let lcdMsg = "左打瞄準啟動口！";
+    let spin = null;  // { result, reach, t, dur, digits, reels:[{from,to,stopAt}] }
+    const reelPos = [6, 6, 6]; // 老虎機滾輪連續位移，待機停 7-7-7 後緩慢捲動
+    const REEL_ORDER = [0.42, 0.68, 0.97]; // 停輪順序：左 → 右 → 中
+    let lcdMsg = "通常發射瞄準啟動口！";
     let lcdFace = "🫧";
 
     function flash(text) {
@@ -381,33 +386,37 @@ export default {
       flash._t = setTimeout(() => { b.hidden = true; }, 1800);
     }
     function setModeLabel() {
-      const label = { normal: "通常時・左打", fever: `大當中・右打！ ${feverRounds}R`,
-        rush: `RUSH 剩 ${stSpinsLeft} 次・右打`, jitan: `時短 剩 ${stSpinsLeft} 次・右打` }[mode];
+      const label = { normal: "通常時・通常發射", fever: `大當中・全力！ ${feverRounds}R`,
+        rush: `RUSH 剩 ${stSpinsLeft} 次・全力`, jitan: `時短 剩 ${stSpinsLeft} 次・全力` }[mode];
       $("pk-fever-state").textContent = label;
       $("pk-machine").classList.toggle("fever", mode === "fever" || mode === "rush");
     }
 
-    // 發射軌道：左側直軌上行 → 繞頂部圓弧 → 沿頂部通道橫移 →
-    // 從上方落入盤面。力道決定落點：左打落在正中間上方，
-    // 右打落在右側通道；力道太小爬不到頂會滾回退珠。
-    const RAIL = { x: 34, topY: 128, cx: 116, cy: 128, r: 82, startY: H - 64 };
+    // 發射軌道（鏡像版）：右側直軌上行 → 繞頂部圓弧 → 沿頂部通道向左橫移 →
+    // 從上方落入盤面。力道決定落點：通常力道落在正中間偏右上方，
+    // 全力落在左側通道進大入賞口；力道太小爬不到頂會滾回退珠。
+    const RAIL = { x: W - 34, topY: 128, cx: W - 116, cy: 128, r: 82, startY: H - 64 };
     const RAIL_VERT = RAIL.startY - RAIL.topY;
     const RAIL_ARC = Math.PI / 2 * RAIL.r;
     function railPos(sDist) {
       if (sDist < RAIL_VERT) return { x: RAIL.x, y: RAIL.startY - sDist };
       if (sDist < RAIL_VERT + RAIL_ARC) {
-        const a = Math.PI + (sDist - RAIL_VERT) / RAIL.r; // π → 3π/2（頂點）
+        const a = -(sDist - RAIL_VERT) / RAIL.r; // 0 → -π/2（頂點）
         return { x: RAIL.cx + Math.cos(a) * RAIL.r, y: RAIL.cy + Math.sin(a) * RAIL.r };
       }
-      return { x: RAIL.cx + (sDist - RAIL_VERT - RAIL_ARC), y: RAIL.cy - RAIL.r };
+      return { x: RAIL.cx - (sDist - RAIL_VERT - RAIL_ARC), y: RAIL.cy - RAIL.r };
     }
     function fire() {
-      if (!me || me.balls <= 0) { flash("沒鋼珠了，按補充鋼珠"); holding = false; return; }
+      if (!me || me.balls <= 0) {
+        lastFire = performance.now();
+        if (lastFire - (fire._warn || 0) > 3000) { flash("沒鋼珠了，按補充鋼珠"); fire._warn = lastFire; }
+        return;
+      }
       me.balls--; saveMe(); applyMe();
       balls.push({
         x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0,
         rail: true, railS: 0, railV: 760 + power * 1050,
-        exitX: 138 + power * 235, // 左打≈237（中間偏左）、右打≈373（右通道）
+        exitX: 342 - power * 235, // 通常≈243（中間偏右）、全力≈107（左通道）
         trail: [], slowTime: 0, done: false,
       });
       sfx.launch();
@@ -427,10 +436,10 @@ export default {
       }
       const pos = railPos(b.railS);
       b.x = pos.x; b.y = pos.y;
-      if (b.x >= b.exitX && b.railS > RAIL_VERT + RAIL_ARC) {
+      if (b.x <= b.exitX && b.railS > RAIL_VERT + RAIL_ARC) {
         // 從頂部通道落下進入盤面
         b.rail = false;
-        b.vx = power > 0.8 ? 60 : -70 - Math.random() * 50; // 左打落下時帶向左分速
+        b.vx = power > 0.8 ? -60 : 70 + Math.random() * 50; // 通常落下時帶向右分速（鏡像）
         b.vy = 26;
       }
     }
@@ -462,7 +471,17 @@ export default {
       return { hit: false, digits: [digit, 1 + Math.floor(Math.random() * 9), 1 + Math.floor(Math.random() * 9)], reach: false };
     }
     function startSpin(result) {
-      spin = { ...result, t: 0, dur: result.reach ? 4.2 : 2.2 };
+      const dur = result.reach ? 4.2 : 2.2;
+      // 每輪捲動位移：快速轉多圈再減速，終點對齊結果數字（不跳字）
+      const reels = result.digits.map((d, i) => {
+        const from = reelPos[i];
+        const travel = (i === 2 && result.reach) ? 21 : 11 + i * 4;
+        let to = from + travel;
+        to += ((d - 1 - Math.floor(to)) % 9 + 9) % 9; // 對齊 floor(to)%9+1 === d
+        if (to - from < travel) to += 9;
+        return { from, to, stopAt: dur * REEL_ORDER[i] };
+      });
+      spin = { ...result, t: 0, dur, reels };
       lcdFace = result.reach ? "😲" : "🫧";
       lcdMsg = result.reach ? "聽牌了！" : "抽選中…";
       if (mode === "rush" || mode === "jitan") {
@@ -494,15 +513,15 @@ export default {
             rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(),
             color: ["#ffd700","#ff4081","#00e5ff","#76ff03","#ff9100"][i % 5] });
         }
-        lcdFace = "🎉"; lcdMsg = `大獎！${digit}${digit}${digit} 右打！`;
-        flash(`🎉 大當 ${digit}${digit}${digit}！右打！`);
+        lcdFace = "🎉"; lcdMsg = `大獎！${digit}${digit}${digit} 全力發射！`;
+        flash(`🎉 大當 ${digit}${digit}${digit}！力道轉滿全力！`);
         saveMe(); applyMe();
       } else {
-        lcdFace = "🫧"; lcdMsg = mode === "normal" ? "左打瞄準啟動口！" : "繼續右打！";
+        lcdFace = "🫧"; lcdMsg = mode === "normal" ? "通常發射瞄準啟動口！" : "繼續全力發射！";
         if ((mode === "rush" || mode === "jitan") && stSpinsLeft <= 0 && holds.length === 0) {
           mode = "normal"; chain = 0;
-          lcdMsg = "回到通常時…左打";
-          flash("回到通常時，改左打");
+          lcdMsg = "回到通常時…通常發射";
+          flash("回到通常時，力道調回通常");
         }
       }
       setModeLabel();
@@ -512,11 +531,11 @@ export default {
       const digit = feverRounds >= 10 ? 7 : 4;
       if (feverRounds >= 10) {
         mode = "rush"; stSpinsLeft = 50;
-        lcdMsg = "進入 RUSH！繼續右打";
+        lcdMsg = "進入 RUSH！繼續全力發射";
         flash(`🔥 RUSH！本次大當共 +${feverTotal} 顆`);
       } else {
         mode = "jitan"; stSpinsLeft = 30;
-        lcdMsg = "進入時短！右打";
+        lcdMsg = "進入時短！全力發射";
         flash(`時短！本次大當共 +${feverTotal} 顆`);
       }
       setModeLabel();
@@ -554,7 +573,7 @@ export default {
             const nx = dx / d, ny = dy / d;
             b.x = W / 2 + nx * (BALL_R + 15); b.y = 118 + ny * (BALL_R + 15);
             const dot = b.vx * nx + b.vy * ny;
-            if (dot < 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; b.vx = (Math.random() < 0.62 ? -110 : 95); sfx.pin(); } // 役物略偏向左分流
+            if (dot < 0) { b.vx -= 1.8 * dot * nx; b.vy -= 1.8 * dot * ny; b.vx = (Math.random() < 0.62 ? 110 : -95); sfx.pin(); } // 役物略偏向右分流（鏡像）
           }
         }
         // 舞台：液晶下方斜面把球導向啟動口
@@ -614,7 +633,7 @@ export default {
               const w = tulipOpen ? 46 : 24;
               if (Math.abs(b.x - t.x) < w / 2 && b.y > t.y && b.y < t.y + 24) {
                 b.done = true; b.y = H + 40;
-                if (t.x > W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, t.x, t.y - 16); onHeso(); }
+                if (t.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, t.x, t.y - 16); onHeso(); } // 左側電鬱金香（全力通道側）
                 else award(10, "鬱金香", t.x, t.y - 16);
               }
             }
@@ -637,7 +656,18 @@ export default {
       if (feverTextT > 0) feverTextT -= dt;
       if (spin) {
         spin.t += dt;
+        spin.reels.forEach((r, i) => {
+          const p = Math.min(1, spin.t / r.stopAt);
+          // easeOutQuart：起步快、尾段慢；聽牌最後一輪尾段更拖，製造懸念
+          const ease = (i === 2 && spin.reach)
+            ? 1 - Math.pow(1 - p, 5)
+            : 1 - Math.pow(1 - p, 4);
+          reelPos[i] = r.from + (r.to - r.from) * ease;
+        });
         if (spin.t >= spin.dur) finishSpin();
+      } else {
+        // 待機：三輪緩慢捲動（錯開速度），不凍結
+        reelPos[0] += dt * 0.22; reelPos[1] += dt * 0.3; reelPos[2] += dt * 0.26;
       }
     }
 
@@ -654,7 +684,7 @@ export default {
       const excited = spin && spin.reach || mode === "fever" || mode === "rush";
       const roarCycle = (now % 2400) / 2400;
       const roaring = ch.roars && (excited || roarCycle < 0.32);
-      const cx = W / 2, cy = LCD.y + 74 + Math.sin(now / 380) * 4;
+      const cx = W / 2, cy = LCD.y + 50 + Math.sin(now / 380) * 3; // 縮小上移，不擋下方滾輪數字
       g.save();
       g.translate(cx, cy);
       if (roaring) {
@@ -664,24 +694,108 @@ export default {
         // 聲波
         g.strokeStyle = "rgba(255,231,76,.9)"; g.lineWidth = 3;
         for (let i = 0; i < 3; i++) {
-          const r = 34 + ((now / 6 + i * 22) % 66);
+          const r = 26 + ((now / 6 + i * 17) % 50);
           g.globalAlpha = Math.max(0, 1 - r / 110);
-          g.beginPath(); g.arc(26, -8, r, -0.7, 0.7); g.stroke();
-          g.beginPath(); g.arc(-26, -8, r, Math.PI - 0.7, Math.PI + 0.7); g.stroke();
+          g.beginPath(); g.arc(20, -6, r, -0.7, 0.7); g.stroke();
+          g.beginPath(); g.arc(-20, -6, r, Math.PI - 0.7, Math.PI + 0.7); g.stroke();
         }
         g.globalAlpha = 1;
       }
       if (!three) { // Three 可用時改由 3D 模型呈現，避免重疊
-        g.font = "68px sans-serif"; g.textAlign = "center";
-        g.fillText(ch.emoji, 0, 24);
+        g.font = "50px sans-serif"; g.textAlign = "center";
+        g.fillText(ch.emoji, 0, 18);
       }
       if (roaring && ch.roar) {
-        g.font = "bold 19px sans-serif"; g.fillStyle = "#ffe74c";
+        g.font = "bold 16px sans-serif"; g.fillStyle = "#ffe74c";
         g.shadowColor = "#ff5722"; g.shadowBlur = 12;
-        g.fillText(ch.roar, 0, -38);
+        g.fillText(ch.roar, 0, -30);
         g.shadowBlur = 0;
       }
       g.restore();
+    }
+
+    /* 吃角子老虎機滾輪：三個直式窗格，數字條連續捲動（reelPos 位移驅動）
+       窗格在液晶下半部（LCD.y+126 起），角色縮小在上方，互不遮擋 */
+    const REEL = { top: LCD.y + 126, w: 56, h: 78, cell: 39, gap: 64 };
+    function drawReels(now, theme) {
+      const housingW = REEL.gap * 2 + REEL.w + 20;
+      const hx = W / 2 - housingW / 2, hy = REEL.top - 7;
+      g.save();
+      // 外殼：深色金屬框 + 投影
+      g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = 14; g.shadowOffsetY = 4;
+      const shell = g.createLinearGradient(hx, hy, hx, hy + REEL.h + 14);
+      shell.addColorStop(0, "#4a5878"); shell.addColorStop(0.45, "#141c33"); shell.addColorStop(1, "#2c3a5c");
+      g.fillStyle = shell;
+      g.beginPath(); g.roundRect(hx, hy, housingW, REEL.h + 14, 14); g.fill();
+      g.shadowBlur = 0; g.shadowOffsetY = 0;
+      g.strokeStyle = theme.accent; g.lineWidth = 2;
+      g.beginPath(); g.roundRect(hx, hy, housingW, REEL.h + 14, 14); g.stroke();
+      // 外殼螺絲
+      for (const [sx, sy] of [[hx + 9, hy + 9], [hx + housingW - 9, hy + 9],
+                              [hx + 9, hy + REEL.h + 5], [hx + housingW - 9, hy + REEL.h + 5]]) {
+        const sg = g.createRadialGradient(sx - 1, sy - 1, 0.5, sx, sy, 4);
+        sg.addColorStop(0, "#fff"); sg.addColorStop(1, "#4a5568");
+        g.fillStyle = sg; g.beginPath(); g.arc(sx, sy, 3.4, 0, Math.PI * 2); g.fill();
+      }
+      const centerY = REEL.top + REEL.h / 2;
+      for (let i = 0; i < 3; i++) {
+        const cx = W / 2 + (i - 1) * REEL.gap;
+        const x = cx - REEL.w / 2;
+        // 窗格底：米白數字條 + 圓柱弧面明暗（左右暗、中間亮）
+        g.save();
+        g.beginPath(); g.roundRect(x, REEL.top, REEL.w, REEL.h, 9); g.clip();
+        const strip = g.createLinearGradient(x, 0, x + REEL.w, 0);
+        strip.addColorStop(0, "#cfc4a8"); strip.addColorStop(0.22, "#fffdf4");
+        strip.addColorStop(0.5, "#ffffff"); strip.addColorStop(0.78, "#fff6e0");
+        strip.addColorStop(1, "#c9bb9c");
+        g.fillStyle = strip; g.fillRect(x, REEL.top, REEL.w, REEL.h);
+        // 數字條：連續位移捲動，中央格為讀取數字
+        const pos = reelPos[i], base = Math.floor(pos), frac = pos - base;
+        g.textAlign = "center"; g.textBaseline = "middle";
+        for (let k = -2; k <= 2; k++) {
+          const d = ((base + k) % 9 + 9) % 9 + 1;
+          const y = centerY + (k + frac) * REEL.cell;
+          g.font = "bold 34px sans-serif";
+          g.fillStyle = d === 7 ? "#d32f2f" : "#1a2a6b";
+          g.fillText(String(d), cx, y + 1);
+          // 格線
+          g.strokeStyle = "rgba(90,80,60,.35)"; g.lineWidth = 1;
+          g.beginPath(); g.moveTo(x + 3, y + REEL.cell / 2); g.lineTo(x + REEL.w - 3, y + REEL.cell / 2); g.stroke();
+        }
+        // 上下漸層遮罩（滾輪弧面陰影）
+        const mask = g.createLinearGradient(0, REEL.top, 0, REEL.top + REEL.h);
+        mask.addColorStop(0, "rgba(10,8,20,.88)"); mask.addColorStop(0.28, "rgba(10,8,20,0)");
+        mask.addColorStop(0.72, "rgba(10,8,20,0)"); mask.addColorStop(1, "rgba(10,8,20,.88)");
+        g.fillStyle = mask; g.fillRect(x, REEL.top, REEL.w, REEL.h);
+        // 玻璃反光斜紋
+        g.fillStyle = "rgba(255,255,255,.16)";
+        g.beginPath();
+        g.moveTo(x + 8, REEL.top + REEL.h); g.lineTo(x + 26, REEL.top);
+        g.lineTo(x + 38, REEL.top); g.lineTo(x + 20, REEL.top + REEL.h);
+        g.closePath(); g.fill();
+        g.restore();
+        // 窗格金屬邊框 + 內陰影
+        const frame = g.createLinearGradient(x, REEL.top, x, REEL.top + REEL.h);
+        frame.addColorStop(0, "#e8edf2"); frame.addColorStop(0.5, "#7d8aa0"); frame.addColorStop(1, "#dbe2ea");
+        g.strokeStyle = frame; g.lineWidth = 3;
+        g.beginPath(); g.roundRect(x, REEL.top, REEL.w, REEL.h, 9); g.stroke();
+        g.strokeStyle = "rgba(0,0,0,.45)"; g.lineWidth = 1.4;
+        g.beginPath(); g.roundRect(x + 2.5, REEL.top + 2.5, REEL.w - 5, REEL.h - 5, 7); g.stroke();
+      }
+      // 中央讀取線 + 兩側三角指示
+      g.strokeStyle = "rgba(229,57,53,.85)"; g.lineWidth = 2;
+      g.shadowColor = "#e53935"; g.shadowBlur = 6;
+      g.beginPath(); g.moveTo(hx + 6, centerY); g.lineTo(hx + housingW - 6, centerY); g.stroke();
+      g.shadowBlur = 0;
+      g.fillStyle = "#e53935";
+      for (const dir of [-1, 1]) {
+        const tx = W / 2 + dir * (housingW / 2 - 2);
+        g.beginPath();
+        g.moveTo(tx, centerY); g.lineTo(tx - dir * 11, centerY - 7); g.lineTo(tx - dir * 11, centerY + 7);
+        g.closePath(); g.fill();
+      }
+      g.restore();
+      g.textBaseline = "alphabetic";
     }
 
     /* ---------- 繪圖：機台外觀 ---------- */
@@ -772,22 +886,22 @@ export default {
       g.shadowColor = theme.neon; g.shadowBlur = mode === "fever" ? 24 : 10;
       g.strokeRect(14, 76, W - 28, H - 110);
       g.shadowBlur = 0;
-      // 左軌道與右通道
-      // 金屬發射軌道：左直軌 + 頂部圓弧 + 頂部橫向通道（雙管 + 高光）
+      // 右軌道與左通道（鏡像）
+      // 金屬發射軌道：右直軌 + 頂部圓弧 + 頂部橫向通道（雙管 + 高光）
       for (const [off, col, lw] of [[-9,"#8b98ab",5],[9,"#8b98ab",5],[-9,"rgba(255,255,255,.9)",1.6],[9,"rgba(255,255,255,.55)",1.6]]) {
         g.strokeStyle = col; g.lineWidth = lw;
         g.beginPath();
         g.moveTo(RAIL.x + off, H - 40);
         g.lineTo(RAIL.x + off, RAIL.topY);
-        g.arc(RAIL.cx, RAIL.cy, RAIL.r + off, Math.PI, Math.PI * 1.5, false);
-        g.lineTo(W - 58, RAIL.cy - RAIL.r - off);
+        g.arc(RAIL.cx, RAIL.cy, RAIL.r + off, 0, -Math.PI / 2, true);
+        g.lineTo(58, RAIL.cy - RAIL.r - off);
         g.stroke();
       }
       // 通道末端擋板
       g.strokeStyle = "#8b98ab"; g.lineWidth = 5;
-      g.beginPath(); g.moveTo(W - 58, RAIL.cy - RAIL.r - 12); g.lineTo(W - 58, RAIL.cy - RAIL.r + 12); g.stroke();
+      g.beginPath(); g.moveTo(58, RAIL.cy - RAIL.r - 12); g.lineTo(58, RAIL.cy - RAIL.r + 12); g.stroke();
       g.strokeStyle = "rgba(220,235,245,.75)"; g.lineWidth = 3;
-      g.beginPath(); g.moveTo(W - 46, 330); g.lineTo(W - 46, ATTACKER.y); g.stroke();
+      g.beginPath(); g.moveTo(46, 330); g.lineTo(46, ATTACKER.y); g.stroke();
       const plate = g.createLinearGradient(0, 38, 0, 72);
       plate.addColorStop(0, "#2a3550"); plate.addColorStop(0.5, "#0d1424"); plate.addColorStop(1, "#1c2740");
       g.fillStyle = plate;
@@ -796,12 +910,12 @@ export default {
       g.font = "bold 20px sans-serif"; g.textAlign = "center";
       g.lineWidth = 4; g.strokeStyle = "#000000"; g.strokeText("柏青哥 PACHINKO", W / 2, 62);
       g.fillStyle = "#ffd75e"; g.fillText("柏青哥 PACHINKO", W / 2, 62);
-      g.font = "bold 15px sans-serif"; g.lineWidth = 4; g.strokeStyle = "rgba(0,0,0,.85)";
-      g.strokeText("◀ 左打", 74, 104); g.strokeText("右打 ▶", W - 74, 104);
-      g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.55)";
-      g.fillText("◀ 左打", 74, 104);
+      g.font = "bold 14px sans-serif"; g.lineWidth = 4; g.strokeStyle = "rgba(0,0,0,.85)";
+      g.strokeText("◀ Fever 全力", 82, 104); g.strokeText("通常發射 ▶", W - 82, 104);
       g.fillStyle = mode !== "normal" ? theme.accent : "rgba(255,255,255,.55)";
-      g.fillText("右打 ▶", W - 74, 104);
+      g.fillText("◀ Fever 全力", 82, 104);
+      g.fillStyle = mode === "normal" ? theme.accent : "rgba(255,255,255,.55)";
+      g.fillText("通常發射 ▶", W - 82, 104);
 
       // 液晶演出畫面
       const lcdGrad = g.createLinearGradient(LCD.x, LCD.y, LCD.x, LCD.y + LCD.h);
@@ -811,7 +925,7 @@ export default {
       g.save();
       g.beginPath(); g.roundRect(LCD.x, LCD.y, LCD.w, LCD.h, 16); g.clip();
       // 液晶場景：光暈、星點、底部波浪
-      const glow = g.createRadialGradient(W/2, LCD.y + 70, 8, W/2, LCD.y + 70, 150);
+      const glow = g.createRadialGradient(W/2, LCD.y + 48, 8, W/2, LCD.y + 48, 130);
       glow.addColorStop(0, "rgba(255,240,180,.55)"); glow.addColorStop(1, "rgba(255,240,180,0)");
       g.fillStyle = glow; g.fillRect(LCD.x, LCD.y, LCD.w, LCD.h);
       g.fillStyle = "rgba(255,255,255,.8)";
@@ -842,25 +956,7 @@ export default {
       g.fillStyle = "#7b4d00"; g.font = "bold 15px sans-serif";
       g.fillText("★", W/2, 124);
       drawCharacter(now);
-      // 轉輪數字
-      const stopOrder = [0.42, 0.68, 0.97]; // 左 → 右 → 中
-      const digits = spin
-        ? spin.digits.map((d, i) => {
-            const stopAt = spin.dur * stopOrder[i];
-            if (spin.t >= stopAt) return d;
-            // 最後一格接近停下時放慢滾動製造懸念
-            const slow = i === 2 && spin.t > spin.dur * 0.8;
-            const tick = slow ? 260 : 70;
-            return 1 + (Math.floor(now / tick + i * 3) % 9);
-          })
-        : [1 + (Math.floor(now / 900) % 9), 1 + (Math.floor(now / 900 + 3) % 9), 1 + (Math.floor(now / 900 + 6) % 9)];
-      digits.forEach((d, i) => {
-        const x = W / 2 + (i - 1) * 62, y = LCD.y + 118;
-        g.fillStyle = "#fff";
-        g.beginPath(); g.roundRect(x - 26, y, 52, 64, 10); g.fill();
-        g.fillStyle = d === 7 ? "#d32f2f" : "#1a2a6b";
-        g.font = "bold 44px sans-serif"; g.fillText(String(d), x, y + 48);
-      });
+      drawReels(now, theme);
       g.fillStyle = "#ffe74c"; g.font = "bold 16px sans-serif";
       g.fillText(lcdMsg, W / 2, LCD.y + 214);
       // 保留玉燈
@@ -950,7 +1046,7 @@ export default {
       g.font = "bold 14px sans-serif";
       g.fillText(atkOpen ? "大入賞口 +15" : "大入賞口", ATTACKER.x, ATTACKER.y + 20);
       g.fillStyle = "rgba(255,255,255,.5)"; g.font = "11px sans-serif";
-      g.fillText("回收口", 120, H - 12);
+      g.fillText("回收口", 360, H - 12);
 
       // 洞口閃光圈
       for (const f of pocketFlashes) {
@@ -1038,49 +1134,34 @@ export default {
       g.restore();
     }
 
-    /* ---------- 輸入：把手（ハンドル） ----------
-       真實機台是轉動把手設定力道，按住就連續發射（約 100 顆/分）。
-       左打約 1/3 力道，右打轉到底。 */
-    const fireBtn = $("pk-fire");
+    /* ---------- 輸入：雙滾輪（左=發射速度、右=力道）+ 全自動發射 ----------
+       鋼珠由右側軌道發射；速度 0=暫停，通常力道約 42% 瞄準啟動口，
+       Fever/RUSH/時短把力道轉滿走左通道進大入賞口/電鬱金香。 */
     function setPower(p) {
       power = Math.max(0, Math.min(1, p));
-      $("pk-power-fill").style.width = (power * 100) + "%";
-      const knob = $("pk-knob");
-      if (knob) knob.style.transform = `rotate(${-120 + power * 240}deg)`;
-      fireBtn.textContent = power > 0.8 ? "🔴 右打中（按住發射）"
-        : power < 0.55 ? "🔵 左打中（按住發射）" : "🟡 中打（按住發射）";
+      $("pk-power-knob").style.transform = `rotate(${-120 + power * 240}deg)`;
+      $("pk-power-value").textContent =
+        `${Math.round(power * 100)}%${power > 0.8 ? " 全力" : power < 0.55 ? " 通常" : ""}`;
     }
-    setPower(power);
-    function startHold(e) { if (e) e.preventDefault(); holding = true; }
-    function stopHold() { holding = false; }
-    fireBtn.addEventListener("pointerdown", startHold);
-    window.addEventListener("pointerup", stopHold);
-    canvas.addEventListener("pointerdown", startHold);
+    function setSpeed(v) {
+      fireRate = Math.max(0, Math.min(4, v));
+      $("pk-speed-knob").style.transform = `rotate(${-120 + fireRate / 4 * 240}deg)`;
+      $("pk-speed-value").textContent = fireRate <= 0.01 ? "暫停" : `${fireRate.toFixed(1)} 顆/秒`;
+    }
+    setPower(power); setSpeed(fireRate);
     const onKeyDown = (e) => {
-      if (e.code === "Space" && !e.repeat && $("pk-auth").hidden && $("pk-rank").hidden) {
-        e.preventDefault(); startHold();
+      if (!$("pk-auth").hidden || !$("pk-rank").hidden) return;
+      if (e.code === "ArrowLeft") { setPower(power - 0.05); e.preventDefault(); }
+      if (e.code === "ArrowRight") { setPower(power + 0.05); e.preventDefault(); }
+      if (e.code === "ArrowUp") { setSpeed(fireRate + 0.2); e.preventDefault(); }
+      if (e.code === "ArrowDown") { setSpeed(fireRate - 0.2); e.preventDefault(); }
+      if (e.code === "Space" && !e.repeat) {
+        e.preventDefault();
+        setSpeed(fireRate > 0.01 ? 0 : 1.6); // 空白鍵暫停/恢復自動發射
       }
-      if (e.code === "ArrowLeft") setPower(power - 0.05);
-      if (e.code === "ArrowRight") setPower(power + 0.05);
     };
-    const onKeyUp = (e) => { if (e.code === "Space") stopHold(); };
     window.addEventListener("keydown", onKeyDown);
-    window.addEventListener("keyup", onKeyUp);
-    // 拖曳力道條 = 轉把手
-    const bar = root.querySelector(".pk-power-bar");
-    let dragging = false;
-    bar.addEventListener("pointerdown", (e) => {
-      dragging = true;
-      const rect = bar.getBoundingClientRect();
-      setPower((e.clientX - rect.left) / rect.width);
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!dragging) return;
-      const rect = bar.getBoundingClientRect();
-      setPower((e.clientX - rect.left) / rect.width);
-    });
-    window.addEventListener("pointerup", () => { dragging = false; });
-    // 滑鼠滾輪轉把手：在機台或旋鈕上滾動調整力道（往上滾=轉緊=力道大）
+    // 滑鼠滾輪：在機台上滾動調整力道（往上滾=轉緊=力道大）
     const onWheel = (e) => {
       if (!$("pk-auth").hidden || !$("pk-rank").hidden) return;
       e.preventDefault();
@@ -1088,25 +1169,36 @@ export default {
     };
     canvas.addEventListener("wheel", onWheel, { passive: false });
     $("pk-machine").addEventListener("wheel", onWheel, { passive: false });
-    $("pk-knob").addEventListener("wheel", onWheel, { passive: false });
-    // 拖曳旋鈕旋轉
-    let knobDrag = null;
-    $("pk-knob").addEventListener("pointerdown", (e) => {
-      const r = e.currentTarget.getBoundingClientRect();
-      knobDrag = { cx: r.left + r.width / 2, cy: r.top + r.height / 2,
-        last: Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) };
-      e.preventDefault();
-    });
-    window.addEventListener("pointermove", (e) => {
-      if (!knobDrag) return;
-      const a = Math.atan2(e.clientY - knobDrag.cy, e.clientX - knobDrag.cx);
-      let d = a - knobDrag.last;
-      if (d > Math.PI) d -= Math.PI * 2;
-      if (d < -Math.PI) d += Math.PI * 2;
-      knobDrag.last = a;
-      setPower(power + d / 4.2); // 順時針轉緊
-    });
-    window.addEventListener("pointerup", () => { knobDrag = null; });
+    // 雙滾輪：各自拖曳旋轉 + 滾輪微調（觸控拖曳同 pointer 事件）
+    function bindDial(id, get, set, range, wheelStep) {
+      const el = $(id);
+      let drag = null;
+      el.addEventListener("pointerdown", (e) => {
+        const r = el.getBoundingClientRect();
+        drag = { cx: r.left + r.width / 2, cy: r.top + r.height / 2,
+          last: Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) };
+        el.setPointerCapture && e.pointerId !== undefined && el.setPointerCapture(e.pointerId);
+        e.preventDefault();
+      });
+      el.addEventListener("pointermove", (e) => {
+        if (!drag) return;
+        const a = Math.atan2(e.clientY - drag.cy, e.clientX - drag.cx);
+        let d = a - drag.last;
+        if (d > Math.PI) d -= Math.PI * 2;
+        if (d < -Math.PI) d += Math.PI * 2;
+        drag.last = a;
+        set(get() + d / (240 * Math.PI / 180) * range); // 順時針轉大，240° 對應全範圍
+      });
+      const endDrag = () => { drag = null; };
+      el.addEventListener("pointerup", endDrag);
+      el.addEventListener("pointercancel", endDrag);
+      el.addEventListener("wheel", (e) => {
+        e.preventDefault(); e.stopPropagation();
+        set(get() + (e.deltaY < 0 ? wheelStep : -wheelStep));
+      }, { passive: false });
+    }
+    bindDial("pk-speed-knob", () => fireRate, setSpeed, 4, 0.2);
+    bindDial("pk-power-knob", () => power, setPower, 1, 0.035);
 
     /* ---------- Three.js 3D 渲染層 ----------
        物理與遊戲邏輯不變（2D 座標），渲染改用 WebGL：
@@ -1124,6 +1216,7 @@ export default {
         renderer.toneMappingExposure = 0.82;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
+        renderer.localClippingEnabled = true; // 角色裁切平面（不擋滾輪數字）
         renderer.shadowMap.enabled = true;
         renderer.shadowMap.type = THREE.PCFSoftShadowMap;
         renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:18px;touch-action:none;cursor:pointer";
@@ -1703,15 +1796,21 @@ export default {
                 (Math.random() - 0.5) * 1.15, -0.35 + Math.random() * 1.05, -0.15 + Math.random() * 0.4);
             }
           }
-          grp.userData = { ...grp.userData, head, jaw, eyeMat, kind, eyelids, nostrilWings, neckFolds, baseScale: conf.scale };
-          const [px, py] = to3D(W / 2, LCD.y + 74);
+          grp.userData = { ...grp.userData, head, jaw, eyeMat, kind, eyelids, nostrilWings, neckFolds, baseScale: conf.scale * 0.75 };
+          const [px, py] = to3D(W / 2, LCD.y + 50); // 縮小上移，避開下方滾輪數字
           grp.position.set(px, py, 0.36);
           grp.rotation.y = -0.42; // 三分之四側面，更有立體感
-          grp.scale.setScalar(conf.scale);
+          grp.scale.setScalar(conf.scale * 0.75);
           grp.visible = false;
+          // 裁切平面：角色身體不得垂到滾輪窗格（LCD.y+119）以下，數字永遠完整可見
+          const [, clipY] = to3D(W / 2, LCD.y + 119);
+          const clipPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -clipY);
           grp.traverse((o) => { // 角色最後繪製、不被透明物蓋住；材質強制寫深度
             o.renderOrder = 10;
-            if (o.material) o.material.depthWrite = true;
+            if (o.material) {
+              o.material.depthWrite = true;
+              o.material.clippingPlanes = [clipPlane];
+            }
           });
           scene.add(grp);
           return grp;
@@ -1724,10 +1823,10 @@ export default {
         heroSpot.castShadow = true;
         heroSpot.shadow.mapSize.set(512, 512);
         heroSpot.shadow.bias = -0.0004;
-        { const [hx, hy] = to3D(W / 2, LCD.y + 74); heroSpot.target.position.set(hx, hy, 0.3); }
+        { const [hx, hy] = to3D(W / 2, LCD.y + 50); heroSpot.target.position.set(hx, hy, 0.3); }
         scene.add(heroSpot, heroSpot.target);
         const heroRim = new THREE.PointLight(0x7fd8ff, 4, 9, 1.8);
-        { const [hx, hy] = to3D(W / 2, LCD.y + 60); heroRim.position.set(hx - 1.7, hy + 0.7, 0.9); }
+        { const [hx, hy] = to3D(W / 2, LCD.y + 40); heroRim.position.set(hx - 1.7, hy + 0.7, 0.9); }
         scene.add(heroRim);
 
         // 彩帶粒子
@@ -1739,9 +1838,8 @@ export default {
         }));
         scene.add(confPts);
 
-        // 滾輪/按住發射也要綁在 WebGL 畫布上
+        // 滾輪調力道也要綁在 WebGL 畫布上
         renderer.domElement.addEventListener("wheel", onWheel, { passive: false });
-        renderer.domElement.addEventListener("pointerdown", startHold);
 
         try { // RoomEnvironment IBL：材質反射更真實，強度壓低避免洗白（r160 無 scene.environmentIntensity，逐材質設定）
           const { RoomEnvironment } = await import(
@@ -1802,7 +1900,7 @@ export default {
           : 0.06 + Math.sin(now / 620) * 0.035;
         t.jawOpen += (jawTarget - t.jawOpen) * 0.35;
         grp.userData.jaw.rotation.x = t.jawOpen;
-        const [, baseY] = to3D(W / 2, LCD.y + 74);
+        const [, baseY] = to3D(W / 2, LCD.y + 50);
         grp.position.y = baseY + Math.sin(now / 380) * 0.035;
         grp.rotation.y = -0.42 + Math.sin(now / 1500) * 0.16;
         grp.rotation.x = roaring ? 0.22 + Math.sin(now / 70) * 0.05 : Math.sin(now / 900) * 0.03;
@@ -1869,8 +1967,8 @@ export default {
     function loop(now) {
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
-      const firing = (holding || $("pk-auto").checked) && $("pk-auth").hidden && $("pk-rank").hidden;
-      if (firing && now - lastFire > 600) fire(); // 約 100 顆/分，與實機相同
+      const firing = fireRate > 0.01 && $("pk-auth").hidden && $("pk-rank").hidden;
+      if (firing && now - lastFire > 1000 / fireRate) fire(); // 全自動，速度由左滾輪控制
       step(dt);
       draw(now);
       if (three) renderThree(now);
@@ -1881,11 +1979,9 @@ export default {
     return () => {
       cancelAnimationFrame(raf);
       
-      window.removeEventListener("pointerup", stopHold);
       canvas.removeEventListener("wheel", onWheel);
       $("pk-machine").removeEventListener("wheel", onWheel);
       window.removeEventListener("keydown", onKeyDown);
-      window.removeEventListener("keyup", onKeyUp);
       saveMe();
     };
   },
