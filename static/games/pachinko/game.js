@@ -80,7 +80,7 @@ const I18N = {
     boardTitle: "柏青哥 PACHINKO", feverFull: "◀ Fever 全力", normalShot: "通常發射 ▶",
     hold: "保留", heso: "啟動口", attacker: "大入賞口", out: "回收口", feverMode: "大獎模式",
     full: "全力", normal: "通常", paused: "暫停", perSec: "{0} 顆/秒",
-    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有 15% 機會翻盤", chanceWin: "機會翻盤成功！", chanceSuccess: "🔥 連打成功！期待度UP", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打未滿…失敗", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +30",
+    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有 3% 機會翻盤", chanceWin: "機會翻盤成功！", chanceSuccess: "🔥 連打成功！期待度UP", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打未滿…失敗", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +20",
     shape: "盤面外形", shapeTomb: "🪦 墓碑型", shapeCircle: "⭕ 正圓形", shapeChamfer: "⬢ 切角長方", shapeSpire: "▲ 尖頂墓碑", topper: "框體頂飾", topperNone: "無", topperTrex: "🦖 暴龍頭", topperDragon: "🐉 龍角", topperCat: "🐱 貓耳", topperRobot: "📡 天線", topperBubble: "🫧 泡泡冠", fxFreq: "先読み頻率", fxLow: "少", fxStd: "標準", fxHigh: "多", fullFx: "全屏先読み演出", fullAuto: "依主題自動", fullBubbles: "🫧 泡泡群", fullStars: "⭐ 星群", fullMeteor: "☄️ 流星雨", fullOff: "關閉", yakumono: "角色役物動作告知", holdColorOn: "保留變色", layoutBiglcd: "📺 大液晶", layoutHane: "🪶 真羽根", layoutDescBiglcd: "大液晶佔 55%，釘陣只剩兩側窄帶+下部，接近實機", layoutDescHane: "真羽根玩法：羽根開合拾球，進中央 V 入賞大獎+Fever", vWin: "🎯 V 入賞！", yakumonoHot: "角色役物動作！期待度上升",
     shape: "盤面形状", shapeTomb: "🪦 墓石型", shapeCircle: "⭕ 正円", shapeChamfer: "⬢ 面取り長方形", shapeSpire: "▲ 尖塔墓石", topper: "枠トップ飾り", topperNone: "なし", topperTrex: "🦖 恐竜ヘッド", topperDragon: "🐉 竜の角", topperCat: "🐱 猫耳", topperRobot: "📡 アンテナ", topperBubble: "🫧 泡の冠", fxFreq: "先読み頻度", fxLow: "少なめ", fxStd: "標準", fxHigh: "多め", fullFx: "全画面先読み演出", fullAuto: "テーマ自動", fullBubbles: "🫧 泡群", fullStars: "⭐ 星群", fullMeteor: "☄️ 流星雨", fullOff: "オフ", yakumono: "キャラ役物告知", holdColorOn: "保留変化", layoutBiglcd: "📺 大液晶", layoutHane: "🪶 本格羽根", layoutDescBiglcd: "大液晶55%、釘は両側の細帯+下部のみ、実機風", layoutDescHane: "羽根が開閉して玉を拾い、中央V入賞で大当たり+Fever", vWin: "🎯 V入賞！", yakumonoHot: "役物が動いた！期待度アップ",
     shape: "Board shape", shapeTomb: "🪦 Tombstone", shapeCircle: "⭕ Circle", shapeChamfer: "⬢ Chamfered", shapeSpire: "▲ Spire tomb", topper: "Cabinet topper", topperNone: "None", topperTrex: "🦖 Dino head", topperDragon: "🐉 Dragon horns", topperCat: "🐱 Cat ears", topperRobot: "📡 Antenna", topperBubble: "🫧 Bubble crown", fxFreq: "Pre-read frequency", fxLow: "Low", fxStd: "Standard", fxHigh: "High", fullFx: "Full-screen pre-read", fullAuto: "Auto by theme", fullBubbles: "🫧 Bubble swarm", fullStars: "⭐ Star swarm", fullMeteor: "☄️ Meteor rain", fullOff: "Off", yakumono: "Character gimmick tell", holdColorOn: "Hold color change", layoutBiglcd: "📺 Big LCD", layoutHane: "🪶 True Wings", layoutDescBiglcd: "55% LCD, pins only in side bands + bottom, like real machines", layoutDescHane: "Wings open/close to scoop balls; center V wins big + Fever", vWin: "🎯 V WIN!", yakumonoHot: "Gimmick moved! Expectation up",
@@ -115,7 +115,7 @@ const I18N = {
     boardTitle: "パチンコ PACHINKO", feverFull: "◀ Fever MAX", normalShot: "通常打ち ▶",
     hold: "保留", heso: "ヘソ", attacker: "アタッカー", out: "アウト", feverMode: "大当たりモード",
     full: "MAX", normal: "通常", paused: "一時停止", perSec: "{0}個/秒",
-    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで15%逆転チャンス", chanceWin: "逆転成功！", chanceSuccess: "🔥 連打成功！期待度アップ", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打不足…失敗", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+30",
+    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで3%逆転チャンス", chanceWin: "逆転成功！", chanceSuccess: "🔥 連打成功！期待度アップ", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打不足…失敗", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+20",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -147,7 +147,7 @@ const I18N = {
     boardTitle: "PACHINKO", feverFull: "◀ Fever FULL", normalShot: "Normal shot ▶",
     hold: "Hold", heso: "START", attacker: "ATTACKER", out: "OUT", feverMode: "JACKPOT MODE",
     full: "FULL", normal: "Normal", paused: "Paused", perSec: "{0}/sec",
-    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutOcean: "🌊 Ocean", layoutStorm: "🌀 Storm", layoutRetro: "🪶 Showa Wing", settings: "⚙️ Settings", warp: "WARP", denchu: "⚡E-TULIP", layoutDescClassic: "Standard real-machine flow: top pins → windmills → paths → life pins", layoutDescWaterfall: "Twin slopes funnel balls to center, 4 windmills", layoutDescFortress: "Dense side walls, high payouts but hard to enter", layoutDescOcean: "Wave pin rows + warp straight to the stage, wide tulips", layoutDescStorm: "Spiral pin arms + 4 windmills, narrow high-pay pockets", layoutDescRetro: "Showa wing-machine style: wide pin spacing, 3 tulips", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a 15% comeback chance", chanceWin: "Comeback success!", chanceSuccess: "🔥 MASH SUCCESS! Expectation UP", chanceFail: "💔 Mash failed...", chanceFailWeak: "Meter not full... failed", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +30",
+    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutOcean: "🌊 Ocean", layoutStorm: "🌀 Storm", layoutRetro: "🪶 Showa Wing", settings: "⚙️ Settings", warp: "WARP", denchu: "⚡E-TULIP", layoutDescClassic: "Standard real-machine flow: top pins → windmills → paths → life pins", layoutDescWaterfall: "Twin slopes funnel balls to center, 4 windmills", layoutDescFortress: "Dense side walls, high payouts but hard to enter", layoutDescOcean: "Wave pin rows + warp straight to the stage, wide tulips", layoutDescStorm: "Spiral pin arms + 4 windmills, narrow high-pay pockets", layoutDescRetro: "Showa wing-machine style: wide pin spacing, 3 tulips", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a 3% comeback chance", chanceWin: "Comeback success!", chanceSuccess: "🔥 MASH SUCCESS! Expectation UP", chanceFail: "💔 Mash failed...", chanceFailWeak: "Meter not full... failed", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +20",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -165,11 +165,14 @@ const THEMES = {
   custom: { labelKey: "themeCustom", bg: ["#101418", "#1a2129", "#0c0f13"], neon: "#4aa8c7", neon2: "#ffb347", pin: "#e6f2f8", ball: "#ffffff", accent: "#ffe74c" },
 };
 
-/* 機台難度：大當機率 / RUSH 機率 / 派彩倍率 / 鬱金香開啟門檻（sin 值，越低越常開）/ 啟動口判定寬度倍率 */
+/* 機台難度：大當機率 / RUSH 機率 / 派彩倍率 / 鬱金香開啟門檻（sin 值，越低越常開）/
+   啟動口判定寬度倍率 / 保底天井 / 舞台漏斗強度 / 鬱金香寬[關,開] / 一般口寬度倍率。
+   平衡基準（物理模擬實測入賞率 + 期望值估算，1.6 顆/秒）：
+   簡單約打平微增、普通約 -8 顆/分、困難約 -26 顆/分。 */
 const DIFFICULTIES = {
-  easy:   { labelKey: "diffEasy",   odds: 60,  rushOdds: 20, pay: 1.5, tulipThr: 0.25, hesoScale: 1.35, pityMax: 100 },
-  normal: { labelKey: "diffNormal", odds: 99,  rushOdds: 30, pay: 1,   tulipThr: 0.7,  hesoScale: 1, pityMax: 150 },
-  hard:   { labelKey: "diffHard",   odds: 199, rushOdds: 50, pay: 0.7, tulipThr: 0.85, hesoScale: 0.7, pityMax: 250 },
+  easy:   { labelKey: "diffEasy",   odds: 159, rushOdds: 40, pay: 1,    tulipThr: 0.55, hesoScale: 0.52, pityMax: 200, funnel: 1.1, tulipW: [10, 22], pocketScale: 0.34 },
+  normal: { labelKey: "diffNormal", odds: 319, rushOdds: 50, pay: 1,    tulipThr: 0.85, hesoScale: 0.42, pityMax: 300, funnel: 0.8, tulipW: [10, 20], pocketScale: 0.30 },
+  hard:   { labelKey: "diffHard",   odds: 399, rushOdds: 60, pay: 0.85, tulipThr: 0.92, hesoScale: 0.34, pityMax: 380, funnel: 0.5, tulipW: [8, 16],  pocketScale: 0.26 },
 };
 const GUEST_DIFF_KEY = "pachinko:difficulty:v1";
 const GUEST_KEY = "pachinko:guest:v2";
@@ -179,7 +182,7 @@ const SHAPES = { tomb: "shapeTomb", circle: "shapeCircle", chamfer: "shapeChamfe
 const TOPPERS = { none: "topperNone", trex: "topperTrex", dragon: "topperDragon", cat: "topperCat", robot: "topperRobot", bubble: "topperBubble" };
 const FXFREQS = { low: "fxLow", std: "fxStd", high: "fxHigh" };
 const FULLFXS = { auto: "fullAuto", bubbles: "fullBubbles", stars: "fullStars", meteor: "fullMeteor", off: "fullOff" };
-const SIGNIN_REWARDS = [50, 80, 120, 180, 250, 350, 600];
+const SIGNIN_REWARDS = [30, 50, 80, 120, 160, 220, 350];
 const HOLD_COLORS = { white: "#f5f7fa", blue: "#29b6f6", green: "#66bb6a", red: "#ef5350", gold: "#ffd700" };
 
 export default {
@@ -212,7 +215,7 @@ export default {
             <div class="pk-skill-row">
               <button class="pk-skill" data-skill="magnet">🧲<small>${t("skillMagnet")} 30</small></button>
               <button class="pk-skill" data-skill="slow">⏳<small>${t("skillSlow")} 25</small></button>
-              <button class="pk-skill" data-skill="double">✨<small>${t("skillDouble")} 40</small></button>
+              <button class="pk-skill" data-skill="double">✨<small>${t("skillDouble")} 60</small></button>
               <button class="pk-skill" data-skill="shield">🛡️<small>${t("skillShield")} 35</small></button>
             </div>
           </div>
@@ -330,7 +333,7 @@ export default {
     const SKILLS = {
       magnet: { cost: 30, cd: 20, dur: 5, labelKey: "skillMagnet" },
       slow:   { cost: 25, cd: 25, dur: 5, labelKey: "skillSlow" },
-      double: { cost: 40, cd: 45, dur: 15, labelKey: "skillDouble" },
+      double: { cost: 60, cd: 60, dur: 8, labelKey: "skillDouble" },
       shield: { cost: 35, cd: 30, dur: 0, labelKey: "skillShield" },
     };
     const skillCd = { magnet: 0, slow: 0, double: 0, shield: 0 };
@@ -593,17 +596,17 @@ export default {
     /* ---------- 實機盤面（鏡像版：右側發射） ----------
        通常發射：力道約 42%，鋼珠沿右軌道上弧、從盤面中間偏右落下，
              經釘子與風車，最後瞄準液晶下方的啟動口。
-       進啟動口：+3 顆並進行一次抽選（結果在進洞瞬間決定），
+       進啟動口：+2 顆並進行一次抽選（結果在進洞瞬間決定），
              液晶老虎機滾輪只是演出；保留最多 4 個（保留玉）。
        大當：三個數字相同，畫面指示全力發射，力道轉滿，
-             鋼珠走左側通道進大入賞口，每顆 +15，
+             鋼珠走左側通道進大入賞口，每顆 +8，
              每回合進 10 顆換下一回合。奇數大當進 RUSH（ST），
              偶數大當進時短，左側電鬱金香開啟。
        操作：全自動發射，左滾輪=速度（0-4 顆/秒），右滾輪=力道。 */
     const BALL_R = 6, PIN_R = 2.6;
     let LCD = { x: 124, y: 138, w: 232, h: 212 }; // 大液晶布局時放大（液晶佔盤面約 55%）
     const HESO = { x: W / 2, y: 448, w: 46 };
-    const ATTACKER = { x: 88, y: 612, w: 96 }; // 鏡像後在左側：全力發射走左通道進大入賞口
+    const ATTACKER = { x: 88, y: 612, w: 116 }; // 鏡像後在左側：全力發射走左通道進大入賞口
     let three = null;
     const to3D = (x, y, z = 0) => [(x - W / 2) * 0.01, (H / 2 - y) * 0.01, z];
     const pins = [];
@@ -650,16 +653,16 @@ export default {
         windmills.push({ x: 72, y: 252, a: 0, v: 0 }, { x: 408, y: 252, a: 0, v: 0 },
                        { x: 118, y: 462, a: 0, v: 0 }, { x: 362, y: 462, a: 0, v: 0 });
         tulips.push({ x: 104, y: 540 }, { x: 376, y: 540 });
-        generalPockets.push({ x: 424, y: 612, w: 36, pay: 5 }, { x: 336, y: 630, w: 44, pay: 8 },
-                            { x: 240, y: 630, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 });
+        generalPockets.push({ x: 424, y: 612, w: 36, pay: 2 }, { x: 336, y: 630, w: 44, pay: 3 },
+                            { x: 240, y: 630, w: 44, pay: 3 }, { x: 162, y: 612, w: 40, pay: 2 });
       } else if (name === "fortress") {
         skeleton(30);
         for (let y = 350; y <= 510; y += 30) { add(80, y); add(400, y); }
         row(470, 110, W - 110, 30);
         windmills.push({ x: 64, y: 300, a: 0, v: 0 }, { x: 416, y: 300, a: 0, v: 0 });
         tulips.push({ x: 76, y: 548 }, { x: 404, y: 548 });
-        generalPockets.push({ x: 418, y: 612, w: 36, pay: 8 }, { x: 330, y: 628, w: 40, pay: 12 },
-                            { x: 240, y: 628, w: 40, pay: 15 }, { x: 162, y: 612, w: 36, pay: 8 });
+        generalPockets.push({ x: 418, y: 612, w: 36, pay: 3 }, { x: 330, y: 628, w: 40, pay: 3 },
+                            { x: 240, y: 628, w: 40, pay: 4 }, { x: 162, y: 612, w: 36, pay: 3 });
       } else if (name === "ocean") { // 海洋風：波浪釘陣 + ワープ/ステージ + 寬鬱金香
         row(92, 78, W - 78, 30);
         for (let y = 380; y <= 580; y += 38) row(y, 84, W - 70, 36, 9);
@@ -668,8 +671,8 @@ export default {
         warpGate = { x: 392, y: 158 };
         windmills.push({ x: 76, y: 262, a: 0, v: 0 }, { x: 404, y: 262, a: 0, v: 0 }, { x: 240, y: 520, a: 0, v: 0 });
         tulips.push({ x: 96, y: 540 }, { x: 384, y: 540 });
-        generalPockets.push({ x: 420, y: 612, w: 42, pay: 6 }, { x: 332, y: 630, w: 46, pay: 8 },
-                            { x: 240, y: 630, w: 46, pay: 6 }, { x: 162, y: 612, w: 40, pay: 6 });
+        generalPockets.push({ x: 420, y: 612, w: 42, pay: 2 }, { x: 332, y: 630, w: 46, pay: 3 },
+                            { x: 240, y: 630, w: 46, pay: 2 }, { x: 162, y: 612, w: 40, pay: 2 });
       } else if (name === "storm") { // 暴風風：螺旋釘臂 + 4 風車 + 窄口高派彩
         skeleton(32);
         for (let i = 0; i < 14; i++) { // 液晶兩側螺旋臂
@@ -681,8 +684,8 @@ export default {
         windmills.push({ x: 70, y: 210, a: 0, v: 0 }, { x: 410, y: 210, a: 0, v: 0 },
                        { x: 110, y: 470, a: 0, v: 0 }, { x: 370, y: 470, a: 0, v: 0 });
         tulips.push({ x: 92, y: 544 }, { x: 388, y: 544 });
-        generalPockets.push({ x: 422, y: 612, w: 32, pay: 10 }, { x: 334, y: 630, w: 36, pay: 15 },
-                            { x: 240, y: 630, w: 36, pay: 10 }, { x: 164, y: 612, w: 32, pay: 10 });
+        generalPockets.push({ x: 422, y: 612, w: 32, pay: 3 }, { x: 334, y: 630, w: 36, pay: 4 },
+                            { x: 240, y: 630, w: 36, pay: 3 }, { x: 164, y: 612, w: 32, pay: 3 });
       } else if (name === "retro") { // 昭和羽根風：寬釘距 + 3 鬱金香 + 低派彩悠閒
         row(96, 84, W - 84, 42);
         for (let y = 400; y <= 580; y += 46) row(y, 96, W - 80, 44);
@@ -690,8 +693,8 @@ export default {
         mirrorPath(90, 364, 198, 412, 3);
         windmills.push({ x: 80, y: 286, a: 0, v: 0 }, { x: 400, y: 286, a: 0, v: 0 });
         tulips.push({ x: 96, y: 536 }, { x: 240, y: 566 }, { x: 384, y: 536 });
-        generalPockets.push({ x: 418, y: 612, w: 44, pay: 4 }, { x: 330, y: 630, w: 48, pay: 5 },
-                            { x: 240, y: 630, w: 48, pay: 5 }, { x: 162, y: 612, w: 42, pay: 4 });
+        generalPockets.push({ x: 418, y: 612, w: 44, pay: 2 }, { x: 330, y: 630, w: 48, pay: 2 },
+                            { x: 240, y: 630, w: 48, pay: 2 }, { x: 162, y: 612, w: 42, pay: 2 });
       } else if (name === "biglcd") { // 大液晶窄釘帶：液晶 55%，釘只在兩側窄帶+下部
         row(92, 70, W - 70, 30);
         for (let y = 150; y <= 380; y += 34) { add(62, y); add(92, y + 17); add(W - 62, y); add(W - 92, y + 17); }
@@ -700,8 +703,8 @@ export default {
         warpGate = { x: 424, y: 150 };
         windmills.push({ x: 76, y: 270, a: 0, v: 0 }, { x: 404, y: 270, a: 0, v: 0 });
         tulips.push({ x: 88, y: 532 }, { x: 392, y: 532 });
-        generalPockets.push({ x: 418, y: 612, w: 40, pay: 5 }, { x: 330, y: 628, w: 44, pay: 8 },
-                            { x: 240, y: 628, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 });
+        generalPockets.push({ x: 418, y: 612, w: 40, pay: 2 }, { x: 330, y: 628, w: 44, pay: 3 },
+                            { x: 240, y: 628, w: 44, pay: 3 }, { x: 162, y: 612, w: 40, pay: 2 });
       } else if (name === "hane") { // 真羽根：寬釘距、中央羽根+V，低派彩口袋
         wingMode = true;
         row(96, 84, W - 84, 44);
@@ -710,15 +713,15 @@ export default {
         row(520, 90, 170, 40); row(520, 310, 390, 40);
         windmills.push({ x: 80, y: 286, a: 0, v: 0 }, { x: 400, y: 286, a: 0, v: 0 });
         tulips.push({ x: 96, y: 560 }, { x: 384, y: 560 });
-        generalPockets.push({ x: 418, y: 612, w: 44, pay: 4 }, { x: 330, y: 630, w: 48, pay: 5 },
-                            { x: 240, y: 630, w: 48, pay: 5 }, { x: 162, y: 612, w: 42, pay: 4 });
+        generalPockets.push({ x: 418, y: 612, w: 44, pay: 2 }, { x: 330, y: 630, w: 48, pay: 2 },
+                            { x: 240, y: 630, w: 48, pay: 2 }, { x: 162, y: 612, w: 42, pay: 2 });
       } else { // classic：標準實機
         skeleton(34);
         warpGate = { x: 392, y: 158 };
         windmills.push({ x: 84, y: 262, a: 0, v: 0 }, { x: 396, y: 262, a: 0, v: 0 });
         tulips.push({ x: 88, y: 532 }, { x: 392, y: 532 });
-        generalPockets.push({ x: 418, y: 612, w: 40, pay: 5 }, { x: 330, y: 628, w: 44, pay: 5 },
-                            { x: 240, y: 628, w: 44, pay: 10 }, { x: 162, y: 612, w: 40, pay: 5 });
+        generalPockets.push({ x: 418, y: 612, w: 40, pay: 2 }, { x: 330, y: 628, w: 44, pay: 2 },
+                            { x: 240, y: 628, w: 44, pay: 3 }, { x: 162, y: 612, w: 40, pay: 2 });
       }
       // 命釘（啟動口正上方一對，開口決定回轉率）+ ジャンプ釘（兩側跳入）
       pins.push({ x: HESO.x - 19, y: 424 }, { x: HESO.x + 19, y: 424 },
@@ -893,7 +896,7 @@ export default {
       if ((me.energy | 0) < sk.cost) { flash(t("noEnergy")); return; }
       me.energy -= sk.cost; skillCd[k] = sk.cd;
       if (k === "shield") {
-        me.pity = Math.min(diff().pityMax - 1, (me.pity | 0) + 30);
+        me.pity = Math.min(diff().pityMax - 1, (me.pity | 0) + 20);
         flash(t("shieldGain"));
       } else {
         skillOn[k] = sk.dur;
@@ -964,7 +967,7 @@ export default {
       if (spin.chanceClicks >= CHANCE_GOAL) { // 滿格當下判定，框立刻消失
         spin.chanceDone = true; spin.chanceRolled = true;
         $("pk-chance").hidden = true;
-        const success = spin.hit || Math.random() < 0.15; // 誠實機制：15% 翻盤
+        const success = spin.hit || Math.random() < 0.03; // 誠實機制：3% 翻盤（原 15% 讓大當率膨脹到約 1/22）
         if (success && !spin.hit) { // 結果先套用，揭曉時呈現
           spin.hit = true; spin.digits[2] = spin.digits[0];
           const r = spin.reels[2];
@@ -1021,7 +1024,7 @@ export default {
         x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0, power: effPower,
         rail: true, railS: 0, railV: 760 + effPower * 1050,
         exitX: 342 - effPower * 235, // 通常≈243（中間偏右）、全力≈107（左通道）
-        trail: [], slowTime: 0, done: false, gold: mode === "normal" && Math.random() < 0.02,
+        trail: [], slowTime: 0, done: false, gold: mode === "normal" && Math.random() < 0.01,
       });
       if (balls[balls.length - 1].gold) flash(t("goldBall"));
       sfx.launch();
@@ -1050,7 +1053,7 @@ export default {
     }
     function award(n, label, fx, fy, mult = 1) {
       n = Math.max(1, Math.round(n * diff().pay * mult * (skillOn.double > 0 ? 2 : 1))); // 難度倍率 x 金珠x3 x 雙倍技能
-      gainEnergy(2);
+      gainEnergy(1);
       const nowMs = performance.now();
       awardStreak = nowMs - lastAwardAt < 8000 ? awardStreak + 1 : 1;
       lastAwardAt = nowMs;
@@ -1080,14 +1083,14 @@ export default {
     function drawLottery() {
       const d = diff();
       const odds = mode === "rush" ? d.rushOdds : d.odds;
-      gainEnergy(3);
+      gainEnergy(1);
       let hit = Math.random() < 1 / odds;
       if (!hit && (me.pity | 0) + 1 >= d.pityMax) hit = true; // 保底天井必大當
       if (hit) me.pity = 0; else me.pity = (me.pity | 0) + 1;
       saveMe(); applyMe();
       const digit = 1 + Math.floor(Math.random() * 9);
       if (hit) return { hit: true, digits: [digit, digit, digit], reach: true, holdColor: holdColorFor(true, true) };
-      const reach = Math.random() < 0.22;
+      const reach = Math.random() < 0.18;
       if (reach) {
         let third = 1 + Math.floor(Math.random() * 9);
         if (third === digit) third = digit % 9 + 1;
@@ -1116,7 +1119,7 @@ export default {
       }
     }
     function onHeso(mult = 1) {
-      award(3, null, HESO.x, HESO.y - 8, mult);
+      award(2, null, HESO.x, HESO.y - 8, mult);
       const result = drawLottery();
       const dispC = dispHoldColor(result.holdColor);
       if (["green", "red", "gold"].includes(dispC)) { // 先読み告知（依演出カスタム）
@@ -1141,10 +1144,10 @@ export default {
       stopBgm();
       if (wasHit) {
         chain++;
-        gainEnergy(20);
+        gainEnergy(10);
         if (chain > me.feverMax) me.feverMax = chain;
         mode = "fever";
-        feverRounds = feverTotalRounds = digit % 2 === 1 ? 10 : 5;
+        feverRounds = feverTotalRounds = digit % 2 === 1 ? 5 : 3;
         feverRoundBalls = 0; feverTotal = 0; feverRoundT = 0;
         shake = 18; sfx.fever(); feverTextT = 2.6; lightFlash = 1.4; startBgm("fever");
         for (let i = 0; i < 130; i++) {
@@ -1169,12 +1172,12 @@ export default {
     }
     function endFever() {
       stopBgm(); lightFlash = 1;
-      if (feverTotalRounds >= 10) {
-        mode = "rush"; stSpinsLeft = 50;
+      if (feverTotalRounds >= 5) {
+        mode = "rush"; stSpinsLeft = 30;
         lcdMsg = t("rushMsg");
         flash(t("rushFlash", feverTotal));
       } else {
-        mode = "jitan"; stSpinsLeft = 30;
+        mode = "jitan"; stSpinsLeft = 20;
         lcdMsg = t("jitanMsg");
         flash(t("jitanFlash", feverTotal));
       }
@@ -1216,7 +1219,7 @@ export default {
         }
         // 舞台：液晶下方斜面把球導向啟動口
         if (b.y > 392 && b.y < 448 && Math.abs(b.x - W / 2) < 92 && b.vy > 0) {
-          b.vx += (W / 2 - b.x) * 3.4 * dt;
+          b.vx += (W / 2 - b.x) * diff().funnel * dt;
         }
         // 瀑布漏斗：斜坡區給向中央的導向加速度，球不往兩側死角堆
         if (currentLayout === "waterfall" && b.y > 336 && b.y < 478 && Math.abs(b.x - W / 2) > 56) {
@@ -1285,7 +1288,7 @@ export default {
           }
           if (Math.abs(b.x - W / 2) < 24 && b.y > 548 && b.y < 580) {
             b.done = true; b.y = H + 40;
-            award(100, t("vWin"), W / 2, 540, b.gold ? 3 : 1);
+            award(60, t("vWin"), W / 2, 540, b.gold ? 3 : 1);
             if (mode === "normal") { // V 入賞即大當 Fever
               mode = "fever"; feverRounds = feverTotalRounds = 3;
               feverRoundBalls = 0; feverTotal = 0; feverRoundT = 0;
@@ -1300,7 +1303,7 @@ export default {
           } else if (mode === "fever" && Math.abs(b.x - ATTACKER.x) < ATTACKER.w / 2 &&
                      b.y > ATTACKER.y - 8 && b.y < ATTACKER.y + 30) {
             b.done = true; b.y = H + 40;
-            feverTotal += award(15, null, ATTACKER.x, ATTACKER.y - 10, b.gold ? 3 : 1);
+            feverTotal += award(8, null, ATTACKER.x, ATTACKER.y - 10, b.gold ? 3 : 1);
             if (++feverRoundBalls >= 10) {
               feverRoundBalls = 0; feverRoundT = 0;
               if (--feverRounds <= 0) endFever();
@@ -1310,15 +1313,16 @@ export default {
             const tulipOpen = (mode === "rush" || mode === "jitan") ||
               Math.sin(performance.now() / 1400) > diff().tulipThr; // 簡單常開 / 普通下調 / 困難少開
             for (const tu of tulips) {
-              const w = tulipOpen ? 46 : 24;
+              const w = (mode === "rush" || mode === "jitan") ? diff().tulipW[1] + 10
+                      : tulipOpen ? diff().tulipW[1] : diff().tulipW[0];
               if (Math.abs(b.x - tu.x) < w / 2 && b.y > tu.y && b.y < tu.y + 24) {
                 b.done = true; b.y = H + 40;
                 if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16, b.gold ? 3 : 1); onHeso(); }
-                else award(10, t("tulip"), tu.x, tu.y - 16, b.gold ? 3 : 1);
+                else award(2, t("tulip"), tu.x, tu.y - 16, b.gold ? 3 : 1);
               }
             }
             for (const p of generalPockets) {
-              if (!b.done && Math.abs(b.x - p.x) < p.w / 2 && b.y > p.y && b.y < p.y + 24) {
+              if (!b.done && Math.abs(b.x - p.x) < p.w * diff().pocketScale / 2 && b.y > p.y && b.y < p.y + 24) {
                 b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8, b.gold ? 3 : 1);
               }
             }
@@ -1820,21 +1824,22 @@ export default {
       // 鬱金香（チューリップ）
       const tulipOpen = (mode === "rush" || mode === "jitan") || Math.sin(now / 1400) > diff().tulipThr;
       for (const tu of tulips) {
-        const w = tulipOpen ? 46 : 24;
+        const w = (mode === "rush" || mode === "jitan") ? diff().tulipW[1] + 10
+                : tulipOpen ? diff().tulipW[1] : diff().tulipW[0];
         g.strokeStyle = theme.accent; g.lineWidth = 4;
         g.beginPath();
         g.moveTo(tu.x - w / 2, tu.y - 12); g.lineTo(tu.x - 12, tu.y + 14);
         g.lineTo(tu.x + 12, tu.y + 14); g.lineTo(tu.x + w / 2, tu.y - 12);
         g.stroke();
         g.fillStyle = "rgba(255,255,255,.7)"; g.font = "11px sans-serif";
-        g.fillText(tu.x < W / 2 ? t("denchu") : "🌷+10", tu.x, tu.y + 34);
+        g.fillText(tu.x < W / 2 ? t("denchu") : "🌷+2", tu.x, tu.y + 34);
       }
       // 一般入賞口
       for (const p of generalPockets) {
         const pg2 = g.createLinearGradient(0, p.y, 0, p.y + 24);
         pg2.addColorStop(0, "rgba(70,90,120,.9)"); pg2.addColorStop(1, "rgba(8,12,24,.95)");
         g.fillStyle = pg2; g.strokeStyle = theme.neon; g.lineWidth = 2;
-        g.beginPath(); g.roundRect(p.x - p.w / 2, p.y, p.w, 24, 8); g.fill(); g.stroke();
+        g.beginPath(); g.roundRect(p.x - p.w * diff().pocketScale / 2, p.y, p.w * diff().pocketScale, 24, 8); g.fill(); g.stroke();
         g.fillStyle = "#fff"; g.font = "bold 12px sans-serif";
         g.fillText("+" + p.pay, p.x, p.y + 16);
       }
@@ -1848,7 +1853,7 @@ export default {
       g.fillStyle = atkOpen ? "#7b1fa2" : "rgba(255,255,255,.6)";
       g.font = "bold 14px sans-serif";
       g.font = "bold " + (LANG === "en" ? 12 : 14) + "px sans-serif";
-      g.fillText(atkOpen ? t("attacker") + " +15" : t("attacker"), ATTACKER.x, ATTACKER.y + 20);
+      g.fillText(atkOpen ? t("attacker") + " +8" : t("attacker"), ATTACKER.x, ATTACKER.y + 20);
       g.fillStyle = "rgba(255,255,255,.5)"; g.font = "11px sans-serif";
       g.fillText(t("out"), 360, H - 12);
 
