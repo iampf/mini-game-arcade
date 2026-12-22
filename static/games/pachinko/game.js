@@ -1118,7 +1118,7 @@ export default {
         const machine = $("pk-machine");
         const renderer = new THREE.WebGLRenderer({ antialias: true });
         renderer.toneMapping = THREE.ACESFilmicToneMapping; // 電影感色調，避免高光死白
-        renderer.toneMappingExposure = 1.0;
+        renderer.toneMappingExposure = 0.82;
         renderer.outputColorSpace = THREE.SRGBColorSpace;
         renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
         renderer.shadowMap.enabled = true;
@@ -1442,8 +1442,8 @@ export default {
         }
         function buildCharacter(kind) {
           const conf = {
-            trex:   { skin: ["#5c5a36", "#2e2c1a", "#82804f"], belly: 0xa79a6d, eye: 0xc97e16,
-                      snout: 1.48, headW: 1.0, teeth: 1.2, extras: "bumps", scale: 1.14 },
+            trex:   { skin: ["#5c5a36", "#2e2c1a", "#82804f"], belly: 0x55543c, eye: 0xc97e16,
+                      snout: 1.48, headW: 0.94, teeth: 1.2, extras: "bumps", scale: 1.06 },
             dragon: { skin: ["#7e2a22", "#471410", "#a84a34"], belly: 0xc99a5b, eye: 0xff7a1a,
                       snout: 1.34, headW: 0.96, teeth: 1.12, extras: "horns", scale: 1.05 },
             cat:    { skin: ["#c98a4b", "#8a5a28", "#e8b878"], belly: 0xf2e2c4, eye: 0x3f7a3a,
@@ -1465,22 +1465,25 @@ export default {
             skinMat = new THREE.MeshPhysicalMaterial({
               ...skinTextures(conf.skin[0], conf.skin[1], conf.skin[2], conf.stripe),
               normalScale: new THREE.Vector2(0.9, 0.9), bumpScale: 0.25,
-              roughness: 0.95, metalness: 0, envMapIntensity: 0.38,
+              roughness: 0.95, metalness: 0, envMapIntensity: 0.2,
               clearcoat: 0.45, clearcoatRoughness: 0.46,
             });
           }
-          const bellyMat = new THREE.MeshPhysicalMaterial({ color: conf.belly, roughness: 0.72,
-            metalness: conf.metal ? 0.8 : 0, clearcoat: conf.metal ? 0 : 0.3, clearcoatRoughness: 0.5 });
-          const mouthMat = new THREE.MeshPhysicalMaterial({ color: 0x4d0a10, roughness: 0.38,
-            clearcoat: 0.8, clearcoatRoughness: 0.25, emissive: 0x1c0103, emissiveIntensity: 0.8 });
-          const gumMat = new THREE.MeshPhysicalMaterial({ color: 0x6e1420, roughness: 0.42,
+          const bellyMat = new THREE.MeshPhysicalMaterial({
+            ...(kind === "trex" ? skinTextures("#6e6c4c", "#3c3a26", "#8f8c64") : {}),
+            color: kind === "trex" ? 0xa8a58c : conf.belly, roughness: 0.85,
+            metalness: conf.metal ? 0.8 : 0, clearcoat: conf.metal ? 0 : 0.18, clearcoatRoughness: 0.55,
+            envMapIntensity: 0.18 });
+          const mouthMat = new THREE.MeshPhysicalMaterial({ color: 0x38070d, roughness: 0.38,
+            clearcoat: 0.8, clearcoatRoughness: 0.25, emissive: 0x120103, emissiveIntensity: 0.5 });
+          const gumMat = new THREE.MeshPhysicalMaterial({ color: 0x4a0e16, roughness: 0.42,
             clearcoat: 0.7, clearcoatRoughness: 0.3 });
-          const tongueMat = new THREE.MeshPhysicalMaterial({ color: 0x7e1c2a, roughness: 0.28,
+          const tongueMat = new THREE.MeshPhysicalMaterial({ color: 0x57121e, roughness: 0.28,
             clearcoat: 1, clearcoatRoughness: 0.18 });
           const toothMat = new THREE.MeshPhysicalMaterial({
             color: conf.metal ? 0xd7e6f5 : 0xffffff,
             map: conf.metal ? null : toothTexture(),
-            roughness: 0.34, metalness: conf.metal ? 0.9 : 0, envMapIntensity: 0.55,
+            roughness: 0.42, metalness: conf.metal ? 0.9 : 0, envMapIntensity: 0.3,
             clearcoat: 0.4, clearcoatRoughness: 0.36 });
           const add = (parent, geo, mat, x, y, z, sx = 1, sy = 1, sz = 1) => {
             const m = new THREE.Mesh(geo, mat);
@@ -1517,8 +1520,8 @@ export default {
           const neck = add(grp, neckGeo, skinMat, 0, -0.72, -0.42);
           neck.rotation.x = 0.52;
           add(grp, S(0.42, 0.014), skinMat, 0, -0.34, -0.36, 1.08, 0.92, 0.98); // 頸根肌肉
-          add(grp, S(0.36), bellyMat, 0, -0.72, -0.10, 0.80, 1.55, 0.60); // 喉部淺色漸層區
-          add(grp, S(0.55, 0.02), skinMat, 0, -1.28, -0.55, 1.45, 0.85, 1.0); // 肩部（藏入下緣）
+          add(grp, S(0.36), bellyMat, 0, -0.95, -0.16, 0.78, 1.30, 0.56); // 喉部深橄欖灰，下移藏入液晶下緣
+          add(grp, S(0.55, 0.02), skinMat, 0, -1.46, -0.55, 1.45, 0.85, 1.0); // 肩部（藏入下緣）
           // 頸部皮膚皺褶環（多道，咆哮時縮放繃緊）
           const neckFolds = [];
           for (let i = 0; i < 5; i++) {
@@ -1531,6 +1534,7 @@ export default {
           // 頭顱：加大頭骨、顳部稜線、顴骨與咬肌
           const head = new THREE.Group();
           head.position.set(0, 0.16, 0.10); // 頭往前探
+          if (kind === "trex") head.scale.setScalar(0.92); // 頭骨相對頸肩縮小約 8%
           grp.add(head);
           add(head, S(0.52, 0.016), skinMat, 0, 0.12, -0.24, conf.headW, 0.96, 1.32);
           add(head, S(0.44, 0.015), skinMat, 0, 0.08, -0.52, 1.12 * conf.headW, 0.98, 0.92); // 頭骨後部加寬
@@ -1611,18 +1615,18 @@ export default {
           add(head, S(0.31), mouthMat, 0, -0.12, snoutZ - 0.10, 0.80, 0.66, 1.45 * conf.snout);
           add(head, S(0.30), gumMat, 0, -0.155, snoutZ + 0.10, 0.86 * conf.headW, 0.34, 1.35 * conf.snout);
           // 上排尖牙：象牙色、大小不一、微向後彎
-          const toothGeo = new THREE.ConeGeometry(0.034, 0.19, 9);
+          const toothGeo = new THREE.ConeGeometry(0.050, 0.19, 9); // 牙根加粗
           toothGeo.translate(0, 0.095, 0); // 樞紐在牙根、牙尖朝 +Y，旋轉決定朝向
-          const nTeeth = conf.teeth ? 18 : 0;
+          const nTeeth = conf.teeth ? 12 : 0; // 數量減少約 1/3
           if (nTeeth) {
             const upper = new THREE.InstancedMesh(toothGeo, toothMat, nTeeth);
             for (let i = 0; i < nTeeth; i++) {
-              const a = (i / (nTeeth - 1) - 0.5) * Math.PI * 1.18;
-              const len = (0.55 + Math.cos(a) * 0.55) * conf.teeth * (0.82 + rnd() * 0.4);
+              const a = (i / (nTeeth - 1) - 0.5) * Math.PI * 1.18 + (rnd() - 0.5) * 0.11; // 間距不均
+              const len = (0.55 + Math.cos(a) * 0.55) * conf.teeth * 0.65 * (0.55 + rnd() * 0.95); // 短 35%、長短差加大
               dummy.position.set(Math.sin(a) * 0.265 * conf.headW, -0.17,
                 snoutZ + 0.10 + Math.cos(a) * 0.42 * conf.snout);
-              dummy.rotation.set(Math.PI - 0.10 - rnd() * 0.14, 0, Math.sin(a) * 0.22);
-              dummy.scale.set(0.9 + rnd() * 0.3, len, 0.9 + rnd() * 0.3);
+              dummy.rotation.set(Math.PI - 0.10 - rnd() * 0.14, 0, Math.sin(a) * 0.30); // 微向內傾
+              dummy.scale.set(1.0 + rnd() * 0.55, len, 1.0 + rnd() * 0.55);
               dummy.updateMatrix();
               upper.setMatrixAt(i, dummy.matrix);
             }
@@ -1642,32 +1646,19 @@ export default {
           add(jaw, S(0.20), tongueMat, 0, 0.03, 0.32 * conf.snout + 0.16, 0.70, 0.26, 1.5 * conf.snout);
           add(jaw, S(0.16), mouthMat, 0, 0.075, 0.34 * conf.snout + 0.18, 0.16, 0.10, 1.35 * conf.snout);
           if (nTeeth) {
-            const lower = new THREE.InstancedMesh(toothGeo, toothMat, 16);
-            for (let i = 0; i < 16; i++) {
-              const a = (i / 15 - 0.5) * Math.PI * 1.12;
-              const len = (0.5 + Math.cos(a) * 0.45) * conf.teeth * (0.8 + rnd() * 0.45);
+            const lower = new THREE.InstancedMesh(toothGeo, toothMat, 11);
+            for (let i = 0; i < 11; i++) {
+              const a = (i / 10 - 0.5) * Math.PI * 1.12 + (rnd() - 0.5) * 0.11;
+              const len = (0.5 + Math.cos(a) * 0.45) * conf.teeth * 0.65 * (0.55 + rnd() * 0.95);
               dummy.position.set(Math.sin(a) * 0.235 * conf.headW, 0.03,
                 0.34 * conf.snout + 0.16 + Math.cos(a) * 0.38 * conf.snout);
-              dummy.rotation.set(-0.08 - rnd() * 0.12, 0, -Math.sin(a) * 0.18);
-              dummy.scale.set(0.85, len, 0.85);
+              dummy.rotation.set(-0.08 - rnd() * 0.12, 0, Math.sin(a) * 0.16); // 微向內傾
+              dummy.scale.set(0.95 + rnd() * 0.5, len, 0.95 + rnd() * 0.5);
               dummy.updateMatrix();
               lower.setMatrixAt(i, dummy.matrix);
             }
             lower.castShadow = true;
             jaw.add(lower);
-          }
-          // 唾液絲（咆哮張口時才顯示，上下顎之間拉絲）
-          const saliva = [];
-          if (conf.teeth >= 1) {
-            const salivaMat = new THREE.MeshPhysicalMaterial({ color: 0xdff4ff, roughness: 0.05,
-              transparent: true, opacity: 0.5, clearcoat: 1 });
-            for (let i = 0; i < 3; i++) {
-              const strand = new THREE.Mesh(new THREE.CylinderGeometry(0.006, 0.003, 1, 6), salivaMat);
-              strand.position.set((i - 1) * 0.17, -0.22, snoutZ + 0.42 * conf.snout - Math.abs(i - 1) * 0.10);
-              strand.visible = false;
-              head.add(strand);
-              saliva.push(strand);
-            }
           }
           // 角色特徵配件
           if (conf.extras === "bumps") { // 暴龍頭頂骨突 + 頸後鱗棘
@@ -1720,7 +1711,7 @@ export default {
                 (Math.random() - 0.5) * 1.15, -0.35 + Math.random() * 1.05, -0.15 + Math.random() * 0.4);
             }
           }
-          grp.userData = { ...grp.userData, head, jaw, eyeMat, kind, saliva, eyelids, nostrilWings, neckFolds, baseScale: conf.scale };
+          grp.userData = { ...grp.userData, head, jaw, eyeMat, kind, eyelids, nostrilWings, neckFolds, baseScale: conf.scale };
           const [px, py] = to3D(W / 2, LCD.y + 74);
           grp.position.set(px, py, 0.36);
           grp.rotation.y = -0.42; // 三分之四側面，更有立體感
@@ -1732,7 +1723,7 @@ export default {
         const characters3d = {};
         for (const kind of Object.keys(CHARACTERS)) characters3d[kind] = buildCharacter(kind);
         // 角色專屬燈：上方暖色聚光打亮頭部並在液晶上投陰影，側後冷色輪廓光勾邊
-        const heroSpot = new THREE.SpotLight(0xffd9a8, 13, 14, 0.62, 0.55, 1.6);
+        const heroSpot = new THREE.SpotLight(0xffd9a8, 9, 14, 0.62, 0.55, 1.6);
         heroSpot.position.set(0.7, 3.4, 3.2);
         heroSpot.castShadow = true;
         heroSpot.shadow.mapSize.set(512, 512);
@@ -1764,7 +1755,7 @@ export default {
           pmrem.dispose();
           scene.traverse((o) => {
             if (o.material && o.material.isMeshStandardMaterial &&
-                o.material.envMapIntensity === 1) o.material.envMapIntensity = 0.32;
+                o.material.envMapIntensity === 1) o.material.envMapIntensity = 0.15;
           });
         } catch (e) { /* 無 IBL 也能玩 */ }
         three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0 };
@@ -1819,13 +1810,8 @@ export default {
         grp.position.y = baseY + Math.sin(now / 380) * 0.035;
         grp.rotation.y = -0.42 + Math.sin(now / 1500) * 0.16;
         grp.rotation.x = roaring ? 0.22 + Math.sin(now / 70) * 0.05 : Math.sin(now / 900) * 0.03;
-        // 咆哮時頭往鏡頭前衝，唾液絲隨張口拉長
+        // 咆哮時頭往鏡頭前衝
         grp.position.z = 0.36 + (roaring ? 0.20 + Math.sin(now / 85) * 0.05 : 0);
-        for (const strand of grp.userData.saliva || []) {
-          strand.visible = t.jawOpen > 0.30;
-          strand.scale.y = Math.max(0.05, t.jawOpen * 0.55);
-          strand.position.y = -0.20 - strand.scale.y / 2;
-        }
         const baseScale = grp.userData.baseScale || 1;
         if (roaring) {
           grp.position.x = (Math.random() - 0.5) * 0.022;
