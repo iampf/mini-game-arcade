@@ -646,7 +646,7 @@ export default {
       };
       if (name === "waterfall") {
         skeleton(36);
-        for (let i = 0; i < 6; i++) { add(96 + i * 22, 372 + i * 15); add(384 - i * 22, 372 + i * 15); }
+        for (let i = 0; i < 7; i++) { add(92 + i * 18, 368 + i * 14); add(388 - i * 18, 368 + i * 14); } // 斜坡加密並往中央收束
         windmills.push({ x: 72, y: 252, a: 0, v: 0 }, { x: 408, y: 252, a: 0, v: 0 },
                        { x: 118, y: 462, a: 0, v: 0 }, { x: 362, y: 462, a: 0, v: 0 });
         tulips.push({ x: 104, y: 540 }, { x: 376, y: 540 });
@@ -770,23 +770,37 @@ export default {
         ctx.lineTo(W - 14, 686); ctx.closePath();
       }
     }
-    function collideShape(b) { // 鋼珠活動範圍依外形（上半部邊界；下部口袋區不擋）
+    function collideShape(b, dt = 0.016) { // 鋼珠活動範圍依外形（上半部邊界；下部口袋區不擋）
       if (b.y > 570 || b.x > 428) return;
       const sh = shapeOf();
+      if (sh === "tomb" && b.y < 300) { // 圓弧頂：徑向約束在弧內 + 向內反彈，避免沿弧滑到兩側死角
+        const dx = b.x - W / 2, dy = b.y - 300, d = Math.hypot(dx, dy), max = 226 - BALL_R;
+        if (d > max && d > 0.1) {
+          const nx = dx / d, ny = dy / d;
+          b.x = W / 2 + nx * max; b.y = 300 + ny * max;
+          const dot = b.vx * nx + b.vy * ny;
+          if (dot > 0) { b.vx -= 1.55 * dot * nx; b.vy -= 1.55 * dot * ny; }
+          if (Math.hypot(b.vx, b.vy) < 170) { b.vx -= nx * 300 * dt; b.vy += 130 * dt; } // 貼邊慢球向內+向下輕推
+        }
+        return;
+      }
       if (sh === "circle") {
         const dx = (b.x - W / 2) / 220, dy = (b.y - 381) / 299, d = Math.hypot(dx, dy);
         if (d > 1 && b.y < 520) {
           b.x = W / 2 + dx / d * 220; b.y = 381 + dy / d * 299;
-          const nx = dx, ny = dy, dot = b.vx * nx + b.vy * ny;
+          const nx = dx / d, ny = dy / d, dot = b.vx * nx + b.vy * ny;
           if (dot > 0) { b.vx -= 1.6 * dot * nx; b.vy -= 1.6 * dot * ny; }
+          if (Math.hypot(b.vx, b.vy) < 170) { b.vx -= nx * 260 * dt; b.vy += 110 * dt; }
         }
         return;
       }
       let topY = 76;
-      if (sh === "tomb") { const dx = Math.min(225, Math.abs(b.x - W / 2)); topY = 300 - Math.sqrt(226 * 226 - dx * dx); }
-      else if (sh === "spire") topY = 58 + Math.abs(b.x - W / 2) * 0.73;
+      if (sh === "spire") topY = 58 + Math.abs(b.x - W / 2) * 0.73;
       else if (sh === "chamfer") topY = b.x < 84 ? 76 + (84 - b.x) : b.x > W - 84 ? 76 + (b.x - (W - 84)) : 76;
-      if (b.y < topY + BALL_R) { b.y = topY + BALL_R; b.vy = Math.abs(b.vy) * 0.55; }
+      if (b.y < topY + BALL_R) {
+        b.y = topY + BALL_R; b.vy = Math.abs(b.vy) * 0.55;
+        b.vx += (W / 2 - b.x) * 1.1 * dt; // 斜邊上給一點向中央的切向速度，不貼邊滑落
+      }
     }
     function expLevel() { // 期待度 0-3，誠實對應抽選結果/保留顏色
       if (spin && spin.hit) return 3;
@@ -1152,19 +1166,12 @@ export default {
         if (b.trail.length > (isBurning() || b.gold ? 16 : 8)) b.trail.shift();
 
         // 機台邊框硬性夾限：鋼珠絕不跑出框外
-        if (b.x < BALL_R + 18) { b.x = BALL_R + 18; b.vx = Math.abs(b.vx) * 0.7; }
-        if (b.x > W - BALL_R - 18) { b.x = W - BALL_R - 18; b.vx = -Math.abs(b.vx) * 0.7; }
+        if (b.x < BALL_R + 18) { b.x = BALL_R + 18; b.vx = Math.max(Math.abs(b.vx) * 0.7, 55); }
+        if (b.x > W - BALL_R - 18) { b.x = W - BALL_R - 18; b.vx = -Math.max(Math.abs(b.vx) * 0.7, 55); }
         if (b.y < BALL_R + 34) { b.y = BALL_R + 34; b.vy = Math.abs(b.vy) * 0.55; }
-        collideShape(b);
-        // 液晶外框碰撞
-        if (b.x > LCD.x - BALL_R && b.x < LCD.x + LCD.w + BALL_R &&
-            b.y > LCD.y - BALL_R && b.y < LCD.y + LCD.h + BALL_R) {
-          const left = Math.abs(b.x - (LCD.x - BALL_R)), right = Math.abs(b.x - (LCD.x + LCD.w + BALL_R));
-          const top = Math.abs(b.y - (LCD.y - BALL_R));
-          if (top < left && top < right && b.vy > 0) { b.y = LCD.y - BALL_R; b.vy = -Math.abs(b.vy) * 0.3; b.vx = (b.x < W / 2 ? -1 : 1) * (150 + Math.random() * 70); }
-          else if (left < right) { b.x = LCD.x - BALL_R; b.vx = -Math.abs(b.vx) * 0.6; }
-          else { b.x = LCD.x + LCD.w + BALL_R; b.vx = Math.abs(b.vx) * 0.6; }
-        }
+        collideShape(b, dt);
+        // 液晶只是顯示面、不是實體牆：鋼珠直接從螢幕/角色前方滾過（2D 繪圖順序與
+        // 3D 球的 depthTest/renderOrder 都保證球在液晶與角色之上），不被推開或消失。
         // 中央役物：分流從頂部正中間落下的鋼珠
         {
           const dx = b.x - W / 2, dy = b.y - 118, d = Math.hypot(dx, dy);
@@ -1178,6 +1185,10 @@ export default {
         // 舞台：液晶下方斜面把球導向啟動口
         if (b.y > 392 && b.y < 448 && Math.abs(b.x - W / 2) < 92 && b.vy > 0) {
           b.vx += (W / 2 - b.x) * 3.4 * dt;
+        }
+        // 瀑布漏斗：斜坡區給向中央的導向加速度，球不往兩側死角堆
+        if (currentLayout === "waterfall" && b.y > 336 && b.y < 478 && Math.abs(b.x - W / 2) > 56) {
+          b.vx += Math.sign(W / 2 - b.x) * 175 * dt;
         }
         // ワープ：入口（液晶旁）→ ステージ（液晶下方舞台）→ 滾向啟動口
         if (warpGate && !b.warped && Math.hypot(b.x - warpGate.x, b.y - warpGate.y) < 17) {
@@ -1214,12 +1225,19 @@ export default {
             sfx.pin();
           }
         }
-        // 防卡珠
+        // 防卡珠 watchdog（全布局）：低速 2 秒或 3 秒幾乎沒位移（貼邊/卡釘縫）就往中央輕推
         const speed = Math.hypot(b.vx, b.vy);
-        if (speed < 24 && b.y < 560) {
-          b.slowTime += dt;
-          if (b.slowTime > 2) { b.vx += (Math.random() - 0.5) * 180; b.vy -= 70; b.slowTime = 0; }
-        } else b.slowTime = 0;
+        if (!b.done && b.y < H - 24) {
+          if (b.anchorX === undefined || Math.hypot(b.x - b.anchorX, b.y - b.anchorY) > 14) {
+            b.anchorX = b.x; b.anchorY = b.y; b.stuckT = 0;
+          } else b.stuckT = (b.stuckT || 0) + dt;
+          if (speed < 24) b.slowTime += dt; else b.slowTime = 0;
+          if (b.slowTime > 2 || b.stuckT > 3) {
+            b.vx += Math.sign(W / 2 - b.x || (Math.random() - 0.5)) * (95 + Math.random() * 75);
+            b.vy -= 135;
+            b.slowTime = 0; b.stuckT = 0; b.anchorX = b.x; b.anchorY = b.y;
+          }
+        }
 
         // 真羽根：中央羽根週期開合拾球，導向 V 入賞
         if (wingMode && !b.done) {
@@ -2266,6 +2284,8 @@ export default {
         const ballPool = [];
         for (let i = 0; i < 48; i++) {
           const m = new THREE.Mesh(ballGeo, ballMat.clone()); // 各自材質：金珠/燃燒染色
+          m.material.depthTest = false; // 球永遠畫在液晶/角色（renderOrder 10）之前，像從螢幕前滾過
+          m.renderOrder = 30;
           m.castShadow = true;
           m.visible = false;
           scene.add(m);
