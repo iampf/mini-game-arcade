@@ -54,7 +54,7 @@ const I18N = {
   zh: {
     guest: "訪客", balls: "鋼珠", best: "最高分", rank: "🏆 排行榜", refill: "補充鋼珠",
     account: "切換帳號 / 登出", theme: "主題背景", upload: "上傳背景照片", dark: "背景暗度",
-    blur: "模糊度", character: "中間角色", charStyle: "角色風格", style3d: "🧊 3D 寫實", style2d: "🎨 2D 動漫", mute: "靜音", difficulty: "機台難度",
+    blur: "模糊度", character: "中間角色", charStyle: "角色風格", style3d: "🧊 3D 寫實", style2d: "🎨 2D 動漫", bgStyle: "背景風格", bg3d: "🌆 3D 場景", bg2d: "🖼️ 2D 動漫", bgClassic: "🎰 經典", mute: "靜音", difficulty: "機台難度",
     diffEasy: "🌱 簡單", diffNormal: "⚖️ 普通", diffHard: "🔥 困難", diffChanged: "已切換為{0}機台", speed: "發射速度", power: "力道",
     speedTitle: "拖曳旋轉或滾輪調整發射速度", powerTitle: "拖曳旋轉或滾輪調整力道",
     dialHint: "全自動發射（右側出珠）・速度轉到 0 暫停・通常力道瞄準啟動口，Fever 轉滿全力走左通道",
@@ -94,7 +94,7 @@ const I18N = {
   ja: {
     guest: "ゲスト", balls: "持ち玉", best: "最高得点", rank: "🏆 ランキング", refill: "玉を補充",
     account: "アカウント切替 / ログアウト", theme: "背景テーマ", upload: "背景写真をアップロード", dark: "背景の暗さ",
-    blur: "ぼかし", character: "中央キャラ", charStyle: "キャラスタイル", style3d: "🧊 3D リアル", style2d: "🎨 2D アニメ", mute: "ミュート", difficulty: "台の難易度",
+    blur: "ぼかし", character: "中央キャラ", charStyle: "キャラスタイル", style3d: "🧊 3D リアル", style2d: "🎨 2D アニメ", bgStyle: "背景スタイル", bg3d: "🌆 3D シーン", bg2d: "🖼️ 2D アニメ", bgClassic: "🎰 クラシック", mute: "ミュート", difficulty: "台の難易度",
     diffEasy: "🌱 簡単", diffNormal: "⚖️ 普通", diffHard: "🔥 辛口", diffChanged: "難易度を{0}に変更しました", speed: "発射速度", power: "打ち出しの強さ",
     speedTitle: "ドラッグ回転またはホイールで発射速度を調整", powerTitle: "ドラッグ回転またはホイールで強さを調整",
     dialHint: "全自動発射（右側から発射）・速度0で一時停止・通常はヘソ狙い、FeverはMAXで左ルート",
@@ -131,7 +131,7 @@ const I18N = {
   en: {
     guest: "Guest", balls: "Balls", best: "Best", rank: "🏆 Leaderboard", refill: "Refill balls",
     account: "Switch account / Log out", theme: "Theme", upload: "Upload background photo", dark: "Background darkness",
-    blur: "Blur", character: "Center character", charStyle: "Character style", style3d: "🧊 3D Realistic", style2d: "🎨 2D Anime", mute: "Mute", difficulty: "Machine difficulty",
+    blur: "Blur", character: "Center character", charStyle: "Character style", style3d: "🧊 3D Realistic", style2d: "🎨 2D Anime", bgStyle: "Background style", bg3d: "🌆 3D Scene", bg2d: "🖼️ 2D Anime", bgClassic: "🎰 Classic", mute: "Mute", difficulty: "Machine difficulty",
     diffEasy: "🌱 Easy", diffNormal: "⚖️ Normal", diffHard: "🔥 Hard", diffChanged: "Switched to {0} machine", speed: "Fire rate", power: "Power",
     speedTitle: "Drag to rotate or scroll to adjust fire rate", powerTitle: "Drag to rotate or scroll to adjust power",
     dialHint: "Fully automatic fire (right-side launch) · rate 0 pauses · normal power aims at the start pocket, Fever = full power down the left lane",
@@ -277,6 +277,13 @@ export default {
               <option value="2d">${t("style2d")}</option>
             </select>
           </label>
+          <label>${t("bgStyle")}
+            <select id="pk-bgstyle">
+              <option value="3d">${t("bg3d")}</option>
+              <option value="2d">${t("bg2d")}</option>
+              <option value="classic">${t("bgClassic")}</option>
+            </select>
+          </label>
           <label>${t("difficulty")}
             <select id="pk-difficulty">
               ${Object.entries(DIFFICULTIES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
@@ -415,6 +422,7 @@ export default {
       if (m.holdColorOn === undefined) m.holdColorOn = true;
       if (!m.character) m.character = "trex";
       if (m.charStyle !== "2d" && m.charStyle !== "3d") m.charStyle = "3d";
+      if (!["3d", "2d", "classic"].includes(m.bgStyle)) m.bgStyle = "classic";
       if (!m.runUpgrades || typeof m.runUpgrades !== "object") m.runUpgrades = {};
       for (const k of Object.keys(m.runUpgrades)) if (!UPGRADES.includes(k)) delete m.runUpgrades[k];
       m.runShots = Math.max(0, m.runShots | 0);
@@ -485,7 +493,7 @@ export default {
         balls: me.balls, best: me.best, feverMax: me.feverMax,
         refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats,
         pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
-        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
+        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
     }
     function guestLoad() {
       try { return JSON.parse(localStorage.getItem(GUEST_KEY)) || {}; } catch (e) { return {}; }
@@ -496,7 +504,7 @@ export default {
       if (me.guest) { guestSave(); return; }
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
-        dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d",
+        dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d", bgStyle: me.bgStyle || "classic",
         difficulty: me.difficulty || "normal", refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats, pity: me.pity | 0, energy: me.energy | 0,
         lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic", shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades || {}, runShots: me.runShots | 0, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx };
       DB.save(db);
@@ -509,6 +517,7 @@ export default {
       $("pk-theme").value = me ? me.theme : "cyber";
       $("pk-character").value = (me && me.character) || "trex";
       $("pk-charstyle").value = (me && me.charStyle) || "3d";
+      $("pk-bgstyle").value = (me && me.bgStyle) || "classic";
       $("pk-difficulty").value = (me && me.difficulty) || "normal";
       $("pk-layout").value = (me && me.layout) || "classic";
       $("pk-shape").value = (me && me.shape) || "tomb";
@@ -541,7 +550,7 @@ export default {
       const u = db.users[name];
       me = normalizeMe({ name, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", charStyle: u.charStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
       sessionScore = 0;
@@ -553,7 +562,7 @@ export default {
       try { const v = localStorage.getItem(GUEST_DIFF_KEY); if (DIFFICULTIES[v]) diff = v; } catch (e) { /* ignore */ }
       if (DIFFICULTIES[saved.difficulty]) diff = saved.difficulty;
       me = normalizeMe({ name: t("guest"), guest: true, balls: saved.balls ?? START_BALLS, best: saved.best | 0, feverMax: saved.feverMax | 0,
-        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle,
+        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle, bgStyle: saved.bgStyle,
         pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
         signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, daily: saved.daily, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
       applyMe();
@@ -599,7 +608,7 @@ export default {
       const u = db.users[lastUser];
       me = normalizeMe({ name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", charStyle: u.charStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       applyMe();
     } else {
@@ -666,6 +675,12 @@ export default {
       me.charStyle = e.target.value === "2d" ? "2d" : "3d"; // 即時生效：renderThree 每幀依此切換顯示
       saveMe();
       if (me.charStyle === "2d") ensureSprites();
+    });
+    $("pk-bgstyle").addEventListener("change", (e) => {
+      if (!me) return;
+      me.bgStyle = ["3d", "2d", "classic"].includes(e.target.value) ? e.target.value : "classic";
+      saveMe(); // 即時生效：draw/renderThree 每幀依此切換
+      if (me.bgStyle === "2d") ensureBgs();
     });
     $("pk-difficulty").addEventListener("change", (e) => {
       if (!me || !DIFFICULTIES[e.target.value]) return;
@@ -1918,7 +1933,7 @@ export default {
       const frame = g.createLinearGradient(0, 0, W, H);
       frame.addColorStop(0, theme.bg[1]); frame.addColorStop(0.5, theme.bg[0]); frame.addColorStop(1, theme.bg[2]);
       g.fillStyle = frame; g.fillRect(-20, -20, W + 40, H + 40);
-      if (me && me.theme === "custom" && customImg) {
+      if (me && me.theme === "custom" && customImg && me.bgStyle === "classic") {
         g.save();
         g.filter = `blur(${me.blur}px) brightness(${1 - me.dark / 100})`;
         const s = Math.max(W / customImg.width, H / customImg.height);
@@ -1948,9 +1963,34 @@ export default {
       const feverNow = mode === "fever" || mode === "rush";
       const raySpeed = feverNow ? 0.00045 : reachNow ? 0.00022 : 0.00007;
       const rayHue = feverNow ? (now / 14) % 360 : reachNow ? 328 : null;
+      const bgStyle = me ? me.bgStyle : "classic";
+      if (bgStyle === "3d") { // 面板挖空透出後方 3D 場景（board 材質 transparent）
+        g.save(); g.globalCompositeOperation = "destination-out";
+        shapePath(g); g.fill(); g.restore();
+      }
       const panel = g.createRadialGradient(W/2, 300, 40, W/2, 380, 540);
-      panel.addColorStop(0, theme.bg[1]); panel.addColorStop(0.5, theme.bg[0]); panel.addColorStop(1, "#04060e");
-      g.fillStyle = panel; g.fillRect(14, 76, W - 28, H - 110);
+      if (bgStyle === "3d") { // 半透明壓暗，3D 場景透出但釘/球仍可讀
+        panel.addColorStop(0, "rgba(10,14,34,.34)"); panel.addColorStop(0.5, "rgba(6,8,24,.42)");
+        panel.addColorStop(1, "rgba(2,3,10,.62)");
+        g.save(); shapePath(g); g.clip();
+        g.fillStyle = panel; g.fillRect(14, 76, W - 28, H - 110); g.restore();
+      } else if (bgStyle === "2d" && bgImgs[me.theme] && bgImgs[me.theme].complete && bgImgs[me.theme].naturalWidth) {
+        // 動漫背景 cover 面板，scale 1.08 視差漂移；Fever 加速+彩虹色罩
+        const img = bgImgs[me.theme];
+        const drift = feverNow ? 2.6 : 1;
+        const sc = Math.max((W - 28) / img.naturalWidth, (H - 110) / img.naturalHeight) * 1.08;
+        const dw = img.naturalWidth * sc, dh = img.naturalHeight * sc;
+        const dx = W / 2 - dw / 2 + Math.sin(now / (5200 / drift)) * 13;
+        const dy = 76 + (H - 110) / 2 - dh / 2 + Math.cos(now / (6800 / drift)) * 17;
+        g.save(); shapePath(g); g.clip();
+        g.drawImage(img, dx, dy, dw, dh);
+        g.fillStyle = feverNow ? `hsla(${(now / 14) % 360} 90% 55% / .16)` : "rgba(4,6,16,.30)";
+        g.fillRect(14, 76, W - 28, H - 110); // 壓暗保釘/球可讀性
+        g.restore();
+      } else {
+        panel.addColorStop(0, theme.bg[1]); panel.addColorStop(0.5, theme.bg[0]); panel.addColorStop(1, "#04060e");
+        g.fillStyle = panel; g.fillRect(14, 76, W - 28, H - 110);
+      }
       g.save();
       shapePath(g); g.clip(); // 盤面外形遮罩（墓碑/正圓/切角/尖頂）
       // 放射光束（以液晶為中心旋轉，Fever 加速）
@@ -2514,6 +2554,40 @@ export default {
       if (ud.glbCurrent) ud.glbCurrent.fadeOut(0.25);
       ud.glbCurrent = next;
     }
+    /* ---------- 2D 動漫風背景 ----------
+       bgs.js 內嵌四主題動漫背景 webp（合計約 507KB），選 2D 時才懶載入。
+       canvas 面板內 cover 繪製+視差漂移（無 WebGL 也有效），Three 就緒時
+       另建盤面後方大平面填滿機台外圍邊距，兩者同圖銜接。 */
+    const bgImgs = {}; // theme -> Image（canvas 面板用）
+    let bgsData = null, bgPlaneDone = false;
+    async function ensureBgs() {
+      if (!bgsData) {
+        try { ({ BGS: bgsData } = await import("./bgs.js")); }
+        catch (e) { console.warn("2D 背景載入失敗，維持經典", e); return; }
+        for (const [theme, url] of Object.entries(bgsData)) {
+          const img = new Image(); img.src = url; bgImgs[theme] = img;
+        }
+      }
+      if (!three || bgPlaneDone) return; // Three 就緒後再呼叫會補建平面
+      bgPlaneDone = true;
+      const THREE = three.THREE;
+      const textures = {};
+      for (const [theme, url] of Object.entries(bgsData)) {
+        const tex = new THREE.TextureLoader().load(url);
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        textures[theme] = tex;
+      }
+      const plane = new THREE.Mesh(
+        new THREE.PlaneGeometry(6.9, 10.35),
+        new THREE.MeshBasicMaterial({ map: textures.cyber, toneMapped: false, color: 0xb8c4d4 })
+      );
+      plane.position.z = -1.05; // 盤面後方，填滿機台外圍
+      plane.visible = false;
+      three.scene.add(plane);
+      three.bgPlane = plane;
+      three.bgTextures = textures;
+    }
     /* ---------- 2D 動漫風 sprite ----------
        sprites.js 內嵌五隻去背透明 webp（合計約 286KB），選 2D 時才懶載入。
        sprite 平面掛在角色群組內（同位置/同裁切），隱藏 GLB/程序化身體、
@@ -2898,6 +2972,215 @@ export default {
           return { rays, rays2, glows, particles, pPos, pSeed, beams };
         })();
 
+
+        /* ---------- 3D 場景背景（盤面後方 z<0，面板挖空透出） ----------
+           依主題程序化環境：賽博霓虹城市/昭和櫻花/宇宙行星/海洋珊瑚。
+           每主題幾何 <50、粒子 <800，手機可跑；Fever 加速律動。 */
+        const bg3d = (() => {
+          const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.75, metalness: 0.1, ...o });
+          const glowMat = (color, i = 0.9) => new THREE.MeshStandardMaterial({ color, emissive: color, emissiveIntensity: i, roughness: 0.4 });
+          const addMat = (color, op) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op,
+            blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide, toneMapped: false });
+          const rnd = (a, b) => a + Math.random() * (b - a);
+          function makePoints(n, color, size, op = 0.9) {
+            const pos = new Float32Array(n * 3), seed = new Float32Array(n);
+            for (let i = 0; i < n; i++) {
+              pos[i * 3] = rnd(-3.6, 3.6); pos[i * 3 + 1] = rnd(-4.6, 4.6);
+              pos[i * 3 + 2] = rnd(-4.4, -1.9); seed[i] = Math.random() * 100;
+            }
+            const geo = new THREE.BufferGeometry();
+            geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+            const pts = new THREE.Points(geo, new THREE.PointsMaterial({ color, size,
+              transparent: true, opacity: op, depthWrite: false, toneMapped: false }));
+            return { pts, pos, seed };
+          }
+          function drift(P, now, dt, dir, speed) { // dir 1 上升 / -1 下落，邊界回捲
+            for (let i = 0; i < P.seed.length; i++) {
+              let y = P.pos[i * 3 + 1] + dir * dt * speed * (0.5 + (P.seed[i] % 1));
+              if (y > 4.7) y = -4.7; else if (y < -4.7) y = 4.7;
+              P.pos[i * 3 + 1] = y;
+              P.pos[i * 3] += Math.sin(now / 1100 + P.seed[i]) * 0.0009;
+            }
+            P.pts.geometry.attributes.position.needsUpdate = true;
+          }
+          const themes = {};
+          { // 賽博霓虹城市：大樓群（窗格貼圖）+ 霓虹光柱 + 火花粒子
+            const grp = new THREE.Group();
+            const c = document.createElement("canvas"); c.width = 64; c.height = 128;
+            const x = c.getContext("2d"); x.fillStyle = "#0a0f2a"; x.fillRect(0, 0, 64, 128);
+            for (let r = 0; r < 16; r++) for (let col = 0; col < 6; col++)
+              if (Math.random() < 0.42) { x.fillStyle = ["#00f5ff", "#ff2ea6", "#ffe74c", "#bfe6ff"][(Math.random() * 4) | 0];
+                x.globalAlpha = rnd(0.35, 1); x.fillRect(4 + col * 10, 4 + r * 8, 6, 4); }
+            const winTex = new THREE.CanvasTexture(c); winTex.colorSpace = THREE.SRGBColorSpace;
+            const bMat = new THREE.MeshStandardMaterial({ map: winTex, emissive: 0xffffff,
+              emissiveMap: winTex, emissiveIntensity: 0.85, roughness: 0.9 });
+            const boxGeo = new THREE.BoxGeometry(1, 1, 1);
+            for (let i = 0; i < 22; i++) {
+              const side = i % 2 ? 1 : -1;
+              const m = new THREE.Mesh(boxGeo, bMat);
+              const hgt = rnd(2.2, 6.4);
+              m.scale.set(rnd(0.55, 1.05), hgt, rnd(0.55, 1));
+              m.position.set(side * rnd(1.7, 3.5), -4.4 + hgt / 2, rnd(-4.6, -2.6));
+              grp.add(m);
+            }
+            const pillars = [];
+            for (let i = 0; i < 6; i++) {
+              const side = i % 2 ? 1 : -1;
+              const m = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.045, 9, 8),
+                addMat(i % 3 ? 0x00f5ff : 0xff2ea6, 0.55));
+              m.position.set(side * rnd(2.3, 3.3), 0, rnd(-3.4, -2.2));
+              grp.add(m); pillars.push(m);
+            }
+            const P = makePoints(320, 0x9be7ff, 0.055); grp.add(P.pts);
+            themes.cyber = { grp, pulse: [bMat], anim(now, dt, fever) {
+              drift(P, now, dt, 1, fever ? 1.5 : 0.55);
+              pillars.forEach((m, i) => { m.material.opacity = 0.35 + 0.3 * Math.abs(Math.sin(now / (fever ? 260 : 900) + i * 1.3)); });
+            } };
+          }
+          { // 昭和櫻花：櫻樹+燈籠+鳥居+花瓣
+            const grp = new THREE.Group();
+            const trunkMat = std(0x4a2c18), pinkMat = std(0xf7a8c4, { flatShading: true, emissive: 0x90395c, emissiveIntensity: 0.35 });
+            const pink2 = std(0xfbc2d9, { flatShading: true, emissive: 0xa04a6c, emissiveIntensity: 0.3 });
+            const trunkGeo = new THREE.CylinderGeometry(0.09, 0.16, 2.6, 7);
+            const canopyGeo = new THREE.IcosahedronGeometry(0.85, 1);
+            for (let i = 0; i < 6; i++) {
+              const side = i % 2 ? 1 : -1, tx = side * rnd(2.2, 3.4), tz = rnd(-4.2, -2.5), ty = rnd(-3.6, 0.6);
+              const trunk = new THREE.Mesh(trunkGeo, trunkMat);
+              trunk.position.set(tx, ty, tz); trunk.rotation.z = -side * 0.14; grp.add(trunk);
+              for (let j = 0; j < 2; j++) {
+                const cp = new THREE.Mesh(canopyGeo, j ? pink2 : pinkMat);
+                cp.position.set(tx - side * j * 0.55, ty + 1.7 + j * 0.5, tz);
+                cp.scale.set(1.25, 0.8, 1); grp.add(cp);
+              }
+            }
+            const gateMat = std(0xb03024, { emissive: 0x5c130c, emissiveIntensity: 0.5 });
+            for (const d of [-1, 1]) {
+              const post = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 4.6, 8), gateMat);
+              post.position.set(d * 1.65, 2.2, -4.5); grp.add(post);
+            }
+            const lintel = new THREE.Mesh(new THREE.BoxGeometry(4.3, 0.3, 0.3), gateMat);
+            lintel.position.set(0, 4.55, -4.5); grp.add(lintel);
+            const lampMat = glowMat(0xffb347, 1.3), poleMat = std(0x3a3f4a);
+            const lampGeo = new THREE.SphereGeometry(0.17, 12, 10);
+            const poleGeo = new THREE.CylinderGeometry(0.035, 0.035, 2.4, 6);
+            for (let i = 0; i < 8; i++) {
+              const side = i % 2 ? 1 : -1, lx = side * rnd(2.5, 3.3), ly = -3.4 + (i >> 1) * 2.1, lz = rnd(-3.2, -2.3);
+              const pole = new THREE.Mesh(poleGeo, poleMat); pole.position.set(lx, ly, lz); grp.add(pole);
+              const lamp = new THREE.Mesh(lampGeo, lampMat); lamp.position.set(lx, ly + 1.3, lz); grp.add(lamp);
+            }
+            const P = makePoints(380, 0xffc7dd, 0.085, 0.95); grp.add(P.pts);
+            themes.showa = { grp, pulse: [lampMat], anim(now, dt, fever) {
+              drift(P, now, dt, -1, fever ? 1.7 : 0.62);
+            } };
+          }
+          { // 宇宙星空：行星+光環+星雲+星塵
+            const grp = new THREE.Group();
+            const c = document.createElement("canvas"); c.width = 128; c.height = 64;
+            const x = c.getContext("2d");
+            ["#8b7bff", "#5a4bd8", "#b8aaff", "#3ee6c4", "#6a5ae0"].forEach((col, i) => {
+              x.fillStyle = col; x.fillRect(0, i * 13, 128, 13); });
+            const bandTex = new THREE.CanvasTexture(c); bandTex.colorSpace = THREE.SRGBColorSpace;
+            const planet = new THREE.Mesh(new THREE.SphereGeometry(1.05, 28, 20),
+              std(0xffffff, { map: bandTex, emissive: 0x4433aa, emissiveIntensity: 0.45, roughness: 0.6 }));
+            planet.position.set(-2.5, 3.1, -4.1); grp.add(planet);
+            const ring = new THREE.Mesh(new THREE.TorusGeometry(1.55, 0.13, 8, 48),
+              std(0xcfd8ff, { emissive: 0x5566bb, emissiveIntensity: 0.6, flatShading: true }));
+            ring.position.copy(planet.position); ring.rotation.x = Math.PI / 2.35; ring.scale.z = 0.35; grp.add(ring);
+            const moon = new THREE.Mesh(new THREE.SphereGeometry(0.42, 20, 14),
+              std(0xdfe6f2, { emissive: 0x66708a, emissiveIntensity: 0.5, roughness: 0.9 }));
+            moon.position.set(2.8, 3.6, -3.8); grp.add(moon);
+            const p2 = new THREE.Mesh(new THREE.SphereGeometry(0.55, 20, 14),
+              std(0xff9a7a, { emissive: 0x8a3a22, emissiveIntensity: 0.55 }));
+            p2.position.set(3.0, -3.2, -4.3); grp.add(p2);
+            const p3 = new THREE.Mesh(new THREE.SphereGeometry(0.34, 16, 12),
+              std(0x3ee6c4, { emissive: 0x14665a, emissiveIntensity: 0.6 }));
+            p3.position.set(-3.1, -2.6, -3.6); grp.add(p3);
+            const nebC = document.createElement("canvas"); nebC.width = nebC.height = 128;
+            const nx = nebC.getContext("2d");
+            const ngr = nx.createRadialGradient(64, 64, 0, 64, 64, 64);
+            ngr.addColorStop(0, "rgba(255,255,255,.85)"); ngr.addColorStop(1, "rgba(255,255,255,0)");
+            nx.fillStyle = ngr; nx.fillRect(0, 0, 128, 128);
+            const nebTex = new THREE.CanvasTexture(nebC);
+            [[-2.2, 0.6, 0x8b7bff], [2.4, -0.8, 0x3ee6c4], [0.4, 3.8, 0xff2ea6], [-1.2, -3.8, 0x4a6bff]]
+              .forEach(([px, py, col]) => {
+                const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: nebTex, color: col,
+                  transparent: true, opacity: 0.34, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false }));
+                sp.scale.setScalar(4.6); sp.position.set(px, py, -4.7); grp.add(sp);
+              });
+            const P = makePoints(700, 0xeaf2ff, 0.05); grp.add(P.pts);
+            themes.cosmic = { grp, pulse: [], anim(now, dt, fever) {
+              planet.rotation.y += dt * (fever ? 0.5 : 0.16);
+              ring.rotation.z += dt * (fever ? 0.35 : 0.1);
+              moon.position.y = 3.6 + Math.sin(now / 2400) * 0.18;
+              p2.position.y = -3.2 + Math.cos(now / 2900) * 0.2;
+              drift(P, now, dt, 1, fever ? 0.7 : 0.22);
+            } };
+          }
+          { // 海洋珊瑚（自訂主題）：珊瑚礁+海草+氣泡+光柱+魚群
+            const grp = new THREE.Group();
+            const coralCols = [0xff7a59, 0xff5a8a, 0xb46bff, 0xffb347];
+            const coralMats = coralCols.map((col) => std(col, { flatShading: true, emissive: col, emissiveIntensity: 0.28 }));
+            const coneGeo = new THREE.ConeGeometry(0.3, 1, 7);
+            const rockGeo = new THREE.IcosahedronGeometry(0.42, 0);
+            for (let i = 0; i < 22; i++) {
+              const side = i % 2 ? 1 : -1;
+              const m = new THREE.Mesh(i % 3 ? coneGeo : rockGeo, coralMats[i % 4]);
+              const sc = rnd(0.7, 1.9);
+              m.scale.set(sc, sc * rnd(1, 2.1), sc);
+              m.position.set(side * rnd(1.9, 3.5), -4.5 + sc * 0.55 + (i % 5) * 0.34, rnd(-4.3, -2.5));
+              m.rotation.z = -side * rnd(0.05, 0.3);
+              grp.add(m);
+            }
+            const weedMat = std(0x1f9d6b, { emissive: 0x0b5c3a, emissiveIntensity: 0.5, flatShading: true });
+            const weeds = [];
+            for (let i = 0; i < 8; i++) {
+              const side = i % 2 ? 1 : -1;
+              const m = new THREE.Mesh(new THREE.ConeGeometry(0.11, 2.6, 6), weedMat);
+              m.position.set(side * rnd(2.4, 3.4), -3.4, rnd(-3.6, -2.4));
+              grp.add(m); weeds.push(m);
+            }
+            for (let i = 0; i < 3; i++) {
+              const ray = new THREE.Mesh(new THREE.ConeGeometry(0.85, 9.5, 16, 1, true), addMat(0x7fe6ff, 0.07));
+              ray.position.set(-2 + i * 2, 0.6, -3.9); ray.rotation.z = 0.16; grp.add(ray);
+            }
+            const fishMat = glowMat(0xffd166, 0.7);
+            const fishes = [];
+            for (let i = 0; i < 8; i++) {
+              const m = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.42, 6), fishMat);
+              m.rotation.z = -Math.PI / 2;
+              m.position.set(rnd(-3.4, 3.4), rnd(-2.4, 3.4), rnd(-3.8, -2.6));
+              grp.add(m); fishes.push(m);
+            }
+            const P = makePoints(360, 0xcdf4ff, 0.075, 0.85); grp.add(P.pts);
+            themes.custom = { grp, pulse: [fishMat], anim(now, dt, fever) {
+              drift(P, now, dt, 1, fever ? 1.9 : 0.8);
+              weeds.forEach((m, i) => { m.rotation.z = Math.sin(now / (fever ? 480 : 1100) + i * 1.2) * 0.16; });
+              fishes.forEach((m, i) => {
+                m.position.x += dt * (fever ? 1.5 : 0.55) * (i % 2 ? 1 : -1);
+                m.rotation.z = (i % 2 ? -1 : 1) * Math.PI / 2 + Math.sin(now / 300 + i * 2) * 0.18;
+                if (m.position.x > 3.9) m.position.x = -3.9;
+                if (m.position.x < -3.9) m.position.x = 3.9;
+              });
+            } };
+          }
+          for (const th of Object.values(themes)) { th.grp.visible = false; scene.add(th.grp); }
+          let last = 0;
+          return { update(now, fever, theme) {
+            const dt = Math.min(0.05, Math.max(0, (now - (last || now)) / 1000)); last = now;
+            for (const [k, th] of Object.entries(themes)) {
+              const on = k === theme;
+              th.grp.visible = on;
+              if (!on) continue;
+              th.grp.rotation.y = Math.sin(now / 9000) * 0.055;
+              const pulse = fever ? 1 + Math.sin(now / 240) * 0.022 : 1;
+              th.grp.scale.setScalar(pulse);
+              for (const m of th.pulse)
+                m.emissiveIntensity = (fever ? 1.7 : 0.95) + Math.sin(now / (fever ? 200 : 800)) * 0.3;
+              th.anim(now, dt, fever);
+            }
+          } };
+        })();
+
         // 盤面貼圖（原 2D 繪圖）
         const tex = new THREE.CanvasTexture(canvas);
         tex.colorSpace = THREE.SRGBColorSpace;
@@ -2905,7 +3188,7 @@ export default {
         // 盤面貼圖用 Basic：不受燈光/IBL 洗白，標題與 LCD 維持原色（代價：不再接角色陰影）
         const board = new THREE.Mesh(
           new THREE.PlaneGeometry(W * 0.01, H * 0.01),
-          new THREE.MeshBasicMaterial({ map: tex, toneMapped: false })
+          new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true })
         );
         scene.add(board);
         // 機台立體外框
@@ -4850,7 +5133,7 @@ export default {
                 o.material.envMapIntensity === 1) o.material.envMapIntensity = 0.15;
           });
         } catch (e) { /* 無 IBL 也能玩 */ }
-        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, pinMesh, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0, bgFx, shapeLine, topperMeshes, _shape: "" };
+        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, pinMesh, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0, bgFx, bg3d, shapeLine, topperMeshes, _shape: "" };
         try {
           const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
             import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js"),
@@ -4870,6 +5153,7 @@ export default {
         } catch (e) { /* 無 Bloom 也能玩 */ }
         loadGlbCharacters(THREE, characters3d); // 背景換上 GLB 角色，失敗保留程序化模型
         if (me && me.charStyle === "2d") ensureSprites(); // 存檔為 2D 風格時載入 sprite
+        if (me && me.bgStyle === "2d") ensureBgs(); // 存檔為 2D 背景時載入背景圖
       } catch (e) {
         three = null; // 退回 2D
       }
@@ -4948,6 +5232,20 @@ export default {
           spot.target.position.set(Math.sin(sweep) * -4.4 + side * 0.4, -2.2, 0.2);
         });
         t.scene.background.set(fever ? "#160a2e" : reach ? "#1c0718" : theme.bg[0]);
+        // 背景風格：2D 平面視差漂移 / 3D 場景依主題顯示+律動 / 經典皆隱藏
+        const bgStyle = me ? me.bgStyle : "classic";
+        if (t.bgPlane) {
+          t.bgPlane.visible = bgStyle === "2d";
+          if (t.bgPlane.visible) {
+            const texBg = t.bgTextures[me.theme] || t.bgTextures.cyber;
+            if (t.bgPlane.material.map !== texBg) { t.bgPlane.material.map = texBg; t.bgPlane.material.needsUpdate = true; }
+            const drift = fever ? 2.6 : 1;
+            t.bgPlane.position.x = Math.sin(now / (5200 / drift)) * 0.17;
+            t.bgPlane.position.y = Math.cos(now / (6800 / drift)) * 0.23;
+            t.bgPlane.material.color.setHSL(fever ? (now / 2600) % 1 : 0.6, fever ? 0.55 : 0.12, fever ? 0.72 : 0.78);
+          }
+        }
+        if (t.bg3d) t.bg3d.update(now, fever, bgStyle === "3d" ? me.theme : null);
       }
       t.ledMat.emissive.setHSL(fever ? (now / 900) % 1 : 0.52, 1, 0.55);
       if (!fever && spin && spin.reach) t.ledMat.emissive.set("#ff2ea6");
