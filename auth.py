@@ -125,6 +125,151 @@ def _start_session(conn, user_id, environ):
     return _session_cookie(token, environ, SESSION_DAYS * 86400)
 
 
+# ---------- 柏青哥無限模式防刷分（見 ANTI-CHEAT.md） ----------
+import base64 as _b64
+
+def _pk_tables(conn):
+    conn.execute("CREATE TABLE IF NOT EXISTS kv (k TEXT PRIMARY KEY, v TEXT)")
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS pk_runs ("
+        " sid TEXT PRIMARY KEY, name TEXT NOT NULL, guest INTEGER NOT NULL,"
+        " seed TEXT NOT NULL, started_at INTEGER NOT NULL, last_at INTEGER NOT NULL,"
+        " seq INTEGER NOT NULL DEFAULT 0, shots INTEGER NOT NULL DEFAULT 0,"
+        " score INTEGER NOT NULL DEFAULT 0, balls INTEGER NOT NULL DEFAULT 0,"
+        " jackpots INTEGER NOT NULL DEFAULT 0, fever INTEGER NOT NULL DEFAULT 0,"
+        " chain TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open',"
+        " ip TEXT NOT NULL DEFAULT '')")
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS pk_scores ("
+        " name TEXT PRIMARY KEY, guest INTEGER NOT NULL, balls INTEGER NOT NULL,"
+        " best INTEGER NOT NULL, fever INTEGER NOT NULL, updated_at INTEGER NOT NULL)")
+
+def _pk_secret(conn):
+    env = os.environ.get("ARCADE_SECRET")
+    if env:
+        return env.encode()
+    row = conn.execute("SELECT v FROM kv WHERE k='pk_secret'").fetchone()
+    if row:
+        return row[0].encode()
+    secret = secrets.token_hex(32)
+    conn.execute("INSERT INTO kv (k, v) VALUES ('pk_secret', ?)", (secret,))
+    conn.commit()
+    return secret.encode()
+
+def _b64u(raw):
+    return _b64.urlsafe_b64encode(raw).decode().rstrip("=")
+
+def _pk_token(conn, payload):
+    body = _b64u(json.dumps(payload, separators=(",", ":")).encode())
+    sig = hmac.new(_pk_secret(conn), body.encode(), hashlib.sha256).hexdigest()
+    return body + "." + sig
+
+def _pk_verify(conn, token):
+    try:
+        body, sig = str(token).split(".", 1)
+    except ValueError:
+        return None
+    expect = hmac.new(_pk_secret(conn), body.encode(), hashlib.sha256).hexdigest()
+    if not hmac.compare_digest(sig, expect):
+        return None
+    try:
+        return json.loads(_b64.urlsafe_b64decode(body + "=" * (-len(body) % 4)))
+    except (ValueError, UnicodeDecodeError):
+        return None
+
+def _pk_handle(environ, start_response, conn, path, method):
+    _pk_tables(conn)
+    now = int(time.time())
+    ip = environ.get("HTTP_X_FORWARDED_FOR", environ.get("REMOTE_ADDR", ""))[:64]
+    if path == "/api/pk/run/start" and method == "POST":
+        data = _read_json(environ)
+        user = _current_user(environ, conn)
+        if user:
+            name, guest = user["username"], 0
+        else:
+            name = re.sub(r"[^\w\u4e00-\u9fff -]", "", str(data.get("name", "")))[:24].strip() or "訪客"
+            guest = 1
+        recent = conn.execute(
+            "SELECT COUNT(*) c FROM pk_runs WHERE ip=? AND started_at>?",
+            (ip, now - 3600)).fetchone()["c"]
+        if recent >= 30:
+            return _json(start_response, "429 Too Many Requests", {"error": "rate limited"})
+        sid = secrets.token_hex(16)
+        seed = secrets.token_hex(16)
+        conn.execute(
+            "INSERT INTO pk_runs (sid,name,guest,seed,started_at,last_at,chain,ip)"
+            " VALUES (?,?,?,?,?,?,?,?)",
+            (sid, name, guest, seed, now, now, seed, ip))
+        conn.commit()
+        token = _pk_token(conn, {"sid": sid, "name": name, "guest": guest,
+                                  "seed": seed, "iat": now, "exp": now + 6 * 3600})
+        return _json(start_response, "200 OK",
+                     {"token": token, "seed": seed, "name": name, "guest": bool(guest)})
+    if path == "/api/pk/leaderboard" and method == "GET":
+        rows = conn.execute(
+            "SELECT name,guest,balls,best,fever FROM pk_scores"
+            " ORDER BY best DESC LIMIT 50").fetchall()
+        return _json(start_response, "200 OK", {"rows": [
+            {"name": r["name"], "guest": bool(r["guest"]), "balls": r["balls"],
+             "best": r["best"], "fever": r["fever"], "verified": True} for r in rows]})
+    if path in ("/api/pk/run/checkpoint", "/api/pk/run/finish") and method == "POST":
+        data = _read_json(environ)
+        payload = _pk_verify(conn, data.get("token", ""))
+        if not payload or payload.get("exp", 0) < now:
+            return _json(start_response, "401 Unauthorized", {"error": "bad token"})
+        run = conn.execute("SELECT * FROM pk_runs WHERE sid=?",
+                           (payload["sid"],)).fetchone()
+        if run is None or run["status"] != "open":
+            return _json(start_response, "409 Conflict", {"error": "run closed"})
+        def flag(reason):
+            conn.execute("UPDATE pk_runs SET status='flagged' WHERE sid=?", (run["sid"],))
+            conn.commit()
+            return _json(start_response, "422 Unprocessable Entity",
+                         {"error": "flagged", "reason": reason})
+        try:
+            seq = int(data["seq"]); shots = int(data["shots"]); score = int(data["score"])
+            balls = int(data["balls"]); jackpots = int(data["jackpots"]); fever = int(data["fever"])
+        except (KeyError, TypeError, ValueError):
+            return flag("bad fields")
+        digest = str(data.get("digest", ""))[:128]
+        chain = hashlib.sha256(
+            f"{run['chain']}|{seq}|{shots}|{score}|{digest}".encode()).hexdigest()
+        if seq != run["seq"] + 1:
+            return flag("seq")
+        if not hmac.compare_digest(chain, str(data.get("chain", ""))):
+            return flag("chain")
+        if min(shots, score, balls, jackpots, fever) < 0:
+            return flag("negative")
+        d_shots, d_score = shots - run["shots"], score - run["score"]
+        d_jack = jackpots - run["jackpots"]
+        if d_shots < 0 or d_score < 0 or d_jack < 0 or fever < run["fever"]:
+            return flag("not monotonic")
+        elapsed = now - run["started_at"]
+        if shots > elapsed * 5 + 30:  # 機台發射上限 4/秒
+            return flag("shot rate")
+        if d_score > d_shots * 90 + d_jack * 3000 + 500:
+            return flag("score delta")
+        if balls > 1000 + 1000 + 1000 + 70 + score + 500:
+            return flag("balls bound")
+        if jackpots > shots // 20 + 5 or fever > jackpots + 1:
+            return flag("jackpot bound")
+        finish = path.endswith("finish")
+        conn.execute(
+            "UPDATE pk_runs SET seq=?,shots=?,score=?,balls=?,jackpots=?,fever=?,"
+            "chain=?,last_at=?,status=? WHERE sid=?",
+            (seq, shots, score, balls, jackpots, fever, chain, now,
+             "finished" if finish else "open", run["sid"]))
+        conn.execute(
+            "INSERT INTO pk_scores (name,guest,balls,best,fever,updated_at)"
+            " VALUES (?,?,?,?,?,?) ON CONFLICT(name) DO UPDATE SET"
+            " balls=MAX(balls,excluded.balls), best=MAX(best,excluded.best),"
+            " fever=MAX(fever,excluded.fever), guest=excluded.guest,"
+            " updated_at=excluded.updated_at",
+            (run["name"], run["guest"], balls, score, fever, now))
+        conn.commit()
+        return _json(start_response, "200 OK", {"ok": True, "verified": True})
+    return None
+
 def handle(environ, start_response):
     """Return a WSGI response for /api/* paths, or None if not ours."""
     path = environ.get("PATH_INFO", "")
@@ -133,6 +278,10 @@ def handle(environ, start_response):
     method = environ.get("REQUEST_METHOD", "GET")
     conn = _db()
     try:
+        if path.startswith("/api/pk/"):
+            resp = _pk_handle(environ, start_response, conn, path, method)
+            if resp is not None:
+                return resp
         if path == "/api/register" and method == "POST":
             data = _read_json(environ)
             username = str(data.get("username", "")).strip()

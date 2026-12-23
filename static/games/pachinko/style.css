@@ -453,3 +453,16 @@
 .pk-gameover-stats small { display: block; color: #a9c6de; font-size: .72rem; margin-bottom: 4px; }
 .pk-gameover-stats b { color: #ffe74c; font-size: 1.25rem; }
 #pk-refill:disabled { opacity: .45; cursor: not-allowed; }
+
+/* 雙模式切換 + 魔王血條 + 選關 */
+.pk-mode-toggle { display: inline-flex; gap: 4px; }
+.pk-mode-toggle button { padding: 3px 8px; border-radius: 999px; opacity: .65; }
+.pk-mode-toggle button.active { opacity: 1; outline: 2px solid #ffd75e; font-weight: 700; }
+.pk-boss { padding: 4px 10px 6px; background: rgba(20,8,24,.55); border-radius: 10px; margin: 2px 6px; }
+.pk-boss-head { display: flex; justify-content: space-between; color: #ffd75e; font-size: 13px; }
+.pk-boss-track { height: 12px; background: rgba(255,255,255,.18); border-radius: 6px; overflow: hidden; }
+.pk-boss-track i { display: block; height: 100%; background: linear-gradient(90deg,#e53935,#ff7043); transition: width .25s; }
+.pk-boss small { color: #fff; opacity: .85; }
+.pk-stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 60vh; overflow: auto; }
+.pk-stage-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 10px; text-align: left; }
+.pk-stage-btn:disabled { opacity: .45; }

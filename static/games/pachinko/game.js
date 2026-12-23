@@ -89,6 +89,7 @@ const I18N = {
     lcdFx: "液晶背景動畫", lcdDance: "💃 角色跳舞", lcdVolcano: "🌋 火山爆發", lcdFireworks: "🎆 煙火", lcdAurora: "🌌 極光", lcdNone: "無",
     bgm: "背景音樂", bgmElectro: "🎹 輕快電子", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 爵士", bgmSpace: "🪐 太空氛圍", bgmOff: "關閉", bgmVol: "音樂音量", muteBgm: "背景音樂靜音", muteSfx: "音效靜音",
     refillBtn: "補充 +500（剩 {0} 次）", dailyTitle: "📋 每日任務（合計 +1000）", dailyShots: "發射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大當 {0}/{1}（+{2}）", dailyDone: "✓ 已領", dailyClaimed: "📋 每日任務完成 +{0} 顆！", gameOverTitle: "🎮 遊戲結束", gameOverScore: "本局最高分", gameOverJackpots: "大當次數", gameOverShots: "發射數", restart: "🔄 重來（1000 顆）",
+    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -126,6 +127,7 @@ const I18N = {
     lcdFx: "液晶背景アニメ", lcdDance: "💃 キャラダンス", lcdVolcano: "🌋 火山噴火", lcdFireworks: "🎆 花火", lcdAurora: "🌌 オーロラ", lcdNone: "なし",
     bgm: "BGM", bgmElectro: "🎹 軽快エレクトロ", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 ジャズ", bgmSpace: "🪐 宇宙アンビエント", bgmOff: "オフ", bgmVol: "音楽音量", muteBgm: "BGMミュート", muteSfx: "効果音ミュート",
     refillBtn: "補充 +500（残り{0}回）", dailyTitle: "📋 デイリー任務（合計+1000）", dailyShots: "発射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大当たり {0}/{1}（+{2}）", dailyDone: "✓ 受取済", dailyClaimed: "📋 デイリー任務達成 +{0}個！", gameOverTitle: "🎮 ゲームオーバー", gameOverScore: "今回の最高得点", gameOverJackpots: "大当たり回数", gameOverShots: "発射数", restart: "🔄 リスタート（1000個）",
+    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -163,6 +165,7 @@ const I18N = {
     lcdFx: "LCD background animation", lcdDance: "💃 Character dance", lcdVolcano: "🌋 Volcano", lcdFireworks: "🎆 Fireworks", lcdAurora: "🌌 Aurora", lcdNone: "None",
     bgm: "Background music", bgmElectro: "🎹 Upbeat Electro", bgmEnka: "🎤 Showa Enka", bgmJazz: "🎷 Jazz", bgmSpace: "🪐 Space Ambient", bgmOff: "Off", bgmVol: "Music volume", muteBgm: "Mute music", muteSfx: "Mute sound FX",
     refillBtn: "Refill +500 ({0} left)", dailyTitle: "📋 Daily tasks (+1000 total)", dailyShots: "Shots {0}/{1} (+{2})", dailyAwards: "Prizes {0}/{1} (+{2})", dailyJackpot: "Jackpots {0}/{1} (+{2})", dailyDone: "✓ Claimed", dailyClaimed: "📋 Daily task done +{0} balls!", gameOverTitle: "🎮 Game Over", gameOverScore: "Best score this run", gameOverJackpots: "Jackpots", gameOverShots: "Shots fired", restart: "🔄 Restart (1000 balls)",
+    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", serverRank: "Server-verified board", localRank: "Local board (unverified)",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -212,6 +215,19 @@ const UPGRADES = ["heso","pay","odds","pity","energy","gold","tulip","cd","magne
 const UP_MAX = 5;
 const LCDFXS = { dance: "lcdDance", volcano: "lcdVolcano", fireworks: "lcdFireworks", aurora: "lcdAurora", none: "lcdNone" };
 const BGM_TRACKS = { electro: "bgmElectro", enka: "bgmEnka", jazz: "bgmJazz", space: "bgmSpace", off: "bgmOff" };
+/* 闖關模式 10 關（設計見 CAMPAIGN-DESIGN.md）：魔王=現有角色變體+色調，場景=主題/佈局 */
+const CAMPAIGN = [
+  { name: "泡泡小卒・噗噗", char: "bubble", tint: "#4fc3f7", theme: "custom", layout: "classic", hp: 300, weak: "pocket", counter: "steal", counterN: 5, every: 25, reward: 300 },
+  { name: "招財見習・小判丸", char: "cat", tint: "#ffd700", theme: "showa", layout: "retro", hp: 500, weak: "tulip", counter: "steal", counterN: 10, every: 24, reward: 400 },
+  { name: "鐵皮守衛・嗶嗶兵", char: "robot", tint: "#b0bec5", theme: "cyber", layout: "fortress", hp: 800, weak: "heso", counter: "drain", counterN: 30, every: 23, reward: 500 },
+  { name: "沼澤暴龍・泥牙", char: "trex", tint: "#558b2f", theme: "custom", layout: "waterfall", hp: 1200, weak: "pocket", counter: "seal", counterN: 6, every: 22, reward: 650 },
+  { name: "熔岩火龍・燼翼", char: "dragon", tint: "#ff5722", theme: "cyber", layout: "storm", hp: 1800, weak: "tulip", counter: "steal", counterN: 20, every: 21, reward: 800 },
+  { name: "幻影招財・夜小判", char: "cat", tint: "#ab47bc", theme: "cosmic", layout: "biglcd", hp: 2600, weak: "heso", counter: "shield", counterN: 5, every: 20, reward: 1000 },
+  { name: "要塞機甲・鐵壁號", char: "robot", tint: "#42a5f5", theme: "cyber", layout: "fortress", hp: 3600, weak: "attacker", counter: "seal", counterN: 8, every: 19, reward: 1250 },
+  { name: "深海泡泡王・渦潮", char: "bubble", tint: "#1565c0", theme: "custom", layout: "ocean", hp: 5000, weak: "tulip", counter: "drain", counterN: 50, every: 18, reward: 1500 },
+  { name: "隕星暴龍・星骸", char: "trex", tint: "#7e57c2", theme: "cosmic", layout: "storm", hp: 7000, weak: "heso", counter: "enrage", counterN: 0, every: 16, reward: 2000 },
+  { name: "終焉火龍・燼皇", char: "dragon", tint: "#212121", theme: "cosmic", layout: "hane", hp: 10000, weak: "rotate", counter: "rotate", counterN: 0, every: 14, reward: 3000 },
+];
 const HOLD_COLORS = { white: "#f5f7fa", blue: "#29b6f6", green: "#66bb6a", red: "#ef5350", gold: "#ffd700" };
 
 export default {
@@ -226,6 +242,10 @@ export default {
         <span class="pk-stat">${t("best")} <b id="pk-best">0</b></span>
         <span class="pk-stat" id="pk-fever-state">${t("modeNormal")}</span>
         <span class="pk-stat pk-pity" id="pk-pity"></span>
+        <span class="pk-mode-toggle">
+          <button id="pk-mode-infinite">${t("modeInfinite")}</button>
+          <button id="pk-mode-campaign">${t("modeCampaign")}</button>
+        </span>
         <span class="pk-actions">
           <button id="pk-rank-btn">${t("rank")}</button>
           <button id="pk-refill">${t("refill")}</button>
@@ -233,6 +253,11 @@ export default {
         </span>
       </div>
 
+          <div class="pk-boss" id="pk-boss" hidden>
+          <div class="pk-boss-head"><b id="pk-boss-name"></b><span id="pk-boss-weak"></span></div>
+          <div class="pk-boss-track"><i id="pk-boss-hp"></i></div>
+          <small id="pk-boss-hp-num"></small>
+        </div>
           <div class="pk-stage">
           <canvas id="pk-canvas" width="480" height="720"></canvas>
           <div class="pk-banner" id="pk-banner" hidden>FEVER!</div>
@@ -372,6 +397,13 @@ export default {
         </div>
       </div>
 
+      <div class="pk-modal" id="pk-stage-modal" hidden>
+        <div class="pk-box pk-stage-box">
+          <button class="pk-close" id="pk-stage-close">✕</button>
+          <h3>${t("stageTitle")}</h3>
+          <div class="pk-stage-grid" id="pk-stage-grid"></div>
+        </div>
+      </div>
       <div class="pk-modal" id="pk-rank" hidden>
         <div class="pk-box pk-rank-box">
           <button class="pk-close" id="pk-rank-close">✕</button>
@@ -423,6 +455,11 @@ export default {
       if (!m.character) m.character = "trex";
       if (m.charStyle !== "2d" && m.charStyle !== "3d") m.charStyle = "3d";
       if (!["3d", "2d", "classic"].includes(m.bgStyle)) m.bgStyle = "classic";
+      if (m.playMode !== "campaign") m.playMode = "infinite";
+      if (!m.campaign || typeof m.campaign !== "object") m.campaign = {};
+      m.campaign.unlocked = Math.max(1, Math.min(10, m.campaign.unlocked | 0 || 1));
+      if (!Array.isArray(m.campaign.cleared)) m.campaign.cleared = [];
+      m.campaign.stage = Math.max(1, Math.min(10, m.campaign.stage | 0 || 1));
       if (!m.runUpgrades || typeof m.runUpgrades !== "object") m.runUpgrades = {};
       for (const k of Object.keys(m.runUpgrades)) if (!UPGRADES.includes(k)) delete m.runUpgrades[k];
       m.runShots = Math.max(0, m.runShots | 0);
@@ -486,6 +523,7 @@ export default {
       $("pk-go-jackpots").textContent = me.runStats.jackpots;
       $("pk-go-shots").textContent = me.runStats.shots;
       $("pk-gameover").hidden = false;
+      acCheckpoint(true);
       saveMe();
     }
     function guestSave() {
@@ -493,7 +531,7 @@ export default {
         balls: me.balls, best: me.best, feverMax: me.feverMax,
         refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats,
         pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
-        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
+        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, playMode: me.playMode, campaign: me.campaign, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
     }
     function guestLoad() {
       try { return JSON.parse(localStorage.getItem(GUEST_KEY)) || {}; } catch (e) { return {}; }
@@ -504,7 +542,7 @@ export default {
       if (me.guest) { guestSave(); return; }
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
-        dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d", bgStyle: me.bgStyle || "classic",
+        dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d", bgStyle: me.bgStyle || "classic", playMode: me.playMode, campaign: me.campaign,
         difficulty: me.difficulty || "normal", refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats, pity: me.pity | 0, energy: me.energy | 0,
         lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic", shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades || {}, runShots: me.runShots | 0, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx };
       DB.save(db);
@@ -550,7 +588,7 @@ export default {
       const u = db.users[name];
       me = normalizeMe({ name, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, playMode: u.playMode, campaign: u.campaign, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
       sessionScore = 0;
@@ -562,7 +600,7 @@ export default {
       try { const v = localStorage.getItem(GUEST_DIFF_KEY); if (DIFFICULTIES[v]) diff = v; } catch (e) { /* ignore */ }
       if (DIFFICULTIES[saved.difficulty]) diff = saved.difficulty;
       me = normalizeMe({ name: t("guest"), guest: true, balls: saved.balls ?? START_BALLS, best: saved.best | 0, feverMax: saved.feverMax | 0,
-        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle, bgStyle: saved.bgStyle,
+        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle, bgStyle: saved.bgStyle, playMode: saved.playMode, campaign: saved.campaign,
         pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
         signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, daily: saved.daily, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
       applyMe();
@@ -573,14 +611,14 @@ export default {
       const data = Object.fromEntries(new FormData(e.target).entries());
       try {
         await login(String(data.username).trim(), String(data.password));
-        $("pk-auth").hidden = true;
+        $("pk-auth").hidden = true; acStartRun();
         setLayout(me.layout); checkSignin();
         $("pk-auth-error").textContent = "";
       } catch (err) {
         $("pk-auth-error").textContent = err.message;
       }
     });
-    $("pk-guest").addEventListener("click", () => { guest(); $("pk-auth").hidden = true; setLayout(me.layout); checkSignin(); });
+    $("pk-guest").addEventListener("click", () => { guest(); $("pk-auth").hidden = true; acStartRun(); setLayout(me.layout); checkSignin(); });
     $("pk-account-btn").addEventListener("click", () => {
       saveMe();
       try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
@@ -599,7 +637,7 @@ export default {
       sessionScore = 0; gameOverShown = false;
       mode = "normal"; chain = 0; spin = null; holds.length = 0; balls = [];
       $("pk-gameover").hidden = true;
-      setModeLabel(); saveMe(); applyMe();
+      setModeLabel(); saveMe(); applyMe(); acStartRun();
     });
 
     // 還原上次登入
@@ -608,7 +646,7 @@ export default {
       const u = db.users[lastUser];
       me = normalizeMe({ name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, playMode: u.playMode, campaign: u.campaign, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       applyMe();
     } else {
@@ -620,6 +658,8 @@ export default {
     let rankTab = "balls";
     function rankRows() {
       const rows = BOTS.map((b, i) => ({ ...b, name: T.botNames[i] || b.name, bot: true }));
+      if (serverRankRows) for (const r of serverRankRows)
+        rows.push({ name: r.name, balls: r.balls, best: r.best, fever: r.fever, bot: false, verified: true });
       for (const [name, u] of Object.entries(db.users)) {
         rows.push({ name, balls: u.balls, best: u.best, fever: u.feverMax, bot: false });
       }
@@ -635,14 +675,14 @@ export default {
       $("pk-rank-list").innerHTML = rows.slice(0, 10).map((r, i) =>
         `<li class="${r.name === myName ? "me" : ""}">
            <span class="pk-rank-no">${medals[i] || i + 1}</span>
-           <span class="pk-rank-name">${r.name}${r.bot ? ' <em>Bot</em>' : ""}</span>
+           <span class="pk-rank-name">${r.name}${r.bot ? ' <em>Bot</em>' : r.verified ? ' <em>' + t("verified") + '</em>' : ""}</span>
            <b>${r[rankTab]}</b>
          </li>`).join("");
       const myIdx = rows.findIndex((r) => r.name === myName);
       $("pk-my-rank").textContent = myIdx >= 0
         ? t("myRank", myIdx + 1, rows[myIdx][rankTab]) : "";
     }
-    $("pk-rank-btn").addEventListener("click", () => { renderRank(); $("pk-rank").hidden = false; });
+    $("pk-rank-btn").addEventListener("click", () => { renderRank(); fetchServerRank(); $("pk-rank").hidden = false; });
     $("pk-rank-close").addEventListener("click", () => { $("pk-rank").hidden = true; });
     root.querySelectorAll(".pk-tabs button").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -1095,7 +1135,176 @@ export default {
     let lcdFace = "🫧";
     let awardStreak = 0, lastAwardAt = 0, burnUntil = 0; // 連續入賞燃燒
     const isBurning = () => mode === "fever" || mode === "rush" || performance.now() < burnUntil;
+    /* ---------- 雙模式：無限 / 闖關（設計見 CAMPAIGN-DESIGN.md） ---------- */
+    let boss = null; // {stage, def, hp, maxHp, sealedUntil, shieldUntil, nextCounter, enraged, weakIdx}
+    let savedPrefs = null; // 進闖關前的無限模式偏好，離開時恢復
+    const weakOf = () => !boss ? null
+      : boss.def.weak === "rotate" ? ["pocket", "tulip", "heso", "attacker"][boss.weakIdx % 4]
+      : boss.def.weak;
+    const weakLabel = (k) => t({ pocket: "weakPocket", tulip: "weakTulip", heso: "weakHeso", attacker: "weakAttacker" }[k] || "weakPocket");
+    function syncBossUI() {
+      const el = $("pk-boss"); if (!el) return;
+      el.hidden = !boss;
+      $("pk-mode-infinite").classList.toggle("active", !boss);
+      $("pk-mode-campaign").classList.toggle("active", !!boss);
+      if (!boss) return;
+      $("pk-boss-name").textContent = `⚔️ ${t("stageN", boss.stage)} ${boss.def.name}`;
+      $("pk-boss-weak").textContent = t("weak", weakLabel(weakOf()));
+      $("pk-boss-hp").style.width = Math.max(0, boss.hp / boss.maxHp * 100) + "%";
+      $("pk-boss-hp-num").textContent = `${t("bossHp")} ${Math.max(0, Math.ceil(boss.hp))} / ${boss.maxHp}`;
+    }
+    function bossDamage(amount, kind) {
+      if (!boss || amount <= 0) return;
+      const now = performance.now();
+      if (now < boss.shieldUntil && kind !== "jackpot") { flash(t("bossShield")); return; }
+      let dmg = amount;
+      if (kind === weakOf()) dmg *= 3;
+      boss.hp -= dmg;
+      floaters.push({ x: W / 2, y: 150, text: "-" + Math.round(dmg), life: 1 });
+      shake = Math.max(shake, 5); lightFlash = Math.max(lightFlash, 0.7);
+      if (boss.hp <= 0) {
+        const def = boss.def, stage = boss.stage;
+        const first = !me.campaign.cleared.includes(stage);
+        if (first) me.campaign.cleared.push(stage);
+        me.campaign.unlocked = Math.max(me.campaign.unlocked, Math.min(10, stage + 1));
+        const reward = first ? def.reward : Math.round(def.reward / 2);
+        me.balls += reward;
+        flash(t("bossDown", def.name, reward), "win");
+        boss = null; saveMe(); applyMe(); syncBossUI();
+        if (stage < 10) setTimeout(() => { if (me && me.playMode === "campaign") startStage(stage + 1); }, 1600);
+        return;
+      }
+      syncBossUI();
+    }
+    function bossCounterTick(dt) {
+      if (!boss || !me) return;
+      boss.nextCounter -= dt;
+      if (boss.def.weak === "rotate") {
+        boss.weakT = (boss.weakT || 0) + dt;
+        if (boss.weakT > 20) { boss.weakT = 0; boss.weakIdx++; syncBossUI(); }
+      }
+      if (boss.nextCounter > 0) return;
+      const def = boss.def;
+      boss.nextCounter = def.every * (boss.enraged ? 0.55 : 1);
+      let kind = def.counter;
+      if (kind === "rotate") kind = ["steal", "seal", "drain", "shield"][boss.weakIdx % 4];
+      const now = performance.now();
+      if (kind === "steal") {
+        const n = Math.min(me.balls, def.counterN || 15);
+        me.balls -= n; flash(t("bossSteal", n));
+      } else if (kind === "seal") {
+        boss.sealedUntil = now + (def.counterN || 6) * 1000; flash(t("bossSeal"));
+      } else if (kind === "drain") {
+        me.energy = Math.max(0, (me.energy | 0) - (def.counterN || 30));
+        flash(t("bossDrain")); updateSkillUI();
+      } else if (kind === "shield") {
+        boss.shieldUntil = now + (def.counterN || 5) * 1000; flash(t("bossShield"));
+      } else if (kind === "enrage") {
+        boss.enraged = true; flash(t("bossEnrage"));
+      }
+      shake = Math.max(shake, 8); saveMe(); applyMe();
+    }
+    function startStage(stage) {
+      if (!me) return;
+      stage = Math.max(1, Math.min(10, stage));
+      const def = CAMPAIGN[stage - 1];
+      if (!savedPrefs) savedPrefs = { character: me.character, theme: me.theme, layout: me.layout };
+      me.playMode = "campaign"; me.campaign.stage = stage;
+      me.character = def.char; me.theme = def.theme;
+      boss = { stage, def, hp: def.hp, maxHp: def.hp, sealedUntil: 0, shieldUntil: 0,
+               nextCounter: def.every, enraged: false, weakIdx: 0, weakT: 0 };
+      setLayout(def.layout); applyMe(); saveMe(); syncBossUI();
+      flash(`⚔️ ${t("stageN", stage)} ${def.name}`);
+    }
+    function exitCampaign() {
+      boss = null;
+      if (me) {
+        me.playMode = "infinite";
+        if (savedPrefs) { me.character = savedPrefs.character; me.theme = savedPrefs.theme; setLayout(savedPrefs.layout); }
+        saveMe(); applyMe();
+      }
+      savedPrefs = null; syncBossUI();
+      acStartRun();
+    }
+    function renderStages() {
+      if (!me) return;
+      $("pk-stage-grid").innerHTML = CAMPAIGN.map((def, i) => {
+        const stage = i + 1, locked = stage > me.campaign.unlocked;
+        const cleared = me.campaign.cleared.includes(stage);
+        return `<button class="pk-stage-btn" data-stage="${stage}" ${locked ? "disabled" : ""}>
+          <b>${t("stageN", stage)}</b><span>${locked ? t("locked") : def.name}</span>
+          <small>${locked ? "" : "HP " + def.hp + (cleared ? " · " + t("cleared") : "")}</small></button>`;
+      }).join("");
+      root.querySelectorAll(".pk-stage-btn").forEach((btn) =>
+        btn.addEventListener("click", () => {
+          $("pk-stage-modal").hidden = true;
+          startStage(+btn.dataset.stage);
+        }));
+    }
+    $("pk-mode-infinite").addEventListener("click", () => { if (boss || (me && me.playMode === "campaign")) exitCampaign(); });
+    $("pk-mode-campaign").addEventListener("click", () => { renderStages(); $("pk-stage-modal").hidden = false; });
+    $("pk-stage-close").addEventListener("click", () => { $("pk-stage-modal").hidden = true; });
+
+    /* ---------- 無限模式防刷分客戶端（設計見 ANTI-CHEAT.md） ----------
+       伺服器簽章 run token + 定期 checkpoint + hash 鏈；失敗靜默降級本機榜。 */
+    let acRun = null; // {token, chain, seq, baseShots, baseScore, baseJackpots, digest, timer}
+    const acHash = async (str) => {
+      const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+      return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+    };
+    function acDigestInput(s) { // 輸入摘要滾動 hash（力道/速度/技能等事件）
+      if (!acRun) return;
+      let h = acRun.digestN || 0;
+      for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+      acRun.digestN = h;
+    }
+    async function acStartRun() {
+      if (!me || me.playMode === "campaign" || !window.crypto || !crypto.subtle) return;
+      try {
+        const r = await fetch("/api/pk/run/start", { method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ name: me.guest ? t("guest") : me.name }) });
+        if (!r.ok) return;
+        const data = await r.json();
+        if (acRun && acRun.timer) clearInterval(acRun.timer);
+        acRun = { token: data.token, chain: data.seed, seq: 0, digestN: 0,
+          baseShots: me.runStats.shots, baseScore: me.runStats.score,
+          baseJackpots: me.runStats.jackpots, timer: null };
+        acRun.timer = setInterval(() => acCheckpoint(false), 15000);
+      } catch (e) { /* 離線：本機榜後備 */ }
+    }
+    async function acCheckpoint(finish) {
+      if (!acRun || !me) return;
+      const seq = acRun.seq + 1;
+      const shots = me.runStats.shots - acRun.baseShots;
+      const score = me.runStats.score - acRun.baseScore;
+      const digest = String(acRun.digestN >>> 0);
+      const chain = await acHash(`${acRun.chain}|${seq}|${shots}|${score}|${digest}`);
+      try {
+        const r = await fetch(finish ? "/api/pk/run/finish" : "/api/pk/run/checkpoint", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ token: acRun.token, seq, shots, score,
+            balls: me.balls, jackpots: me.runStats.jackpots - acRun.baseJackpots,
+            fever: me.feverMax | 0, digest, chain }) });
+        if (r.ok) { acRun.seq = seq; acRun.chain = chain; }
+        else if (r.status === 422 || r.status === 409) { // 被標記/已結束：停止上報
+          clearInterval(acRun.timer); acRun = null;
+        }
+      } catch (e) { /* 網路失敗下次再試（seq 未推進，鏈保持連續） */ }
+      if (finish && acRun) { clearInterval(acRun.timer); acRun = null; }
+    }
+    let serverRankRows = null;
+    async function fetchServerRank() {
+      try {
+        const r = await fetch("/api/pk/leaderboard");
+        if (!r.ok) return;
+        const data = await r.json();
+        if (Array.isArray(data.rows)) { serverRankRows = data.rows; renderRank(); }
+      } catch (e) { /* 本機榜後備 */ }
+    }
     setLayout((me && me.layout) || "classic");
+    if (me && me.playMode === "campaign") startStage(me.campaign.stage);
+    else { syncBossUI(); acStartRun(); }
     if ($("pk-auth").hidden) setTimeout(checkSignin, 600);
     function updateLayoutDesc() {
       const el = $("pk-layout-desc");
@@ -1333,6 +1542,7 @@ export default {
         trail: [], slowTime: 0, done: false, gold: mode === "normal" && Math.random() < 0.01 + 0.007 * upLv("gold"),
       });
       if (balls[balls.length - 1].gold) flash(t("goldBall"));
+      acDigestInput("f" + Math.round(effPower * 100) + ":" + Math.round(fireRate * 10));
       sfx.launch();
       lastFire = performance.now();
     }
@@ -1357,7 +1567,10 @@ export default {
         b.vy = 26;
       }
     }
-    function award(n, label, fx, fy, mult = 1) {
+    function award(n, label, fx, fy, mult = 1, kind = "pocket") {
+      if (boss && performance.now() < boss.sealedUntil && (kind === "pocket" || kind === "tulip")) {
+        flash(t("sealed")); return 0;
+      }
       n = Math.max(1, Math.round(n * diff().pay * (1 + 0.08 * upLv("pay")) * mult * (skillOn.double > 0 ? 2 : 1))); // 難度倍率 x 金珠x3 x 雙倍技能
       gainEnergy(1);
       const nowMs = performance.now();
@@ -1376,6 +1589,7 @@ export default {
         pocketFlashes.push({ x: fx, y: fy + 10, life: 1 });
       }
       if (label) flash(`${label} +${n}`);
+      bossDamage(n * ({ pocket: 1, tulip: 2, heso: 3, attacker: 4, v: 8 }[kind] || 1), kind);
       return n;
     }
 
@@ -1426,7 +1640,7 @@ export default {
       }
     }
     function onHeso(mult = 1) {
-      award(2, null, HESO.x, HESO.y - 8, mult);
+      award(2, null, HESO.x, HESO.y - 8, mult, "heso");
       const result = drawLottery();
       const dispC = dispHoldColor(result.holdColor);
       if (["green", "red", "gold"].includes(dispC)) { // 先読み告知（依演出カスタム）
@@ -1464,6 +1678,7 @@ export default {
             rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(),
             color: ["#ffd700","#ff4081","#00e5ff","#76ff03","#ff9100"][i % 5] });
         }
+        bossDamage(120 + (boss ? boss.stage * 60 : 0), "jackpot");
         lcdFace = "🎉"; lcdMsg = t("jackpotMsg", digit);
         flash(t("jackpotFlash", digit));
         saveMe(); applyMe();
@@ -1598,7 +1813,7 @@ export default {
           }
           if (Math.abs(b.x - W / 2) < 24 && b.y > 548 && b.y < 580) {
             b.done = true; b.y = H + 40;
-            award(60, t("vWin"), W / 2, 540, b.gold ? 3 : 1);
+            award(60, t("vWin"), W / 2, 540, b.gold ? 3 : 1, "v");
             if (mode === "normal") { // V 入賞即大當 Fever
               me.runStats.jackpots++; dailyAdd("jackpots"); saveMe();
               mode = "fever"; feverRounds = feverTotalRounds = 3;
@@ -1614,7 +1829,7 @@ export default {
           } else if (mode === "fever" && Math.abs(b.x - ATTACKER.x) < ATTACKER.w * (1 + 0.08 * upLv("attacker")) / 2 &&
                      b.y > ATTACKER.y - 8 && b.y < ATTACKER.y + 30) {
             b.done = true; b.y = H + 40;
-            feverTotal += award(8, null, ATTACKER.x, ATTACKER.y - 10, b.gold ? 3 : 1);
+            feverTotal += award(8, null, ATTACKER.x, ATTACKER.y - 10, b.gold ? 3 : 1, "attacker");
             if (++feverRoundBalls >= 10) {
               feverRoundBalls = 0; feverRoundT = 0;
               if (--feverRounds <= 0) endFever();
@@ -1628,13 +1843,13 @@ export default {
                       : tulipOpen ? diff().tulipW[1] : diff().tulipW[0];
               if (Math.abs(b.x - tu.x) < w / 2 && b.y > tu.y && b.y < tu.y + 24) {
                 b.done = true; b.y = H + 40;
-                if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16, b.gold ? 3 : 1); onHeso(); }
-                else award(2, t("tulip"), tu.x, tu.y - 16, b.gold ? 3 : 1);
+                if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16, b.gold ? 3 : 1, "tulip"); onHeso(); }
+                else award(2, t("tulip"), tu.x, tu.y - 16, b.gold ? 3 : 1, "tulip");
               }
             }
             for (const p of generalPockets) {
               if (!b.done && Math.abs(b.x - p.x) < p.w * diff().pocketScale / 2 && b.y > p.y && b.y < p.y + 24) {
-                b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8, b.gold ? 3 : 1);
+                b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8, b.gold ? 3 : 1, "pocket");
               }
             }
           }
@@ -1970,8 +2185,8 @@ export default {
       }
       const panel = g.createRadialGradient(W/2, 300, 40, W/2, 380, 540);
       if (bgStyle === "3d") { // 半透明壓暗，3D 場景透出但釘/球仍可讀
-        panel.addColorStop(0, "rgba(10,14,34,.34)"); panel.addColorStop(0.5, "rgba(6,8,24,.42)");
-        panel.addColorStop(1, "rgba(2,3,10,.62)");
+        panel.addColorStop(0, "rgba(16,22,48,.10)"); panel.addColorStop(0.5, "rgba(10,14,36,.16)");
+        panel.addColorStop(1, "rgba(4,6,18,.30)");
         g.save(); shapePath(g); g.clip();
         g.fillStyle = panel; g.fillRect(14, 76, W - 28, H - 110); g.restore();
       } else if (bgStyle === "2d" && bgImgs[me.theme] && bgImgs[me.theme].complete && bgImgs[me.theme].naturalWidth) {
@@ -1984,12 +2199,26 @@ export default {
         const dy = 76 + (H - 110) / 2 - dh / 2 + Math.cos(now / (6800 / drift)) * 17;
         g.save(); shapePath(g); g.clip();
         g.drawImage(img, dx, dy, dw, dh);
-        g.fillStyle = feverNow ? `hsla(${(now / 14) % 360} 90% 55% / .16)` : "rgba(4,6,16,.30)";
+        g.fillStyle = feverNow ? `hsla(${(now / 14) % 360} 90% 55% / .10)` : "rgba(4,6,16,.12)";
         g.fillRect(14, 76, W - 28, H - 110); // 壓暗保釘/球可讀性
         g.restore();
       } else {
-        panel.addColorStop(0, theme.bg[1]); panel.addColorStop(0.5, theme.bg[0]); panel.addColorStop(1, "#04060e");
-        g.fillStyle = panel; g.fillRect(14, 76, W - 28, H - 110);
+        const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16);
+          return `rgba(${n >> 16 & 255},${n >> 8 & 255},${n & 255},${a})`; };
+        panel.addColorStop(0, hexA(theme.bg[1], .62)); panel.addColorStop(0.5, hexA(theme.bg[0], .72));
+        panel.addColorStop(1, "rgba(10,14,30,.82)");
+        g.save(); shapePath(g); g.clip();
+        g.fillStyle = panel; g.fillRect(14, 76, W - 28, H - 110); g.restore();
+      }
+      if (boss) { // 魔王色調罩：場景辨識 + 護盾/封印狀態提示
+        g.save(); shapePath(g); g.clip();
+        g.globalAlpha = 0.14; g.fillStyle = boss.def.tint;
+        g.fillRect(14, 76, W - 28, H - 110); g.globalAlpha = 1;
+        if (performance.now() < boss.shieldUntil) {
+          g.strokeStyle = "rgba(120,220,255,.8)"; g.lineWidth = 5;
+          g.beginPath(); g.arc(W / 2, 250, 150, 0, Math.PI * 2); g.stroke();
+        }
+        g.restore();
       }
       g.save();
       shapePath(g); g.clip(); // 盤面外形遮罩（墓碑/正圓/切角/尖頂）
@@ -2055,14 +2284,14 @@ export default {
       g.fillStyle = sweep; g.fillRect(-160, -160, W + 320, H + 320);
       g.restore();
       const vig = g.createRadialGradient(W/2, 380, 240, W/2, 380, 560);
-      vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,.5)");
+      vig.addColorStop(0, "rgba(0,0,0,0)"); vig.addColorStop(1, "rgba(0,0,0,.20)");
       g.fillStyle = vig; g.fillRect(14, 76, W - 28, H - 110);
       g.restore();
       // 立體金屬外框
       const metal = g.createLinearGradient(0, 0, W, H);
       metal.addColorStop(0, "#8d99ae"); metal.addColorStop(0.25, "#e8edf2");
       metal.addColorStop(0.5, "#5c677d"); metal.addColorStop(0.75, "#dbe2ea"); metal.addColorStop(1, "#7d8597");
-      g.fillStyle = "rgba(2,4,10,.62)"; // 外形外側壓暗，凸顯盤面形狀
+      g.fillStyle = "rgba(2,4,10,.30)"; // 外形外側輕壓暗（提亮：背景透出）
       g.beginPath(); g.rect(0, 40, W, H - 40); shapePath(g); g.fill("evenodd");
       g.strokeStyle = metal; g.lineWidth = 13;
       g.shadowColor = "rgba(0,0,0,.65)"; g.shadowBlur = 18;
@@ -2227,6 +2456,8 @@ export default {
         pg.addColorStop(0, "#ffffff"); pg.addColorStop(0.45, theme.pin); pg.addColorStop(1, "#3d4756");
         cg.fillStyle = pg;
         cg.beginPath(); cg.arc(8, 8, 4.2, 0, Math.PI * 2); cg.fill();
+        cg.strokeStyle = "rgba(255,255,255,.85)"; cg.lineWidth = 1.1;
+        cg.beginPath(); cg.arc(8, 8, 4.2, 0, Math.PI * 2); cg.stroke();
         cg.fillStyle = "rgba(255,255,255,.95)";
         cg.beginPath(); cg.arc(6.4, 6.2, 1.3, 0, Math.PI * 2); cg.fill();
         draw._pinSprite = c; draw._pinColor = theme.pin;
@@ -2411,7 +2642,11 @@ export default {
         bg.addColorStop(0, "#ffffff"); bg.addColorStop(0.35, b.gold ? "#ffe082" : theme.ball);
         bg.addColorStop(0.75, b.gold ? "#ffb300" : "#9fb2c8"); bg.addColorStop(1, b.gold ? "#8a5a00" : "#46536a");
         g.fillStyle = bg;
+        g.shadowColor = "rgba(255,255,255,.75)"; g.shadowBlur = 6;
         g.beginPath(); g.arc(b.x, b.y, BALL_R, 0, Math.PI * 2); g.fill();
+        g.shadowBlur = 0;
+        g.strokeStyle = "rgba(10,16,32,.85)"; g.lineWidth = 1.4;
+        g.beginPath(); g.arc(b.x, b.y, BALL_R - 0.6, 0, Math.PI * 2); g.stroke();
         g.fillStyle = "rgba(255,255,255,.95)";
         g.beginPath(); g.arc(b.x - 2.2, b.y - 2.6, 1.7, 0, Math.PI * 2); g.fill();
       }
@@ -5567,11 +5802,12 @@ export default {
       last = now;
       const effRate = mode === "fever" ? Math.max(fireRate, 1.6) : fireRate; // Fever 期間不停發射
       maybeOpenUpgrade();
-      const firing = effRate > 0.01 && !upgradeOpen && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden && $("pk-gameover").hidden;
+      const firing = effRate > 0.01 && !upgradeOpen && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden && $("pk-gameover").hidden && $("pk-stage-modal").hidden;
       if (firing && now - lastFire > 1000 / effRate) fire(); // 全自動，速度由左滾輪控制
       for (const k in skillCd) if (skillCd[k] > 0) skillCd[k] = Math.max(0, skillCd[k] - dt);
       for (const k in skillOn) if (skillOn[k] > 0) skillOn[k] = Math.max(0, skillOn[k] - dt);
-      step(skillOn.slow > 0 ? dt * 0.35 : dt); // 時間減速：物理+轉輪慢動作
+      step(skillOn.slow > 0 ? dt * 0.35 : dt);
+      bossCounterTick(dt); // 時間減速：物理+轉輪慢動作
       syncChanceBtn();
       if ((loopBody._ui = (loopBody._ui || 0) + dt) > 0.2) { loopBody._ui = 0; updateSkillUI(); checkGameOver(); }
       lightFlash = Math.max(0, lightFlash - dt * 2.6);
