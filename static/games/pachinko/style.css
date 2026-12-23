@@ -466,3 +466,20 @@
 .pk-stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 60vh; overflow: auto; }
 .pk-stage-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 10px; text-align: left; }
 .pk-stage-btn:disabled { opacity: .45; }
+
+/* 闖關模式手機一屏修正：模式切換列 + 魔王血條新增高度，
+   壓縮血條並把高度從機台公式扣回，避免雙滾輪/設定鈕被推到首屏外 */
+@media (max-width: 640px) {
+  .pk-mode-toggle { flex: 1 1 auto; }
+  .pk-mode-toggle button { flex: 1; padding: 2px 4px; font-size: .64rem; white-space: nowrap; }
+  .pk-boss { padding: 3px 8px; margin: 2px 4px; display: flex; align-items: center; gap: 6px; }
+  .pk-boss-head { font-size: 11px; flex: none; gap: 6px; }
+  .pk-boss-track { height: 8px; flex: 1; }
+  .pk-boss small { font-size: 10px; flex: none; }
+  /* 無限模式：HUD 多模式列約 +25px，扣除 340→365 */
+  .pk-machine { width: min(98vw, calc((100dvh - 365px) * 0.6667 + 16px)); }
+  /* 闖關模式：再加單列血條約 +30px，扣除 365→395 */
+  .pk-machine:has(.pk-boss:not([hidden])) {
+    width: min(98vw, calc((100dvh - 395px) * 0.6667 + 16px));
+  }
+}
