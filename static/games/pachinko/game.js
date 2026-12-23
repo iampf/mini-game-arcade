@@ -59,17 +59,17 @@ const I18N = {
     speedTitle: "拖曳旋轉或滾輪調整發射速度", powerTitle: "拖曳旋轉或滾輪調整力道",
     dialHint: "全自動發射（右側出珠）・速度轉到 0 暫停・通常力道瞄準啟動口，Fever 轉滿全力走左通道",
     loginTitle: "🎰 柏青哥登入", username: "帳號名稱", password: "密碼",
-    loginBtn: "登入 / 註冊", authHint: "新帳號自動註冊並送 100 顆鋼珠；存檔保存在這台裝置。",
+    loginBtn: "登入 / 註冊", authHint: "新帳號自動註冊並送 1000 顆鋼珠；存檔保存在這台裝置。",
     guestBtn: "先以訪客玩", rankTitle: "🏆 排行榜", tabBalls: "目前鋼珠數",
     tabBest: "歷史最高分", tabFever: "最大連莊數", reset: "清除示範資料 / 重置本機榜單",
     themeCyber: "賽博龐克霓虹", themeShowa: "經典日式昭和", themeCosmic: "宇宙星空", themeCustom: "自訂上傳",
     charTrex: "🦖 咆哮暴龍", charDragon: "🐉 火龍", charCat: "🐱 招財貓", charRobot: "🤖 機器人", charBubble: "🫧 泡泡",
-    wrongPassword: "密碼不正確", stillBalls: "還有鋼珠，先打完再補", relief: "救濟金 +100 顆",
+    wrongPassword: "密碼不正確", stillBalls: "還有鋼珠，先打完再補", relief: "補充 +500 顆",
     guestYou: "訪客（你）", myRank: "你的目前排名：第 {0} 名（{1}）",
     confirmReset: "確定清除本機所有帳號存檔與榜單？",
     lcdAim: "通常發射瞄準啟動口！", modeNormal: "通常時・通常發射",
     modeFever: "大當中・全力！ {0}R", modeRush: "RUSH 剩 {0} 次・全力", modeJitan: "時短 剩 {0} 次・全力",
-    noBalls: "沒鋼珠了，按補充鋼珠", reach: "聽牌了！", drawing: "抽選中…",
+    noBalls: "沒鋼珠了，按補充鋼珠（+500）", reach: "聽牌了！", drawing: "抽選中…",
     jackpotMsg: "大獎！{0}{0}{0} 自動全力發射中", jackpotFlash: "🎉 大當 {0}{0}{0}！自動全力發射中",
     keepFull: "繼續全力發射！", backNormal: "回到通常時…通常發射",
     backNormalFlash: "回到通常時，力道調回通常",
@@ -80,14 +80,15 @@ const I18N = {
     boardTitle: "柏青哥 PACHINKO", feverFull: "◀ Fever 全力", normalShot: "通常發射 ▶",
     hold: "保留", heso: "啟動口", attacker: "大入賞口", out: "回收口", feverMode: "大獎模式",
     full: "全力", normal: "通常", paused: "暫停", perSec: "{0} 顆/秒",
-    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "連打滿有機會翻盤", chanceWin: "機會翻盤成功！", chanceSuccess: "🔥 連打成功！期待度UP", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打未滿…失敗", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +20",
+    pity: "保底 {0}/{1}", layout: "盤面佈局", layoutClassic: "🏛️ 經典", layoutWaterfall: "🌊 瀑布", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "已切換為{0}盤面", signinTitle: "📅 7 日簽到", signinDay: "第 {0} 天", signinClaim: "領取 +{0} 顆", signinDone: "簽到獎勵 +{0} 顆！", signinHint: "每日首次進入領取，斷簽不歸零", energy: "技能能量", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "雙倍", skillShield: "護盾", skillOn: "{0}啟動！", noEnergy: "能量不足", chance: "🔥 連打！", chanceHint: "點滿 {0} 下必成功翻盤！{1}/{0}", chanceWin: "機會翻盤成功！", chanceSuccess: "🔥 連打成功！期待度UP", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打未滿…失敗", goldBall: "✨ 金珠！派彩 x3", holdHot: "保留變色！期待度上升", shieldGain: "護盾：保底 +20",
     shape: "盤面外形", shapeTomb: "🪦 墓碑型", shapeCircle: "⭕ 正圓形", shapeChamfer: "⬢ 切角長方", shapeSpire: "▲ 尖頂墓碑", topper: "框體頂飾", topperNone: "無", topperTrex: "🦖 暴龍頭", topperDragon: "🐉 龍角", topperCat: "🐱 貓耳", topperRobot: "📡 天線", topperBubble: "🫧 泡泡冠", fxFreq: "先読み頻率", fxLow: "少", fxStd: "標準", fxHigh: "多", fullFx: "全屏先読み演出", fullAuto: "依主題自動", fullBubbles: "🫧 泡泡群", fullStars: "⭐ 星群", fullMeteor: "☄️ 流星雨", fullOff: "關閉", yakumono: "角色役物動作告知", holdColorOn: "保留變色", layoutBiglcd: "📺 大液晶", layoutHane: "🪶 真羽根", layoutDescBiglcd: "大液晶佔 55%，釘陣只剩兩側窄帶+下部，接近實機", layoutDescHane: "真羽根玩法：羽根開合拾球，進中央 V 入賞大獎+Fever", vWin: "🎯 V 入賞！", yakumonoHot: "角色役物動作！期待度上升",
     shape: "盤面形状", shapeTomb: "🪦 墓石型", shapeCircle: "⭕ 正円", shapeChamfer: "⬢ 面取り長方形", shapeSpire: "▲ 尖塔墓石", topper: "枠トップ飾り", topperNone: "なし", topperTrex: "🦖 恐竜ヘッド", topperDragon: "🐉 竜の角", topperCat: "🐱 猫耳", topperRobot: "📡 アンテナ", topperBubble: "🫧 泡の冠", fxFreq: "先読み頻度", fxLow: "少なめ", fxStd: "標準", fxHigh: "多め", fullFx: "全画面先読み演出", fullAuto: "テーマ自動", fullBubbles: "🫧 泡群", fullStars: "⭐ 星群", fullMeteor: "☄️ 流星雨", fullOff: "オフ", yakumono: "キャラ役物告知", holdColorOn: "保留変化", layoutBiglcd: "📺 大液晶", layoutHane: "🪶 本格羽根", layoutDescBiglcd: "大液晶55%、釘は両側の細帯+下部のみ、実機風", layoutDescHane: "羽根が開閉して玉を拾い、中央V入賞で大当たり+Fever", vWin: "🎯 V入賞！", yakumonoHot: "役物が動いた！期待度アップ",
     shape: "Board shape", shapeTomb: "🪦 Tombstone", shapeCircle: "⭕ Circle", shapeChamfer: "⬢ Chamfered", shapeSpire: "▲ Spire tomb", topper: "Cabinet topper", topperNone: "None", topperTrex: "🦖 Dino head", topperDragon: "🐉 Dragon horns", topperCat: "🐱 Cat ears", topperRobot: "📡 Antenna", topperBubble: "🫧 Bubble crown", fxFreq: "Pre-read frequency", fxLow: "Low", fxStd: "Standard", fxHigh: "High", fullFx: "Full-screen pre-read", fullAuto: "Auto by theme", fullBubbles: "🫧 Bubble swarm", fullStars: "⭐ Star swarm", fullMeteor: "☄️ Meteor rain", fullOff: "Off", yakumono: "Character gimmick tell", holdColorOn: "Hold color change", layoutBiglcd: "📺 Big LCD", layoutHane: "🪶 True Wings", layoutDescBiglcd: "55% LCD, pins only in side bands + bottom, like real machines", layoutDescHane: "Wings open/close to scoop balls; center V wins big + Fever", vWin: "🎯 V WIN!", yakumonoHot: "Gimmick moved! Expectation up",
     upTitle: "🃏 升級三選一", upHint: "每發射 200 顆觸發，升級本局有效、可疊加", upProgress: "升級 {0}/200", upReset: "重置本局升級", upGot: "獲得升級：{0} Lv{1}", upLv: "Lv{0}",
-    up_heso: "🎯 命釘擴張", up_heso_d: "啟動口判定寬度 +10%", up_pay: "💰 派彩強化", up_pay_d: "所有派彩 +8%", up_odds: "🍀 幸運星", up_odds_d: "大當機率 +15%", up_pity: "⏩ 保底加速", up_pity_d: "保底累積速度 +25%", up_energy: "⚡ 能量湧泉", up_energy_d: "技能能量取得 +40%", up_gold: "✨ 金珠召喚", up_gold_d: "金珠出現率 +0.7%", up_tulip: "🌷 鬱金香親和", up_tulip_d: "鬱金香更常開啟", up_cd: "❄️ 冷卻縮減", up_cd_d: "技能冷卻 -15%", up_magnet: "🧲 磁力增幅", up_magnet_d: "磁力範圍與吸力提升", up_double: "⏱️ 雙倍延長", up_double_d: "雙倍派彩持續 +2 秒", up_chance: "🔥 連打之魂", up_chance_d: "連打翻盤率 +1.5%", up_free: "🆓 免費發射", up_free_d: "4% 發射不耗鋼珠", up_funnel: "🌀 舞台漏斗", up_funnel_d: "舞台導向啟動口更強", up_attacker: "🏹 大入賞擴張", up_attacker_d: "大入賞口寬度 +8%",
+    up_heso: "🎯 命釘擴張", up_heso_d: "啟動口判定寬度 +10%", up_pay: "💰 派彩強化", up_pay_d: "所有派彩 +8%", up_odds: "🍀 幸運星", up_odds_d: "大當機率 +15%", up_pity: "⏩ 保底加速", up_pity_d: "保底累積速度 +25%", up_energy: "⚡ 能量湧泉", up_energy_d: "技能能量取得 +40%", up_gold: "✨ 金珠召喚", up_gold_d: "金珠出現率 +0.7%", up_tulip: "🌷 鬱金香親和", up_tulip_d: "鬱金香更常開啟", up_cd: "❄️ 冷卻縮減", up_cd_d: "技能冷卻 -15%", up_magnet: "🧲 磁力增幅", up_magnet_d: "磁力範圍與吸力提升", up_double: "⏱️ 雙倍延長", up_double_d: "雙倍派彩持續 +2 秒", up_chance: "🔥 連打之魂", up_chance_d: "連打所需 -1 下（最低 8 下，點滿必成功）", up_free: "🆓 免費發射", up_free_d: "4% 發射不耗鋼珠", up_funnel: "🌀 舞台漏斗", up_funnel_d: "舞台導向啟動口更強", up_attacker: "🏹 大入賞擴張", up_attacker_d: "大入賞口寬度 +8%",
     lcdFx: "液晶背景動畫", lcdDance: "💃 角色跳舞", lcdVolcano: "🌋 火山爆發", lcdFireworks: "🎆 煙火", lcdAurora: "🌌 極光", lcdNone: "無",
     bgm: "背景音樂", bgmElectro: "🎹 輕快電子", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 爵士", bgmSpace: "🪐 太空氛圍", bgmOff: "關閉", bgmVol: "音樂音量", muteBgm: "背景音樂靜音", muteSfx: "音效靜音",
+    refillBtn: "補充 +500（剩 {0} 次）", dailyTitle: "📋 每日任務（合計 +1000）", dailyShots: "發射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大當 {0}/{1}（+{2}）", dailyDone: "✓ 已領", dailyClaimed: "📋 每日任務完成 +{0} 顆！", gameOverTitle: "🎮 遊戲結束", gameOverScore: "本局最高分", gameOverJackpots: "大當次數", gameOverShots: "發射數", restart: "🔄 重來（1000 顆）",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -98,17 +99,17 @@ const I18N = {
     speedTitle: "ドラッグ回転またはホイールで発射速度を調整", powerTitle: "ドラッグ回転またはホイールで強さを調整",
     dialHint: "全自動発射（右側から発射）・速度0で一時停止・通常はヘソ狙い、FeverはMAXで左ルート",
     loginTitle: "🎰 パチンコ ログイン", username: "アカウント名", password: "パスワード",
-    loginBtn: "ログイン / 新規登録", authHint: "新規アカウントは自動登録され、玉100個プレゼント。セーブはこの端末に保存されます。",
+    loginBtn: "ログイン / 新規登録", authHint: "新規アカウントは自動登録され、玉1000個プレゼント。セーブはこの端末に保存されます。",
     guestBtn: "ゲストで遊ぶ", rankTitle: "🏆 ランキング", tabBalls: "現在の持ち玉",
     tabBest: "最高得点", tabFever: "最大連チャン", reset: "ローカルランキングをリセット",
     themeCyber: "サイバーパンク・ネオン", themeShowa: "昭和レトロ", themeCosmic: "宇宙", themeCustom: "カスタム",
     charTrex: "🦖 咆哮ティラノ", charDragon: "🐉 火龍", charCat: "🐱 招き猫", charRobot: "🤖 ロボット", charBubble: "🫧 シャボン玉",
-    wrongPassword: "パスワードが違います", stillBalls: "まだ玉があります。打ち切ってから補充してください", relief: "救済玉 +100個",
+    wrongPassword: "パスワードが違います", stillBalls: "まだ玉があります。打ち切ってから補充してください", relief: "補充 +500個",
     guestYou: "ゲスト（あなた）", myRank: "あなたの順位：{0}位（{1}）",
     confirmReset: "ローカルのアカウントとランキングをすべて消去しますか？",
     lcdAim: "通常打ちでヘソを狙え！", modeNormal: "通常時・通常打ち",
     modeFever: "大当たり中・MAX打ち！ {0}R", modeRush: "RUSH 残り{0}回・MAX打ち", modeJitan: "時短 残り{0}回・MAX打ち",
-    noBalls: "玉がありません。玉を補充してください", reach: "リーチ！", drawing: "抽選中…",
+    noBalls: "玉がありません。補充してください（+500）", reach: "リーチ！", drawing: "抽選中…",
     jackpotMsg: "大当たり！{0}{0}{0} 自動MAX打ち中", jackpotFlash: "🎉 大当たり {0}{0}{0}！自動MAX打ち中",
     keepFull: "MAX打ち継続！", backNormal: "通常時へ…通常打ち",
     backNormalFlash: "通常時へ戻りました。強さを通常に",
@@ -119,11 +120,12 @@ const I18N = {
     boardTitle: "パチンコ PACHINKO", feverFull: "◀ Fever MAX", normalShot: "通常打ち ▶",
     hold: "保留", heso: "ヘソ", attacker: "アタッカー", out: "アウト", feverMode: "大当たりモード",
     full: "MAX", normal: "通常", paused: "一時停止", perSec: "{0}個/秒",
-    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "連打MAXで逆転チャンス", chanceWin: "逆転成功！", chanceSuccess: "🔥 連打成功！期待度アップ", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打不足…失敗", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+20",
+    pity: "天井 {0}/{1}", layout: "盤面レイアウト", layoutClassic: "🏛️ クラシック", layoutWaterfall: "🌊 ウォーターフォール", layoutFortress: "🏰 要塞", layoutOcean: "🌊 海洋風", layoutStorm: "🌀 暴風風", layoutRetro: "🪶 昭和羽根風", settings: "⚙️ 設定", warp: "傳送門", denchu: "⚡電鬱金香", layoutDescClassic: "天釘→風車→道釘→命釘的標準實機結構，左右對稱好上手", layoutDescWaterfall: "雙斜坡把球導向中央，4 風車分流", layoutDescFortress: "兩側密釘城牆，口袋派彩高但難進", layoutDescOcean: "波浪釘陣+傳送門直達舞台，鬱金香寬、回血穩", layoutDescStorm: "螺旋釘臂+4 風車，口袋窄派彩高，高風險高報酬", layoutDescRetro: "昭和羽根物風：釘距寬、3 鬱金香，節奏悠閒", layoutChanged: "盤面を{0}に変更", signinTitle: "📅 7日ログイン", signinDay: "{0}日目", signinClaim: "+{0}個を受け取る", signinDone: "ログインボーナス +{0}個！", signinHint: "毎日初回入場で受取、途切れてもリセットなし", energy: "スキルエネルギー", skillMagnet: "磁力", skillSlow: "減速", skillDouble: "2倍", skillShield: "シールド", skillOn: "{0}発動！", noEnergy: "エネルギー不足", chance: "🔥 連打！", chanceHint: "{0}回連打MAXで必ず逆転！{1}/{0}", chanceWin: "逆転成功！", chanceSuccess: "🔥 連打成功！期待度アップ", chanceFail: "💔 連打失敗…", chanceFailWeak: "連打不足…失敗", goldBall: "✨ 金玉！払い出しx3", holdHot: "保留変化！期待度アップ", shieldGain: "シールド：天井+20",
     upTitle: "🃏 強化を3つから選択", upHint: "200発ごとに発生、今回のプレイ中有効・重ねがけ可", upProgress: "強化 {0}/200", upReset: "今回の強化をリセット", upGot: "強化獲得：{0} Lv{1}", upLv: "Lv{0}",
-    up_heso: "🎯 命釘拡張", up_heso_d: "ヘソ判定幅 +10%", up_pay: "💰 払い出し強化", up_pay_d: "全払い出し +8%", up_odds: "🍀 ラッキースター", up_odds_d: "大当たり確率 +15%", up_pity: "⏩ 天井加速", up_pity_d: "天井蓄積速度 +25%", up_energy: "⚡ エネルギー泉", up_energy_d: "スキルエネルギー獲得 +40%", up_gold: "✨ 金玉召喚", up_gold_d: "金玉出現率 +0.7%", up_tulip: "🌷 チューリップ親和", up_tulip_d: "チューリップが開きやすく", up_cd: "❄️ クールダウン短縮", up_cd_d: "スキルCD -15%", up_magnet: "🧲 磁力増幅", up_magnet_d: "磁力の範囲と吸引力アップ", up_double: "⏱️ 2倍延長", up_double_d: "2倍払い出し持続 +2秒", up_chance: "🔥 連打の魂", up_chance_d: "連打逆転率 +1.5%", up_free: "🆓 無料発射", up_free_d: "4%で玉を消費せず発射", up_funnel: "🌀 ステージ漏斗", up_funnel_d: "ステージのヘソ誘導が強く", up_attacker: "🏹 アタッカー拡張", up_attacker_d: "アタッカー幅 +8%",
+    up_heso: "🎯 命釘拡張", up_heso_d: "ヘソ判定幅 +10%", up_pay: "💰 払い出し強化", up_pay_d: "全払い出し +8%", up_odds: "🍀 ラッキースター", up_odds_d: "大当たり確率 +15%", up_pity: "⏩ 天井加速", up_pity_d: "天井蓄積速度 +25%", up_energy: "⚡ エネルギー泉", up_energy_d: "スキルエネルギー獲得 +40%", up_gold: "✨ 金玉召喚", up_gold_d: "金玉出現率 +0.7%", up_tulip: "🌷 チューリップ親和", up_tulip_d: "チューリップが開きやすく", up_cd: "❄️ クールダウン短縮", up_cd_d: "スキルCD -15%", up_magnet: "🧲 磁力増幅", up_magnet_d: "磁力の範囲と吸引力アップ", up_double: "⏱️ 2倍延長", up_double_d: "2倍払い出し持続 +2秒", up_chance: "🔥 連打の魂", up_chance_d: "連打必要回数 -1（最低8回、MAXで必ず逆転）", up_free: "🆓 無料発射", up_free_d: "4%で玉を消費せず発射", up_funnel: "🌀 ステージ漏斗", up_funnel_d: "ステージのヘソ誘導が強く", up_attacker: "🏹 アタッカー拡張", up_attacker_d: "アタッカー幅 +8%",
     lcdFx: "液晶背景アニメ", lcdDance: "💃 キャラダンス", lcdVolcano: "🌋 火山噴火", lcdFireworks: "🎆 花火", lcdAurora: "🌌 オーロラ", lcdNone: "なし",
     bgm: "BGM", bgmElectro: "🎹 軽快エレクトロ", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 ジャズ", bgmSpace: "🪐 宇宙アンビエント", bgmOff: "オフ", bgmVol: "音楽音量", muteBgm: "BGMミュート", muteSfx: "効果音ミュート",
+    refillBtn: "補充 +500（残り{0}回）", dailyTitle: "📋 デイリー任務（合計+1000）", dailyShots: "発射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大当たり {0}/{1}（+{2}）", dailyDone: "✓ 受取済", dailyClaimed: "📋 デイリー任務達成 +{0}個！", gameOverTitle: "🎮 ゲームオーバー", gameOverScore: "今回の最高得点", gameOverJackpots: "大当たり回数", gameOverShots: "発射数", restart: "🔄 リスタート（1000個）",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -134,17 +136,17 @@ const I18N = {
     speedTitle: "Drag to rotate or scroll to adjust fire rate", powerTitle: "Drag to rotate or scroll to adjust power",
     dialHint: "Fully automatic fire (right-side launch) · rate 0 pauses · normal power aims at the start pocket, Fever = full power down the left lane",
     loginTitle: "🎰 Pachinko Login", username: "Username", password: "Password",
-    loginBtn: "Log in / Register", authHint: "New accounts are created automatically with 100 free balls. Saves stay on this device.",
+    loginBtn: "Log in / Register", authHint: "New accounts are created automatically with 1000 free balls. Saves stay on this device.",
     guestBtn: "Play as guest", rankTitle: "🏆 Leaderboard", tabBalls: "Current balls",
     tabBest: "Best score", tabFever: "Max jackpot chain", reset: "Clear demo data / reset local board",
     themeCyber: "Cyberpunk Neon", themeShowa: "Classic Showa", themeCosmic: "Cosmic Space", themeCustom: "Custom upload",
     charTrex: "🦖 Roaring T-Rex", charDragon: "🐉 Fire Dragon", charCat: "🐱 Lucky Cat", charRobot: "🤖 Robot", charBubble: "🫧 Bubble",
-    wrongPassword: "Incorrect password", stillBalls: "You still have balls — use them up first", relief: "Relief +100 balls",
+    wrongPassword: "Incorrect password", stillBalls: "You still have balls — use them up first", relief: "Refill +500 balls",
     guestYou: "Guest (you)", myRank: "Your rank: #{0} ({1})",
     confirmReset: "Delete all local accounts and leaderboard data?",
     lcdAim: "Aim for the start pocket!", modeNormal: "Normal · normal shot",
     modeFever: "JACKPOT · FULL POWER! {0}R", modeRush: "RUSH {0} spins left · FULL", modeJitan: "Time-saver {0} left · FULL",
-    noBalls: "Out of balls — hit Refill", reach: "REACH!", drawing: "Drawing…",
+    noBalls: "Out of balls — hit Refill (+500)", reach: "REACH!", drawing: "Drawing…",
     jackpotMsg: "JACKPOT! {0}{0}{0} Auto full power!", jackpotFlash: "🎉 JACKPOT {0}{0}{0}! Auto full power!",
     keepFull: "Keep firing full power!", backNormal: "Back to normal… normal shot",
     backNormalFlash: "Back to normal — ease the power down",
@@ -155,11 +157,12 @@ const I18N = {
     boardTitle: "PACHINKO", feverFull: "◀ Fever FULL", normalShot: "Normal shot ▶",
     hold: "Hold", heso: "START", attacker: "ATTACKER", out: "OUT", feverMode: "JACKPOT MODE",
     full: "FULL", normal: "Normal", paused: "Paused", perSec: "{0}/sec",
-    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutOcean: "🌊 Ocean", layoutStorm: "🌀 Storm", layoutRetro: "🪶 Showa Wing", settings: "⚙️ Settings", warp: "WARP", denchu: "⚡E-TULIP", layoutDescClassic: "Standard real-machine flow: top pins → windmills → paths → life pins", layoutDescWaterfall: "Twin slopes funnel balls to center, 4 windmills", layoutDescFortress: "Dense side walls, high payouts but hard to enter", layoutDescOcean: "Wave pin rows + warp straight to the stage, wide tulips", layoutDescStorm: "Spiral pin arms + 4 windmills, narrow high-pay pockets", layoutDescRetro: "Showa wing-machine style: wide pin spacing, 3 tulips", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill the mash meter for a comeback chance", chanceWin: "Comeback success!", chanceSuccess: "🔥 MASH SUCCESS! Expectation UP", chanceFail: "💔 Mash failed...", chanceFailWeak: "Meter not full... failed", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +20",
+    pity: "Pity {0}/{1}", layout: "Board layout", layoutClassic: "🏛️ Classic", layoutWaterfall: "🌊 Waterfall", layoutFortress: "🏰 Fortress", layoutOcean: "🌊 Ocean", layoutStorm: "🌀 Storm", layoutRetro: "🪶 Showa Wing", settings: "⚙️ Settings", warp: "WARP", denchu: "⚡E-TULIP", layoutDescClassic: "Standard real-machine flow: top pins → windmills → paths → life pins", layoutDescWaterfall: "Twin slopes funnel balls to center, 4 windmills", layoutDescFortress: "Dense side walls, high payouts but hard to enter", layoutDescOcean: "Wave pin rows + warp straight to the stage, wide tulips", layoutDescStorm: "Spiral pin arms + 4 windmills, narrow high-pay pockets", layoutDescRetro: "Showa wing-machine style: wide pin spacing, 3 tulips", layoutChanged: "Switched to {0} board", signinTitle: "📅 7-Day Check-in", signinDay: "Day {0}", signinClaim: "Claim +{0} balls", signinDone: "Check-in bonus +{0} balls!", signinHint: "Claim on first visit each day; missing a day does not reset", energy: "Skill energy", skillMagnet: "Magnet", skillSlow: "Slow-mo", skillDouble: "Double", skillShield: "Shield", skillOn: "{0} activated!", noEnergy: "Not enough energy", chance: "🔥 MASH!", chanceHint: "Fill {0} taps = guaranteed comeback! {1}/{0}", chanceWin: "Comeback success!", chanceSuccess: "🔥 MASH SUCCESS! Expectation UP", chanceFail: "💔 Mash failed...", chanceFailWeak: "Meter not full... failed", goldBall: "✨ Gold ball! Payout x3", holdHot: "Hold changed color! Expectation up", shieldGain: "Shield: pity +20",
     upTitle: "🃏 Pick 1 of 3 Upgrades", upHint: "Every 200 shots. Upgrades stack for this run", upProgress: "Upgrade {0}/200", upReset: "Reset run upgrades", upGot: "Upgrade: {0} Lv{1}", upLv: "Lv{0}",
-    up_heso: "🎯 Wide Life Pins", up_heso_d: "Start pocket width +10%", up_pay: "💰 Payout Boost", up_pay_d: "All payouts +8%", up_odds: "🍀 Lucky Star", up_odds_d: "Jackpot chance +15%", up_pity: "⏩ Pity Rush", up_pity_d: "Pity builds 25% faster", up_energy: "⚡ Energy Spring", up_energy_d: "Skill energy gain +40%", up_gold: "✨ Gold Summon", up_gold_d: "Gold ball rate +0.7%", up_tulip: "🌷 Tulip Friend", up_tulip_d: "Tulips open more often", up_cd: "❄️ Cooldown Cut", up_cd_d: "Skill cooldowns -15%", up_magnet: "🧲 Magnet Amp", up_magnet_d: "Magnet range & pull up", up_double: "⏱️ Double Extend", up_double_d: "Double payout lasts +2s", up_chance: "🔥 Mash Soul", up_chance_d: "Mash comeback rate +1.5%", up_free: "🆓 Free Shot", up_free_d: "4% shots cost no ball", up_funnel: "🌀 Stage Funnel", up_funnel_d: "Stage guides balls to start pocket", up_attacker: "🏹 Wide Attacker", up_attacker_d: "Attacker width +8%",
+    up_heso: "🎯 Wide Life Pins", up_heso_d: "Start pocket width +10%", up_pay: "💰 Payout Boost", up_pay_d: "All payouts +8%", up_odds: "🍀 Lucky Star", up_odds_d: "Jackpot chance +15%", up_pity: "⏩ Pity Rush", up_pity_d: "Pity builds 25% faster", up_energy: "⚡ Energy Spring", up_energy_d: "Skill energy gain +40%", up_gold: "✨ Gold Summon", up_gold_d: "Gold ball rate +0.7%", up_tulip: "🌷 Tulip Friend", up_tulip_d: "Tulips open more often", up_cd: "❄️ Cooldown Cut", up_cd_d: "Skill cooldowns -15%", up_magnet: "🧲 Magnet Amp", up_magnet_d: "Magnet range & pull up", up_double: "⏱️ Double Extend", up_double_d: "Double payout lasts +2s", up_chance: "🔥 Mash Soul", up_chance_d: "Mash taps needed -1 (min 8, full = guaranteed)", up_free: "🆓 Free Shot", up_free_d: "4% shots cost no ball", up_funnel: "🌀 Stage Funnel", up_funnel_d: "Stage guides balls to start pocket", up_attacker: "🏹 Wide Attacker", up_attacker_d: "Attacker width +8%",
     lcdFx: "LCD background animation", lcdDance: "💃 Character dance", lcdVolcano: "🌋 Volcano", lcdFireworks: "🎆 Fireworks", lcdAurora: "🌌 Aurora", lcdNone: "None",
     bgm: "Background music", bgmElectro: "🎹 Upbeat Electro", bgmEnka: "🎤 Showa Enka", bgmJazz: "🎷 Jazz", bgmSpace: "🪐 Space Ambient", bgmOff: "Off", bgmVol: "Music volume", muteBgm: "Mute music", muteSfx: "Mute sound FX",
+    refillBtn: "Refill +500 ({0} left)", dailyTitle: "📋 Daily tasks (+1000 total)", dailyShots: "Shots {0}/{1} (+{2})", dailyAwards: "Prizes {0}/{1} (+{2})", dailyJackpot: "Jackpots {0}/{1} (+{2})", dailyDone: "✓ Claimed", dailyClaimed: "📋 Daily task done +{0} balls!", gameOverTitle: "🎮 Game Over", gameOverScore: "Best score this run", gameOverJackpots: "Jackpots", gameOverShots: "Shots fired", restart: "🔄 Restart (1000 balls)",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -194,7 +197,16 @@ const SHAPES = { tomb: "shapeTomb", circle: "shapeCircle", chamfer: "shapeChamfe
 const TOPPERS = { none: "topperNone", trex: "topperTrex", dragon: "topperDragon", cat: "topperCat", robot: "topperRobot", bubble: "topperBubble" };
 const FXFREQS = { low: "fxLow", std: "fxStd", high: "fxHigh" };
 const FULLFXS = { auto: "fullAuto", bubbles: "fullBubbles", stars: "fullStars", meteor: "fullMeteor", off: "fullOff" };
-const SIGNIN_REWARDS = [30, 50, 80, 120, 160, 220, 350];
+const SIGNIN_REWARDS = [10, 15, 20, 30, 40, 55, 70]; // 新經濟：簽到縮小（每日任務為主要補給）
+/* 鋼珠經濟：開局 1000、補充 +500 x2/局、每日任務合計 +1000（自動入帳） */
+const START_BALLS = 1000, REFILL_AMOUNT = 500, REFILL_MAX = 2;
+const DAILY_TASKS = [
+  { key: "shots", goal: 500, reward: 300, labelKey: "dailyShots" },
+  { key: "awards", goal: 50, reward: 300, labelKey: "dailyAwards" },
+  { key: "jackpots", goal: 1, reward: 400, labelKey: "dailyJackpot" },
+];
+const todayStr = () => { const d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 /* Roguelike 升級池：每發射 200 顆三選一，本局有效可疊加（幅度克制，避免鋼珠無限膨脹） */
 const UPGRADES = ["heso","pay","odds","pity","energy","gold","tulip","cd","magnet","double","chance","free","funnel","attacker"];
 const UP_MAX = 5;
@@ -210,7 +222,7 @@ export default {
         <div class="pk-machine" id="pk-machine">
       <div class="pk-hud">
         <span class="pk-player">👤 <b id="pk-name">${t("guest")}</b></span>
-        <span class="pk-stat">${t("balls")} <b id="pk-balls">100</b></span>
+        <span class="pk-stat">${t("balls")} <b id="pk-balls">1000</b></span>
         <span class="pk-stat">${t("best")} <b id="pk-best">0</b></span>
         <span class="pk-stat" id="pk-fever-state">${t("modeNormal")}</span>
         <span class="pk-stat pk-pity" id="pk-pity"></span>
@@ -224,7 +236,7 @@ export default {
           <div class="pk-stage">
           <canvas id="pk-canvas" width="480" height="720"></canvas>
           <div class="pk-banner" id="pk-banner" hidden>FEVER!</div>
-          <button id="pk-chance" hidden>${t("chance")}<span class="pk-chance-bar"><i id="pk-chance-fill"></i></span><small>${t("chanceHint")}</small></button>
+          <button id="pk-chance" hidden>${t("chance")}<span class="pk-chance-bar"><i id="pk-chance-fill"></i></span><small id="pk-chance-hint"></small></button>
           </div>
         <aside class="pk-side pk-console">
           <div class="pk-skills">
@@ -236,6 +248,7 @@ export default {
               <button class="pk-skill" data-skill="shield">🛡️<small>${t("skillShield")} 35</small></button>
             </div>
             <div class="pk-upgrades"><span id="pk-up-progress"></span><span id="pk-up-icons"></span></div>
+            <div class="pk-daily"><b>${t("dailyTitle")}</b><div id="pk-daily-list"></div></div>
           </div>
           <button type="button" id="pk-settings-btn" aria-expanded="false">${t("settings")} ▾</button>
           <div id="pk-settings-panel" hidden>
@@ -334,6 +347,18 @@ export default {
         </div>
       </div>
 
+      <div class="pk-modal" id="pk-gameover" hidden>
+        <div class="pk-box pk-gameover-box">
+          <h3>${t("gameOverTitle")}</h3>
+          <div class="pk-gameover-stats">
+            <div><small>${t("gameOverScore")}</small><b id="pk-go-score">0</b></div>
+            <div><small>${t("gameOverJackpots")}</small><b id="pk-go-jackpots">0</b></div>
+            <div><small>${t("gameOverShots")}</small><b id="pk-go-shots">0</b></div>
+          </div>
+          <button class="pk-primary" id="pk-restart">${t("restart")}</button>
+        </div>
+      </div>
+
       <div class="pk-modal" id="pk-rank" hidden>
         <div class="pk-box pk-rank-box">
           <button class="pk-close" id="pk-rank-close">✕</button>
@@ -390,10 +415,68 @@ export default {
       if (!BGM_TRACKS[m.bgmTrack]) m.bgmTrack = "electro";
       m.bgmVol = m.bgmVol === undefined ? 60 : Math.max(0, Math.min(100, m.bgmVol | 0));
       m.muteBgm = !!m.muteBgm; m.muteSfx = !!m.muteSfx;
+      m.refillsLeft = m.refillsLeft === undefined ? REFILL_MAX
+        : Math.max(0, Math.min(REFILL_MAX, m.refillsLeft | 0));
+      if (!m.runStats || typeof m.runStats !== "object") m.runStats = {};
+      m.runStats = { score: Math.max(0, m.runStats.score | 0),
+        jackpots: Math.max(0, m.runStats.jackpots | 0), shots: Math.max(0, m.runStats.shots | 0) };
+      ensureDaily(m);
       return m;
+    }
+    function ensureDaily(m) { // 每日任務：日期字串存帳號，跨日重置進度與領取
+      if (!m.daily || typeof m.daily !== "object" || m.daily.date !== todayStr())
+        m.daily = { date: todayStr(), shots: 0, awards: 0, jackpots: 0, claimed: {} };
+      if (!m.daily.claimed || typeof m.daily.claimed !== "object") m.daily.claimed = {};
+      for (const task of DAILY_TASKS) m.daily[task.key] = Math.max(0, m.daily[task.key] | 0);
+      return m.daily;
+    }
+    let dailySig = "";
+    function renderDaily() {
+      const el = $("pk-daily-list"); if (!el || !me) return;
+      ensureDaily(me);
+      const sig = DAILY_TASKS.map((task) => me.daily[task.key] + (me.daily.claimed[task.key] ? "c" : "")).join("|");
+      if (sig === dailySig) return; dailySig = sig;
+      el.innerHTML = DAILY_TASKS.map((task) => {
+        const done = !!me.daily.claimed[task.key];
+        return `<div class="pk-daily-row${done ? " done" : ""}"><span>${t(task.labelKey,
+          Math.min(me.daily[task.key], task.goal), task.goal, task.reward)}</span>${done ? `<em>${t("dailyDone")}</em>` : ""}</div>`;
+      }).join("");
+    }
+    function dailyAdd(key, n = 1) { // 進度累積；達標自動入帳+提示
+      if (!me) return;
+      ensureDaily(me);
+      me.daily[key] = (me.daily[key] | 0) + n;
+      for (const task of DAILY_TASKS) {
+        if (task.key === key && !me.daily.claimed[key] && me.daily[key] >= task.goal) {
+          me.daily.claimed[key] = true;
+          me.balls += task.reward;
+          setTimeout(() => flash(t("dailyClaimed", task.reward), "win"), 950);
+        }
+      }
+      renderDaily();
+    }
+    function updateRefillBtn() {
+      const btn = $("pk-refill"); if (!btn) return;
+      const left = me ? me.refillsLeft : REFILL_MAX;
+      btn.textContent = t("refillBtn", left);
+      btn.disabled = !me || left <= 0;
+    }
+    let gameOverShown = false;
+    function checkGameOver() { // 歸零+補充用完+場上無球+非 Fever+無抽選/保留 才結算
+      if (!me || gameOverShown || me.balls > 0 || me.refillsLeft > 0) return;
+      if (mode === "fever" || spin || holds.length || balls.some((b) => !b.done)) return;
+      if (!$("pk-auth").hidden || !$("pk-signin").hidden || upgradeOpen) return;
+      gameOverShown = true;
+      $("pk-go-score").textContent = me.runStats.score;
+      $("pk-go-jackpots").textContent = me.runStats.jackpots;
+      $("pk-go-shots").textContent = me.runStats.shots;
+      $("pk-gameover").hidden = false;
+      saveMe();
     }
     function guestSave() {
       try { localStorage.setItem(GUEST_KEY, JSON.stringify({
+        balls: me.balls, best: me.best, feverMax: me.feverMax,
+        refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats,
         pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
         signinDay: me.signinDay, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
     }
@@ -407,7 +490,7 @@ export default {
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
         dark: me.dark, blur: me.blur, character: me.character || "trex",
-        difficulty: me.difficulty || "normal", pity: me.pity | 0, energy: me.energy | 0,
+        difficulty: me.difficulty || "normal", refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats, pity: me.pity | 0, energy: me.energy | 0,
         lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic", shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades || {}, runShots: me.runShots | 0, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx };
       DB.save(db);
     }
@@ -429,7 +512,7 @@ export default {
       $("pk-bgm-vol").value = me ? me.bgmVol : 60;
       $("pk-mute-bgm").checked = !!(me && me.muteBgm);
       $("pk-mute").checked = !!(me && me.muteSfx);
-      renderUpgrades();
+      renderUpgrades(); updateRefillBtn(); renderDaily();
       $("pk-yakumono").checked = !me || me.yakumono !== false;
       $("pk-holdcolor").checked = !me || me.holdColorOn !== false;
       if (typeof updateLayoutDesc === "function") updateLayoutDesc();
@@ -443,7 +526,7 @@ export default {
       const existing = db.users[name];
       if (existing && existing.pw !== hash) throw new Error(t("wrongPassword"));
       if (!existing) {
-        db.users[name] = { pw: hash, balls: 100, best: 0, feverMax: 0,
+        db.users[name] = { pw: hash, balls: START_BALLS, best: 0, feverMax: 0, refillsLeft: REFILL_MAX,
           theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: "normal" };
         DB.save(db);
       }
@@ -451,7 +534,7 @@ export default {
       me = normalizeMe({ name, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
         character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
-        pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
+        pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
       sessionScore = 0;
       applyMe();
@@ -461,10 +544,10 @@ export default {
       let diff = "normal";
       try { const v = localStorage.getItem(GUEST_DIFF_KEY); if (DIFFICULTIES[v]) diff = v; } catch (e) { /* ignore */ }
       if (DIFFICULTIES[saved.difficulty]) diff = saved.difficulty;
-      me = normalizeMe({ name: t("guest"), guest: true, balls: 100, best: 0, feverMax: 0,
+      me = normalizeMe({ name: t("guest"), guest: true, balls: saved.balls ?? START_BALLS, best: saved.best | 0, feverMax: saved.feverMax | 0,
         theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff,
         pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
-        signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
+        signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, daily: saved.daily, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
       applyMe();
     }
 
@@ -487,9 +570,19 @@ export default {
       $("pk-auth").hidden = false;
     });
     $("pk-refill").addEventListener("click", () => {
+      if (!me || me.refillsLeft <= 0) return;
+      me.refillsLeft--; me.balls += REFILL_AMOUNT;
+      saveMe(); applyMe(); flash(t("relief"));
+    });
+    $("pk-restart").addEventListener("click", () => { // 重來：1000 顆+補充 2 次+本局升級/統計重置（每日任務與保底保留）
       if (!me) return;
-      if (me.balls > 0) { flash(t("stillBalls")); return; }
-      me.balls += 100; saveMe(); applyMe(); flash(t("relief"));
+      me.balls = START_BALLS; me.refillsLeft = REFILL_MAX;
+      me.runUpgrades = {}; me.runShots = 0;
+      me.runStats = { score: 0, jackpots: 0, shots: 0 };
+      sessionScore = 0; gameOverShown = false;
+      mode = "normal"; chain = 0; spin = null; holds.length = 0; balls = [];
+      $("pk-gameover").hidden = true;
+      setModeLabel(); saveMe(); applyMe();
     });
 
     // 還原上次登入
@@ -499,7 +592,7 @@ export default {
       me = normalizeMe({ name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
         character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
-        pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
+        pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       applyMe();
     } else {
       guest();
@@ -1007,7 +1100,7 @@ export default {
     }
     function maybeOpenUpgrade() { // Fever/彈窗期間不打斷，之後再跳
       if (!me || upgradeOpen || (me.runShots | 0) < 200) return;
-      if (mode === "fever" || !$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden) return;
+      if (mode === "fever" || !$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden || !$("pk-gameover").hidden) return;
       const pool = UPGRADES.filter((id) => upLv(id) < UP_MAX);
       if (!pool.length) { me.runShots = 0; saveMe(); renderUpgrades(); return; }
       const picks = [];
@@ -1088,8 +1181,6 @@ export default {
       btn.addEventListener("click", () => useSkill(btn.dataset.skill)));
 
     /* ---------- 7 日簽到 ---------- */
-    const todayStr = () => { const d = new Date();
-      return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
     function checkSignin() {
       if (!me || me.lastSignin === todayStr() || !$("pk-auth").hidden) return;
       const day = (me.signinDay % 7) + 1; // 斷簽不歸零，停在下一格
@@ -1109,8 +1200,12 @@ export default {
       sfx.fever(); saveMe(); applyMe();
     });
 
-    /* ---------- 機會按鈕：聽牌連打，滿格當下判定+框立刻消失 ---------- */
-    const CHANCE_GOAL = 8; // 連打放寬：8 次滿格，手機連點也來得及
+    /* ---------- 機會按鈕：聽牌連打，點滿必成功翻盤 ---------- */
+    const chanceGoal = () => Math.max(8, 12 - upLv("chance")); // 滿格 12 下；連打之魂每級 -1、最低 8
+    function syncChanceHint() {
+      const el = $("pk-chance-hint"); if (!el) return;
+      el.textContent = t("chanceHint", chanceGoal(), (spin && spin.chanceClicks) | 0);
+    }
     function chanceFx(success, weak) { // 成功/失敗特效當下播放，明確區分
       if (success) {
         flash(t("chanceSuccess"), "win");
@@ -1141,12 +1236,13 @@ export default {
       spin.chanceClicks = (spin.chanceClicks || 0) + 1;
       lightFlash = Math.max(lightFlash, 0.45);
       tone(520 + spin.chanceClicks * 70, 0.09, "square", 0.06);
-      $("pk-chance-fill").style.width = Math.min(100, spin.chanceClicks / CHANCE_GOAL * 100) + "%";
-      if (spin.chanceClicks >= CHANCE_GOAL) { // 滿格當下判定，框立刻消失
+      $("pk-chance-fill").style.width = Math.min(100, spin.chanceClicks / chanceGoal() * 100) + "%";
+      syncChanceHint();
+      if (spin.chanceClicks >= chanceGoal()) { // 點滿必成功：金光特效+中間輪改中獎數字，框立刻消失
         spin.chanceDone = true; spin.chanceRolled = true;
         $("pk-chance").hidden = true;
-        const success = spin.hit || Math.random() < 0.03 + 0.015 * upLv("chance"); // 誠實機制：3% 翻盤（原 15% 讓大當率膨脹到約 1/22）
-        if (success && !spin.hit) { // 結果先套用，揭曉時呈現
+        const success = true;
+        if (!spin.hit) { // 結果先套用，揭曉時呈現
           spin.hit = true; spin.digits[2] = spin.digits[0];
           const r = spin.reels[2];
           r.to += ((spin.digits[2] - 1 - Math.floor(r.to)) % 9 + 9) % 9;
@@ -1157,7 +1253,7 @@ export default {
     function syncChanceBtn() {
       const show = !!(spin && spin.reach && !spin.chanceDone && mode !== "fever");
       const btn = $("pk-chance");
-      if (show && btn.hidden) $("pk-chance-fill").style.width = "0%";
+      if (show && btn.hidden) { $("pk-chance-fill").style.width = "0%"; syncChanceHint(); }
       btn.hidden = !show;
     }
 
@@ -1190,7 +1286,7 @@ export default {
       return { x: RAIL.cx - (sDist - RAIL_VERT - RAIL_ARC), y: RAIL.cy - RAIL.r };
     }
     function fire() {
-      if (me && mode === "fever" && me.balls <= 0) { me.balls += 50; saveMe(); applyMe(); } // Fever 不中斷自動補珠
+      // Fever 不再自動補珠：歸零就等回合逾時結束，之後走補充/遊戲結束流程
       if (!me || me.balls <= 0) {
         lastFire = performance.now();
         if (lastFire - (fire._warn || 0) > 3000) { flash(t("noBalls")); fire._warn = lastFire; }
@@ -1198,6 +1294,7 @@ export default {
       }
       if (Math.random() >= 0.04 * upLv("free")) me.balls--; // 免費發射升級
       me.runShots = (me.runShots | 0) + 1;
+      me.runStats.shots++; dailyAdd("shots");
       saveMe(); applyMe();
       const effPower = mode === "fever" ? Math.max(power, 0.95) : power; // Fever 自動全力，不用轉滾輪
       balls.push({
@@ -1239,6 +1336,7 @@ export default {
       lastAwardAt = nowMs;
       if (awardStreak >= 3) burnUntil = nowMs + 6000; // 連續入賞鋼珠燃燒 6 秒
       me.balls += n;
+      me.runStats.score += n; dailyAdd("awards");
       sessionScore += n;
       if (sessionScore > me.best) me.best = sessionScore;
       saveMe(); applyMe();
@@ -1270,7 +1368,7 @@ export default {
       saveMe(); applyMe();
       const digit = 1 + Math.floor(Math.random() * 9);
       if (hit) return { hit: true, digits: [digit, digit, digit], reach: true, holdColor: holdColorFor(true, true) };
-      const reach = Math.random() < 0.18;
+      const reach = Math.random() < 0.08; // 聽牌率 18%→8%：補償連打點滿必成功（普通大當率約 1/172→1/23，積極連打假設）
       if (reach) {
         let third = 1 + Math.floor(Math.random() * 9);
         if (third === digit) third = digit % 9 + 1;
@@ -1324,6 +1422,7 @@ export default {
       stopBgm();
       if (wasHit) {
         chain++;
+        me.runStats.jackpots++; dailyAdd("jackpots");
         gainEnergy(10);
         if (chain > me.feverMax) me.feverMax = chain;
         mode = "fever";
@@ -1472,6 +1571,7 @@ export default {
             b.done = true; b.y = H + 40;
             award(60, t("vWin"), W / 2, 540, b.gold ? 3 : 1);
             if (mode === "normal") { // V 入賞即大當 Fever
+              me.runStats.jackpots++; dailyAdd("jackpots"); saveMe();
               mode = "fever"; feverRounds = feverTotalRounds = 3;
               feverRoundBalls = 0; feverTotal = 0; feverRoundT = 0;
               feverTextT = 2.6; sfx.fever(); startBgm("fever"); setModeLabel();
@@ -2374,6 +2474,167 @@ export default {
        盤面/LCD 以原 2D 繪圖作為貼圖，釘子、鋼珠、軌道、LED、
        中央役物改為真正的 3D 物件（金屬材質 + 環境光 + 陰影）。
        CDN 載入失敗時自動退回 2D Canvas。 */
+    /* ---------- CC0 GLB 中央角色 ----------
+       models.js 內嵌四隻 CC0 GLB（gzip+base64 合計約 525KB）：暴龍/火龍/貓/機器人
+       取代程序化模型（泡泡保留）。程序化模型先顯示，GLB 載入成功才換上；
+       任一步失敗（無 DecompressionStream、CDN 失敗、解析錯誤）保留程序化 fallback。
+       既有特效（聲波環/噴火/金幣雨/雷射眼）與整體搖擺/役物邏輯不變，
+       角色動作改用模型內建動畫（AnimationMixer，idle/reach/fever 切換）。 */
+    function setGlbAnim(ud, state) {
+      const acts = ud.glbActions;
+      if (!acts) return;
+      const next = acts[ud.glbAnimMap[state]] || acts[ud.glbAnimMap.idle];
+      if (!next) return;
+      next.timeScale = (ud.glbSpeed && ud.glbSpeed[state]) || 1;
+      if (ud.glbCurrent === next) return; // 同動作（如暴龍 Attack）只改速度不重播
+      next.reset().setEffectiveWeight(1).fadeIn(0.25).play();
+      if (ud.glbCurrent) ud.glbCurrent.fadeOut(0.25);
+      ud.glbCurrent = next;
+    }
+    async function loadGlbCharacters(THREE, characters3d) {
+      const CONF = {
+        // rotY：模型皆面朝 +Z；暴龍長身轉側面 3/4 視角（頭朝右前、尾朝左後）
+        // h/w：正規化後在角色群組本地座標的目標高/寬上限；y：底部（龍為中心）對齊位置
+        trex:   { rotY: 1.12, h: 2.0, w: 3.3, y: -0.82, z: -0.05,
+                  anim: { idle: "Idle", reach: "Attack", fever: "Attack" },
+                  speed: { idle: 1, reach: 1.1, fever: 1.45 } },
+        dragon: { rotY: 0, h: 2.0, w: 3.3, y: 0.22, centerY: true, z: -0.05,
+                  anim: { idle: "Flying_Idle", reach: "Headbutt", fever: "Fast_Flying" },
+                  speed: { idle: 1, reach: 1, fever: 1.2 } },
+        cat:    { rotY: 0, h: 1.9, w: 2.6, y: -0.85, z: -0.05,
+                  anim: { idle: "Idle", reach: "Dance", fever: "Dance" },
+                  speed: { idle: 1, reach: 1, fever: 1.35 } },
+        robot:  { rotY: 0, h: 2.05, w: 2.7, y: -0.85, z: -0.05,
+                  anim: { idle: "Idle", reach: "Wave", fever: "Dance" },
+                  speed: { idle: 1, reach: 1, fever: 1.15 } },
+      };
+      let GLB_MODELS, GLTFLoader;
+      try {
+        if (typeof DecompressionStream === "undefined") return; // 舊瀏覽器：保留程序化模型
+        [{ GLB_MODELS }, { GLTFLoader }] = await Promise.all([
+          import("./models.js"),
+          // examples/jsm 內含裸 specifier "three"，jsdelivr 直連會失敗；
+          // 沿用本檔 RoomEnvironment/後製的 esm.sh 路徑（同為 r160）。
+          import("https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"),
+        ]);
+      } catch (e) { console.warn("GLB 角色載入失敗，保留程序化模型", e); return; }
+      const loader = new GLTFLoader();
+      const gunzip = async (b64) => {
+        const bin = atob(b64);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Response(new Blob([bytes]).stream()
+          .pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      };
+      await Promise.all(Object.entries(CONF).map(async ([kind, conf]) => {
+        const grp = characters3d[kind];
+        if (!grp || !GLB_MODELS[kind]) return;
+        const ud = grp.userData, fx = ud.fx || {};
+        let swapped = false;
+        try {
+          const buf = await gunzip(GLB_MODELS[kind]);
+          const gltf = await new Promise((res, rej) => loader.parse(buf, "", res, rej));
+          const model = gltf.scene;
+          // 內建動畫：以尾綴比對（Armature|TRex_Idle、CharacterArmature|Dance、Idle…）
+          const mixer = new THREE.AnimationMixer(model);
+          const actions = {};
+          for (const suffix of Object.values(conf.anim)) {
+            const clip = gltf.animations.find((a) =>
+              a.name === suffix || a.name.endsWith("_" + suffix) || a.name.endsWith("|" + suffix));
+            if (clip) actions[suffix] = mixer.clipAction(clip);
+          }
+          ud.glbMixer = mixer; ud.glbActions = actions;
+          ud.glbAnimMap = conf.anim; ud.glbSpeed = conf.speed; ud.glbCurrent = null;
+          const idleAction = actions[conf.anim.idle];
+          if (idleAction) { idleAction.reset().setEffectiveWeight(1).play();
+            ud.glbCurrent = idleAction; }
+          mixer.update(0); // idle 以權重 1 套首幀再量測（fadeIn 首幀是混合姿勢，尺寸不準）
+          // Box3 正規化：等比縮放到目標高/寬內，水平置中、底部（龍為中心）對齊
+          model.updateMatrixWorld(true);
+          const box = new THREE.Box3().setFromObject(model);
+          const size = box.getSize(new THREE.Vector3());
+          const center = box.getCenter(new THREE.Vector3());
+          if (!(size.y > 0)) throw new Error("empty GLB bounds");
+          const effW = size.x * Math.abs(Math.cos(conf.rotY))
+                     + size.z * Math.abs(Math.sin(conf.rotY));
+          const s = Math.min(conf.h / size.y, conf.w / Math.max(effW, 0.001));
+          const inner = new THREE.Group();
+          inner.scale.setScalar(s);
+          inner.position.set(-center.x * s,
+            conf.centerY ? conf.y - center.y * s : conf.y - box.min.y * s,
+            -center.z * s + (conf.z || 0));
+          inner.add(model);
+          const holder = new THREE.Group();
+          holder.rotation.y = conf.rotY;
+          holder.add(inner);
+          // 材質調整：壓低金屬感/環境反射防洗白；貓改白身（招財貓）
+          let clipPlane = null;
+          grp.traverse((o) => { if (!clipPlane && o.material && o.material.clippingPlanes)
+            clipPlane = o.material.clippingPlanes[0]; });
+          model.traverse((o) => {
+            o.renderOrder = 10;
+            if (o.isMesh) o.castShadow = true;
+            const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
+            for (const m of mats) {
+              if (clipPlane) m.clippingPlanes = [clipPlane];
+              m.depthWrite = true;
+              if ("envMapIntensity" in m) m.envMapIntensity = 0.35;
+              if (kind === "robot") { m.metalness = 0.35; m.roughness = 0.5; }
+              else if (!/eye/i.test(m.name || "")) { m.metalness = 0.05; m.roughness = 0.62; }
+              if (kind === "cat") {
+                if (m.name === "Cat_Main") m.color.set(0xf5efe0);        // 白身
+                else if (m.name === "Cat_Secondary") m.color.set(0xe6d3ae); // 奶油色斑紋
+                else if (m.name === "Ears") m.color.set(0xd84a68);       // 紅耳內
+              }
+            }
+          });
+          // 保留既有特效物件，其餘程序化身體隱藏（動畫段仍驅動隱藏部件，無害；
+          // jaw/eyeMat 等介面引用不變，整體搖擺/役物邏輯照舊作用在 grp 上）
+          const keep = new Set();
+          const keepFx = (o) => { if (o) keep.add(o); };
+          if (kind === "trex") { (fx.rings || []).forEach(keepFx); keepFx(fx.dust && fx.dust.points); }
+          if (kind === "dragon") {
+            keepFx(fx.fire && fx.fire.points); keepFx(fx.fireCore && fx.fireCore.points);
+            if (ud.smoke) { grp.attach(ud.smoke.points); keepFx(ud.smoke.points);
+              ud.smoke.points.position.set(0, 0.16, 0.92); }
+          }
+          if (kind === "cat") { keepFx(fx.coins && fx.coins.points);
+            keepFx(fx.sparkle && fx.sparkle.points); keepFx(fx.bell); keepFx(fx.koban); }
+          if (kind === "robot") { (fx.beams || []).forEach((b) => { grp.attach(b); keepFx(b); });
+            keepFx(fx.sparks && fx.sparks.points); }
+          for (const child of [...grp.children]) if (!keep.has(child)) child.visible = false;
+          grp.add(holder);
+          ud.glbHolder = holder;
+          swapped = true;
+          // 特效位置對齊 GLB 頭部/身體
+          if (kind === "trex") for (const ring of fx.rings || []) {
+            ring.position.x = 1.28; ring.position.y = 0.52; ring.userData.baseZ = 0.72; }
+          if (kind === "dragon") fx.fireOff = { x: 0, y: 0.14, z: -0.08 };
+          if (kind === "cat") {
+            // 紅項圈 + 金鈴 + 小判金幣貼身前（程序化配件，沿用 bell/koban 擺動動畫）
+            const collar = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.08, 14, 40),
+              new THREE.MeshPhysicalMaterial({ color: 0xc81e2e, roughness: 0.42, clearcoat: 0.6,
+                envMapIntensity: 0.35, depthWrite: true }));
+            collar.position.set(0, -0.32, 0.08); collar.rotation.x = Math.PI / 2 - 0.22;
+            collar.scale.set(1, 1, 0.95); collar.castShadow = true; collar.renderOrder = 10;
+            if (clipPlane) collar.material.clippingPlanes = [clipPlane];
+            grp.add(collar);
+            if (fx.bell) fx.bell.position.set(0, -0.40, 0.70);
+            if (fx.koban) { fx.koban.position.set(-0.46, -0.58, 0.80);
+              fx.koban.rotation.set(-0.10, 0.18, 0.10); fx.koban.userData.baseY = -0.58; }
+          }
+          if (kind === "robot") (fx.beams || []).forEach((b, i) =>
+            b.position.set(i === 0 ? -0.19 : 0.19, 0.70, 0.42)); // 雷射眼對齊 GLB 眼位
+        } catch (e) {
+          console.warn(`GLB 角色 ${kind} 載入失敗，保留程序化模型`, e);
+          if (!swapped) { // 還原程序化身體（雷射眼維持關閉，待動畫段分級開啟）
+            ud.glbMixer = null; ud.glbActions = null; ud.glbCurrent = null;
+            for (const child of grp.children) child.visible = true;
+            (fx.beams || []).forEach((b) => { b.visible = false; });
+          }
+        }
+      }));
+    }
     async function initThree() {
       try {
         const THREE = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
@@ -4474,12 +4735,15 @@ export default {
           three.composer = composer;
           three.bloom = bloom;
         } catch (e) { /* 無 Bloom 也能玩 */ }
+        loadGlbCharacters(THREE, characters3d); // 背景換上 GLB 角色，失敗保留程序化模型
       } catch (e) {
         three = null; // 退回 2D
       }
     }
     function renderThree(now) {
       const t = three;
+      const dtGlb = Math.min(0.05, Math.max(0, (now - (t._glbNow ?? now)) / 1000));
+      t._glbNow = now;
       // 相機輕微擺動增加景深，Fever 時震動
       const sway = Math.sin(now / 2600) * 0.14;
       t.camera.position.x = sway + (shake > 0 ? (Math.random() - 0.5) * shake * 0.012 : 0);
@@ -4616,6 +4880,10 @@ export default {
           const ud2 = grp.userData, fx = ud2.fx || {};
           const fxLvl = fever ? 3 : excited ? 2 : yLvl > 0 ? 1 : 0;
           const fxAmp = [0.35, 0.7, 1.15, 1.7][fxLvl]; // 強度倍率
+          if (ud2.glbMixer) { // GLB 內建動畫：待機/聽牌/Fever 切換（搖擺與特效照舊）
+            setGlbAnim(ud2, fxLvl >= 3 ? "fever" : fxLvl >= 2 ? "reach" : "idle");
+            ud2.glbMixer.update(dtGlb);
+          }
           if (ud2.paw) // 招財手：級別越高揮越快越大
             ud2.paw.rotation.z = -0.15 + Math.sin(now / [340, 260, 165, 110][fxLvl]) * (0.34 + fxLvl * 0.17);
           if (ud2.orbit) { ud2.orbit.rotation.y = now / (3000 - fxLvl * 550); ud2.orbit.position.y = Math.sin(now / 700) * 0.05; }
@@ -4649,7 +4917,7 @@ export default {
               if (!on) return;
               const sc = 0.55 + life * (1.5 + fxLvl * 0.55);
               ring.scale.set(sc, sc * 0.82, 1);
-              ring.position.z = 1.18 + life * 0.85;
+              ring.position.z = (ring.userData.baseZ ?? 1.18) + life * 0.85;
               ring.material.opacity = (1 - life) * (0.30 + fxLvl * 0.20);
               ring.material.color.setHSL(0.09 - fxLvl * 0.012, 1, 0.68);
             });
@@ -4673,13 +4941,14 @@ export default {
               w.g.rotation.x = Math.sin(now / 520) * 0.05 * fxAmp;
             }
             const stream = (f, spread, speed) => { // 噴火粒子錐（drawRange 上限）
+              const off = fx.fireOff || { x: 0, y: 0, z: 0 }; // GLB 龍口位置偏移
               f.points.geometry.setDrawRange(0, Math.floor(f.n * [0.12, 0.4, 0.75, 1][fxLvl]));
               for (let i = 0; i < f.n; i++) {
                 const life = (now / speed + f.seed[i]) % 1;
                 const ang = f.seed[i] * 39.7, rr = life * spread * (0.4 + (f.seed[i] * 7) % 0.6);
-                f.pos[i*3] = Math.cos(ang) * rr;
-                f.pos[i*3+1] = -0.02 - life * 0.30 + Math.sin(ang) * rr * 0.8 + life * life * 0.35;
-                f.pos[i*3+2] = 1.02 + life * (1.05 + fxLvl * 0.28);
+                f.pos[i*3] = off.x + Math.cos(ang) * rr;
+                f.pos[i*3+1] = off.y - 0.02 - life * 0.30 + Math.sin(ang) * rr * 0.8 + life * life * 0.35;
+                f.pos[i*3+2] = off.z + 1.02 + life * (1.05 + fxLvl * 0.28);
               }
               f.points.geometry.attributes.position.needsUpdate = true;
               f.points.material.opacity = [0.25, 0.55, 0.85, 1][fxLvl];
@@ -4828,13 +5097,13 @@ export default {
       last = now;
       const effRate = mode === "fever" ? Math.max(fireRate, 1.6) : fireRate; // Fever 期間不停發射
       maybeOpenUpgrade();
-      const firing = effRate > 0.01 && !upgradeOpen && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden;
+      const firing = effRate > 0.01 && !upgradeOpen && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden && $("pk-gameover").hidden;
       if (firing && now - lastFire > 1000 / effRate) fire(); // 全自動，速度由左滾輪控制
       for (const k in skillCd) if (skillCd[k] > 0) skillCd[k] = Math.max(0, skillCd[k] - dt);
       for (const k in skillOn) if (skillOn[k] > 0) skillOn[k] = Math.max(0, skillOn[k] - dt);
       step(skillOn.slow > 0 ? dt * 0.35 : dt); // 時間減速：物理+轉輪慢動作
       syncChanceBtn();
-      if ((loopBody._ui = (loopBody._ui || 0) + dt) > 0.2) { loopBody._ui = 0; updateSkillUI(); }
+      if ((loopBody._ui = (loopBody._ui || 0) + dt) > 0.2) { loopBody._ui = 0; updateSkillUI(); checkGameOver(); }
       lightFlash = Math.max(0, lightFlash - dt * 2.6);
       const reachNow = !!(spin && spin.reach);
       if (reachNow !== loop._reach) {

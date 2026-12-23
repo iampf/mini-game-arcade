@@ -442,3 +442,14 @@
 @media (max-width: 560px) { .pk-upgrade-cards { grid-template-columns: 1fr; } .pk-upgrade-card { padding: 10px; } }
 @keyframes pk-pity-pop { 0% { transform: scale(1); } 35% { transform: scale(1.45); color: #ffe74c; } 100% { transform: scale(1); } }
 .pk-pity-pop { display: inline-block; animation: pk-pity-pop .7s ease-out; }
+
+/* 每日任務 + 遊戲結束面板 + 補充禁用 */
+.pk-daily { margin-top: 8px; font-size: .8rem; color: #cfe8f5; }
+.pk-daily-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
+.pk-daily-row.done { opacity: .55; }
+.pk-daily-row em { color: #76ff03; font-style: normal; font-weight: 700; }
+.pk-gameover-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; text-align: center; }
+.pk-gameover-stats div { background: rgba(255,255,255,.07); border-radius: 12px; padding: 10px 4px; }
+.pk-gameover-stats small { display: block; color: #a9c6de; font-size: .72rem; margin-bottom: 4px; }
+.pk-gameover-stats b { color: #ffe74c; font-size: 1.25rem; }
+#pk-refill:disabled { opacity: .45; cursor: not-allowed; }
