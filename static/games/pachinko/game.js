@@ -89,7 +89,7 @@ const I18N = {
     lcdFx: "液晶背景動畫", lcdDance: "💃 角色跳舞", lcdVolcano: "🌋 火山爆發", lcdFireworks: "🎆 煙火", lcdAurora: "🌌 極光", lcdNone: "無",
     bgm: "背景音樂", bgmElectro: "🎹 輕快電子", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 爵士", bgmSpace: "🪐 太空氛圍", bgmOff: "關閉", bgmVol: "音樂音量", muteBgm: "背景音樂靜音", muteSfx: "音效靜音",
     refillBtn: "補充 +500（剩 {0} 次）", dailyTitle: "📋 每日任務（合計 +1000）", dailyShots: "發射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大當 {0}/{1}（+{2}）", dailyDone: "✓ 已領", dailyClaimed: "📋 每日任務完成 +{0} 顆！", gameOverTitle: "🎮 遊戲結束", gameOverScore: "本局最高分", gameOverJackpots: "大當次數", gameOverShots: "發射數", restart: "🔄 重來（1000 顆）",
-    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
+    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", pickModeTitle: "🎮 選擇模式", pickInfiniteDesc: "一直射鋼珠累積分數，挑戰排行榜最高分", pickCampaignDesc: "10 關魔王等你挑戰，打倒魔王晉級下一關", skillsReset: "🔄 技能已重置", stageRefill: "🎁 過關補充 +{0} 顆鋼珠！", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -127,7 +127,7 @@ const I18N = {
     lcdFx: "液晶背景アニメ", lcdDance: "💃 キャラダンス", lcdVolcano: "🌋 火山噴火", lcdFireworks: "🎆 花火", lcdAurora: "🌌 オーロラ", lcdNone: "なし",
     bgm: "BGM", bgmElectro: "🎹 軽快エレクトロ", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 ジャズ", bgmSpace: "🪐 宇宙アンビエント", bgmOff: "オフ", bgmVol: "音楽音量", muteBgm: "BGMミュート", muteSfx: "効果音ミュート",
     refillBtn: "補充 +500（残り{0}回）", dailyTitle: "📋 デイリー任務（合計+1000）", dailyShots: "発射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大当たり {0}/{1}（+{2}）", dailyDone: "✓ 受取済", dailyClaimed: "📋 デイリー任務達成 +{0}個！", gameOverTitle: "🎮 ゲームオーバー", gameOverScore: "今回の最高得点", gameOverJackpots: "大当たり回数", gameOverShots: "発射数", restart: "🔄 リスタート（1000個）",
-    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
+    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", pickModeTitle: "🎮 モード選択", pickInfiniteDesc: "玉を打ち続けてスコアを稼ぎ、ランキング上位を目指そう", pickCampaignDesc: "全10ステージのボスを倒して次へ進もう", skillsReset: "🔄 スキルをリセット", stageRefill: "🎁 クリア補充 +{0}個！", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -165,7 +165,7 @@ const I18N = {
     lcdFx: "LCD background animation", lcdDance: "💃 Character dance", lcdVolcano: "🌋 Volcano", lcdFireworks: "🎆 Fireworks", lcdAurora: "🌌 Aurora", lcdNone: "None",
     bgm: "Background music", bgmElectro: "🎹 Upbeat Electro", bgmEnka: "🎤 Showa Enka", bgmJazz: "🎷 Jazz", bgmSpace: "🪐 Space Ambient", bgmOff: "Off", bgmVol: "Music volume", muteBgm: "Mute music", muteSfx: "Mute sound FX",
     refillBtn: "Refill +500 ({0} left)", dailyTitle: "📋 Daily tasks (+1000 total)", dailyShots: "Shots {0}/{1} (+{2})", dailyAwards: "Prizes {0}/{1} (+{2})", dailyJackpot: "Jackpots {0}/{1} (+{2})", dailyDone: "✓ Claimed", dailyClaimed: "📋 Daily task done +{0} balls!", gameOverTitle: "🎮 Game Over", gameOverScore: "Best score this run", gameOverJackpots: "Jackpots", gameOverShots: "Shots fired", restart: "🔄 Restart (1000 balls)",
-    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", serverRank: "Server-verified board", localRank: "Local board (unverified)",
+    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", pickModeTitle: "🎮 Choose Mode", pickInfiniteDesc: "Keep firing balls to build your score and climb the leaderboard", pickCampaignDesc: "Battle bosses across 10 stages — defeat each to advance", skillsReset: "🔄 Skills reset", stageRefill: "🎁 Stage clear refill +{0} balls!", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", serverRank: "Server-verified board", localRank: "Local board (unverified)",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -404,6 +404,17 @@ export default {
           <div class="pk-stage-grid" id="pk-stage-grid"></div>
         </div>
       </div>
+      <div class="pk-modal" id="pk-mode-pick" hidden>
+        <div class="pk-box pk-mode-pick-box">
+          <h3>${t("pickModeTitle")}</h3>
+          <button class="pk-mode-card pk-mode-card-infinite" id="pk-pick-infinite">
+            <b>${t("modeInfinite")}</b><small>${t("pickInfiniteDesc")}</small>
+          </button>
+          <button class="pk-mode-card pk-mode-card-campaign" id="pk-pick-campaign">
+            <b>${t("modeCampaign")}</b><small>${t("pickCampaignDesc")}</small>
+          </button>
+        </div>
+      </div>
       <div class="pk-modal" id="pk-rank" hidden>
         <div class="pk-box pk-rank-box">
           <button class="pk-close" id="pk-rank-close">✕</button>
@@ -611,14 +622,14 @@ export default {
       const data = Object.fromEntries(new FormData(e.target).entries());
       try {
         await login(String(data.username).trim(), String(data.password));
-        $("pk-auth").hidden = true; acStartRun();
-        setLayout(me.layout); checkSignin();
+        $("pk-auth").hidden = true;
+        setLayout(me.layout); showModePick();
         $("pk-auth-error").textContent = "";
       } catch (err) {
         $("pk-auth-error").textContent = err.message;
       }
     });
-    $("pk-guest").addEventListener("click", () => { guest(); $("pk-auth").hidden = true; acStartRun(); setLayout(me.layout); checkSignin(); });
+    $("pk-guest").addEventListener("click", () => { guest(); $("pk-auth").hidden = true; setLayout(me.layout); showModePick(); });
     $("pk-account-btn").addEventListener("click", () => {
       saveMe();
       try { localStorage.removeItem(SESSION_KEY); } catch (e) { /* ignore */ }
@@ -1120,6 +1131,7 @@ export default {
       lightFlash = Math.max(lightFlash, 1);
     }
     let balls = [], sparks = [], floaters = [], confetti = [], pocketFlashes = [];
+    let bossFx = []; // 闖關攻擊特效：{kind:beam|flame|missile, x,y,tx,ty,t,dur,dmg,weak}
     let feverTextT = 0;
     let power = 0.42, fireRate = 1.6, lastFire = 0; // 全自動發射：速度 0-4 顆/秒（0=停）
     let mode = "normal"; // normal | fever | rush | jitan
@@ -1153,14 +1165,36 @@ export default {
       $("pk-boss-hp").style.width = Math.max(0, boss.hp / boss.maxHp * 100) + "%";
       $("pk-boss-hp-num").textContent = `${t("bossHp")} ${Math.max(0, Math.ceil(boss.hp))} / ${boss.maxHp}`;
     }
+    function resetSkills() { // 切換模式：Roguelike 升級 + 主動技能能量/冷卻/持續全部重來
+      if (!me) return;
+      me.runUpgrades = {}; me.runShots = 0; me.energy = 0;
+      for (const k in skillCd) skillCd[k] = 0;
+      for (const k in skillOn) skillOn[k] = 0;
+      upgradeOpen = false; $("pk-upgrade").hidden = true;
+      renderUpgrades(); updateSkillUI();
+    }
+    function spawnBossFx(dmg, kind, weak) { // 從盤面下方朝魔王（液晶中央）發射
+      const fxKind = kind === "jackpot" || kind === "v" ? "missile"
+        : kind === "heso" || kind === "attacker" ? "beam"
+        : kind === "tulip" ? "flame"
+        : ["beam", "flame", "missile"][Math.floor(Math.random() * 3)];
+      const n = kind === "jackpot" ? 5 : weak ? 3 : 1;
+      for (let i = 0; i < n; i++)
+        bossFx.push({ kind: fxKind, x: W / 2 + (i - (n - 1) / 2) * 56 + (Math.random() - 0.5) * 24,
+          y: H - 46, tx: LCD.x + LCD.w / 2 + (Math.random() - 0.5) * 90,
+          ty: LCD.y + LCD.h * 0.42 + (Math.random() - 0.5) * 60,
+          t: -i * 0.09, dur: fxKind === "beam" ? 0.22 : 0.42, dmg: i === 0 ? dmg : 0, weak });
+      if (bossFx.length > 40) bossFx.splice(0, bossFx.length - 40);
+    }
     function bossDamage(amount, kind) {
       if (!boss || amount <= 0) return;
       const now = performance.now();
       if (now < boss.shieldUntil && kind !== "jackpot") { flash(t("bossShield")); return; }
+      const weak = kind === weakOf();
       let dmg = amount;
-      if (kind === weakOf()) dmg *= 3;
+      if (weak) dmg *= 3;
       boss.hp -= dmg;
-      floaters.push({ x: W / 2, y: 150, text: "-" + Math.round(dmg), life: 1 });
+      spawnBossFx(Math.round(dmg), kind, weak);
       shake = Math.max(shake, 5); lightFlash = Math.max(lightFlash, 0.7);
       if (boss.hp <= 0) {
         const def = boss.def, stage = boss.stage;
@@ -1169,7 +1203,10 @@ export default {
         me.campaign.unlocked = Math.max(me.campaign.unlocked, Math.min(10, stage + 1));
         const reward = first ? def.reward : Math.round(def.reward / 2);
         me.balls += reward;
+        const refill = stage < 10 ? Math.max(0, START_BALLS - me.balls) : 0; // 進下一關補到至少 1000 顆，確保夠打
+        if (refill > 0) me.balls += refill;
         flash(t("bossDown", def.name, reward), "win");
+        if (refill > 0) setTimeout(() => flash(t("stageRefill", refill), "win"), 1900);
         boss = null; saveMe(); applyMe(); syncBossUI();
         if (stage < 10) setTimeout(() => { if (me && me.playMode === "campaign") startStage(stage + 1); }, 1600);
         return;
@@ -1204,8 +1241,9 @@ export default {
       }
       shake = Math.max(shake, 8); saveMe(); applyMe();
     }
-    function startStage(stage) {
+    function startStage(stage, fromModeSwitch) {
       if (!me) return;
+      if (fromModeSwitch) resetSkills();
       stage = Math.max(1, Math.min(10, stage));
       const def = CAMPAIGN[stage - 1];
       if (!savedPrefs) savedPrefs = { character: me.character, theme: me.theme, layout: me.layout };
@@ -1214,10 +1252,11 @@ export default {
       boss = { stage, def, hp: def.hp, maxHp: def.hp, sealedUntil: 0, shieldUntil: 0,
                nextCounter: def.every, enraged: false, weakIdx: 0, weakT: 0 };
       setLayout(def.layout); applyMe(); saveMe(); syncBossUI();
-      flash(`⚔️ ${t("stageN", stage)} ${def.name}`);
+      flash(`⚔️ ${t("stageN", stage)} ${def.name}` + (fromModeSwitch ? " · " + t("skillsReset") : ""));
     }
     function exitCampaign() {
-      boss = null;
+      boss = null; bossFx = [];
+      resetSkills(); flash(t("skillsReset"));
       if (me) {
         me.playMode = "infinite";
         if (savedPrefs) { me.character = savedPrefs.character; me.theme = savedPrefs.theme; setLayout(savedPrefs.layout); }
@@ -1238,9 +1277,24 @@ export default {
       root.querySelectorAll(".pk-stage-btn").forEach((btn) =>
         btn.addEventListener("click", () => {
           $("pk-stage-modal").hidden = true;
-          startStage(+btn.dataset.stage);
+          startStage(+btn.dataset.stage, !boss);
         }));
     }
+    function showModePick() { if (me) $("pk-mode-pick").hidden = false; }
+    function pickInfinite() {
+      $("pk-mode-pick").hidden = true;
+      if (boss || (me && me.playMode === "campaign")) exitCampaign();
+      else { resetSkills(); if (me) { me.playMode = "infinite"; saveMe(); applyMe(); } syncBossUI(); acStartRun(); }
+      checkSignin();
+    }
+    function pickCampaign() {
+      $("pk-mode-pick").hidden = true;
+      resetSkills();
+      renderStages(); $("pk-stage-modal").hidden = false;
+      checkSignin();
+    }
+    $("pk-pick-infinite").addEventListener("click", pickInfinite);
+    $("pk-pick-campaign").addEventListener("click", pickCampaign);
     $("pk-mode-infinite").addEventListener("click", () => { if (boss || (me && me.playMode === "campaign")) exitCampaign(); });
     $("pk-mode-campaign").addEventListener("click", () => { renderStages(); $("pk-stage-modal").hidden = false; });
     $("pk-stage-close").addEventListener("click", () => { $("pk-stage-modal").hidden = true; });
@@ -1303,9 +1357,8 @@ export default {
       } catch (e) { /* 本機榜後備 */ }
     }
     setLayout((me && me.layout) || "classic");
-    if (me && me.playMode === "campaign") startStage(me.campaign.stage);
-    else { syncBossUI(); acStartRun(); }
-    if ($("pk-auth").hidden) setTimeout(checkSignin, 600);
+    syncBossUI(); // 進場先選模式，選完才開始（不自動進上次模式）
+    if ($("pk-auth").hidden) showModePick();
     function updateLayoutDesc() {
       const el = $("pk-layout-desc");
       if (el) el.textContent = t(LAYOUT_DESCS[currentLayout] || "layoutDescClassic");
@@ -1338,7 +1391,7 @@ export default {
     }
     function maybeOpenUpgrade() { // Fever/彈窗期間不打斷，之後再跳
       if (!me || upgradeOpen || (me.runShots | 0) < 200) return;
-      if (mode === "fever" || !$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden || !$("pk-gameover").hidden) return;
+      if (mode === "fever" || !$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden || !$("pk-gameover").hidden || !$("pk-mode-pick").hidden) return;
       const pool = UPGRADES.filter((id) => upLv(id) < UP_MAX);
       if (!pool.length) { me.runShots = 0; saveMe(); renderUpgrades(); return; }
       const picks = [];
@@ -1863,6 +1916,24 @@ export default {
         if (!b.rail && Math.random() < 0.35) sparks.push({ x: b.x + (Math.random() - 0.5) * 8, y: b.y + 4, life: 0.7 });
       balls = balls.filter((b) => b.y < H + 30);
       sparks = sparks.filter((s) => (s.life -= dt * 3.2) > 0);
+      bossFx = bossFx.filter((f) => {
+        f.t += dt;
+        if (f.t >= f.dur && !f.hit) { // 命中魔王：爆發粒子 + 傷害數字
+          f.hit = true;
+          for (let i = 0; i < (f.weak ? 26 : 14); i++) {
+            const a = Math.random() * Math.PI * 2, v = 60 + Math.random() * 220;
+            confetti.push({ x: f.tx, y: f.ty, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 60,
+              rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 12, life: 0.9,
+              color: f.kind === "flame" ? ["#ff5722", "#ff9800", "#ffc107"][i % 3]
+                : f.kind === "beam" ? ["#00e5ff", "#ffffff", "#69f0ae"][i % 3]
+                : ["#ffd700", "#ff4081", "#ffffff"][i % 3] });
+          }
+          if (f.dmg > 0) floaters.push({ x: f.tx, y: f.ty - 30, text: "-" + f.dmg + (f.weak ? "!" : ""), life: 1.15, big: f.weak });
+          shake = Math.max(shake, f.weak ? 7 : 4);
+          return false;
+        }
+        return f.t < f.dur;
+      });
       floaters = floaters.filter((f) => { f.y -= 42 * dt; return (f.life -= dt * 0.9) > 0; });
       pocketFlashes = pocketFlashes.filter((f) => (f.life -= dt * 2.4) > 0);
       confetti = confetti.filter((c) => {
@@ -2650,11 +2721,49 @@ export default {
         g.fillStyle = "rgba(255,255,255,.95)";
         g.beginPath(); g.arc(b.x - 2.2, b.y - 2.6, 1.7, 0, Math.PI * 2); g.fill();
       }
-      // 浮動得分文字
-      g.font = "bold 19px sans-serif"; g.textAlign = "center";
+      // 闖關攻擊特效：光線 / 火焰 / 飛彈（盤面下方 → 魔王）
+      for (const f of bossFx) {
+        if (f.t < 0) continue;
+        const k = Math.min(1, f.t / f.dur), e = 1 - (1 - k) * (1 - k);
+        const cx = f.x + (f.tx - f.x) * e, cy = f.y + (f.ty - f.y) * e - Math.sin(k * Math.PI) * 46;
+        g.save();
+        if (f.kind === "beam") { // 光線：起點到命中點的發光直線 + 光球
+          const grad = g.createLinearGradient(f.x, f.y, cx, cy);
+          grad.addColorStop(0, "rgba(0,229,255,0)"); grad.addColorStop(1, "rgba(160,255,240,.95)");
+          g.strokeStyle = grad; g.lineWidth = f.weak ? 9 : 6; g.lineCap = "round";
+          g.shadowColor = "#00e5ff"; g.shadowBlur = 18;
+          g.beginPath(); g.moveTo(f.x, f.y); g.lineTo(cx, cy); g.stroke();
+          g.fillStyle = "#ffffff"; g.beginPath(); g.arc(cx, cy, f.weak ? 11 : 8, 0, Math.PI * 2); g.fill();
+        } else if (f.kind === "flame") { // 火焰：拖尾火球
+          for (let i = 5; i >= 0; i--) {
+            const kk = Math.max(0, k - i * 0.045), ee = 1 - (1 - kk) * (1 - kk);
+            const px = f.x + (f.tx - f.x) * ee, py = f.y + (f.ty - f.y) * ee - Math.sin(kk * Math.PI) * 46;
+            g.globalAlpha = 0.32 + (5 - i) * 0.13;
+            g.fillStyle = ["#ff5722", "#ff9800", "#ffc107", "#fff176"][Math.min(3, i >> 1)];
+            g.shadowColor = "#ff6d00"; g.shadowBlur = 16;
+            g.beginPath(); g.arc(px, py, (f.weak ? 17 : 13) - i * 1.8, 0, Math.PI * 2); g.fill();
+          }
+          g.globalAlpha = 1;
+        } else { // 飛彈：彈體 + 尾焰 + 煙跡
+          const ang = Math.atan2(f.ty - f.y, f.tx - f.x);
+          g.translate(cx, cy); g.rotate(ang);
+          g.shadowColor = "#ffd700"; g.shadowBlur = 14;
+          g.fillStyle = "#eceff1"; g.beginPath(); g.ellipse(0, 0, 17, 6.5, 0, 0, Math.PI * 2); g.fill();
+          g.fillStyle = "#e53935"; g.beginPath(); g.moveTo(17, 0); g.lineTo(7, -6.5); g.lineTo(7, 6.5); g.closePath(); g.fill();
+          g.fillStyle = "#ff9800"; g.beginPath(); g.moveTo(-16, 0); g.lineTo(-30 - Math.random() * 10, -4.5); g.lineTo(-30 - Math.random() * 10, 4.5); g.closePath(); g.fill();
+          g.fillStyle = "#90a4ae"; g.fillRect(-12, -11, 7, 6); g.fillRect(-12, 5, 7, 6);
+        }
+        g.restore();
+      }
+      g.globalAlpha = 1; g.shadowBlur = 0;
+      // 浮動得分文字（傷害數字加深色描邊保可讀）
+      g.textAlign = "center";
       for (const f of floaters) {
-        g.globalAlpha = Math.max(0, f.life);
-        g.fillStyle = "#ffe74c";
+        g.font = f.big ? "900 30px sans-serif" : "bold 19px sans-serif";
+        g.globalAlpha = Math.max(0, Math.min(1, f.life));
+        g.lineWidth = 5; g.strokeStyle = "rgba(20,8,0,.9)";
+        g.strokeText(f.text, f.x, f.y);
+        g.fillStyle = f.big ? "#ff5252" : "#ffe74c";
         g.shadowColor = "#ff9100"; g.shadowBlur = 10;
         g.fillText(f.text, f.x, f.y);
         g.shadowBlur = 0;
@@ -5802,7 +5911,7 @@ export default {
       last = now;
       const effRate = mode === "fever" ? Math.max(fireRate, 1.6) : fireRate; // Fever 期間不停發射
       maybeOpenUpgrade();
-      const firing = effRate > 0.01 && !upgradeOpen && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden && $("pk-gameover").hidden && $("pk-stage-modal").hidden;
+      const firing = effRate > 0.01 && !upgradeOpen && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden && $("pk-gameover").hidden && $("pk-stage-modal").hidden && $("pk-mode-pick").hidden;
       if (firing && now - lastFire > 1000 / effRate) fire(); // 全自動，速度由左滾輪控制
       for (const k in skillCd) if (skillCd[k] > 0) skillCd[k] = Math.max(0, skillCd[k] - dt);
       for (const k in skillOn) if (skillOn[k] > 0) skillOn[k] = Math.max(0, skillOn[k] - dt);

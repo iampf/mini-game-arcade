@@ -483,3 +483,73 @@
     width: min(98vw, calc((100dvh - 395px) * 0.6667 + 16px));
   }
 }
+
+/* 模式選擇畫面：進場先選闖關/無限，大按鈕附說明 */
+.pk-mode-pick-box { max-width: 440px; }
+.pk-mode-card {
+  display: flex; flex-direction: column; align-items: center; gap: 6px;
+  width: 100%; padding: 20px 16px; margin-bottom: 14px; border-radius: 16px;
+  cursor: pointer; font-family: inherit; color: #fff; text-align: center;
+  transition: transform .12s ease, box-shadow .12s ease;
+}
+.pk-mode-card b { font-size: 1.45rem; font-weight: 900; text-shadow: 0 2px 6px rgba(0,0,0,.55); }
+.pk-mode-card small { font-size: .92rem; line-height: 1.45; color: #ffffff; opacity: .96; text-shadow: 0 1px 4px rgba(0,0,0,.6); }
+.pk-mode-card-infinite {
+  background: linear-gradient(135deg, #00838f, #1565c0);
+  border: 3px solid #4dd0e1; box-shadow: 0 0 24px rgba(0,229,255,.5);
+}
+.pk-mode-card-campaign {
+  background: linear-gradient(135deg, #ad1457, #6a1b9a);
+  border: 3px solid #ffd75e; box-shadow: 0 0 24px rgba(255,215,94,.5);
+  margin-bottom: 2px;
+}
+.pk-mode-card:hover, .pk-mode-card:active { transform: scale(1.03); }
+
+/* HUD 全面提亮：高對比白字 + 深色底/描邊，小字也看得清
+   （排行榜、補充+500、模式切換、保底、技能、每日任務、設定等） */
+.pk-machine .pk-hud {
+  color: #ffffff; font-weight: 700;
+  background: linear-gradient(180deg, rgba(4,10,26,.97), rgba(4,10,26,.9));
+  border: 1px solid rgba(120,230,255,.75);
+  text-shadow: 0 1px 3px rgba(0,0,0,.95), 0 0 6px rgba(0,0,0,.8);
+}
+.pk-machine .pk-hud b { color: #ffe74c; }
+.pk-machine .pk-hud button,
+.pk-machine .pk-actions button,
+.pk-machine .pk-mode-toggle button {
+  color: #ffffff !important; font-weight: 800;
+  background: linear-gradient(180deg, #24507e, #12365e) !important;
+  border: 1.5px solid #7fd8ff !important;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
+}
+.pk-machine .pk-mode-toggle button { opacity: .82; }
+.pk-machine .pk-mode-toggle button.active {
+  opacity: 1; outline: 2px solid #ffd75e;
+  background: linear-gradient(180deg, #8e24aa, #5e35b1) !important;
+}
+#pk-refill:not(:disabled) {
+  background: linear-gradient(180deg, #2e9e4f, #166b32) !important;
+  border-color: #8dffab !important;
+}
+#pk-refill:disabled { opacity: .55; color: #e8f4ff !important; }
+.pk-pity { color: #ffd166; text-shadow: 0 1px 3px rgba(0,0,0,.95); }
+.pk-console, .pk-console label, .pk-dial-label { color: #ffffff; }
+.pk-dial-hint, .pk-layout-desc { color: #d6ecff; }
+.pk-skill small { color: #ffffff; font-weight: 700; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+.pk-energy { color: #ffe74c; font-weight: 800; text-shadow: 0 1px 3px rgba(0,0,0,.9); }
+.pk-upgrades { color: #ffe9a8; font-weight: 700; }
+.pk-daily { color: #ffffff; }
+.pk-daily-row.done { opacity: .75; }
+#pk-settings-btn { color: #ffffff; font-weight: 800; background: rgba(18,54,94,.9); border-color: #7fd8ff; }
+.pk-boss { background: rgba(16,4,24,.88); border: 1px solid rgba(255,215,94,.6); }
+.pk-boss-head { color: #ffe74c; font-weight: 800; text-shadow: 0 1px 3px rgba(0,0,0,.95); }
+.pk-boss small { color: #ffffff; opacity: 1; font-weight: 700; }
+.pk-box .hint, .pk-close, .pk-tabs button, #pk-guest { color: #d6ecff; }
+.pk-rank-name em { color: #d6ecff; }
+.pk-signin-day small, .pk-gameover-stats small, .pk-upgrade-card small { color: #d6ecff; }
+@media (max-width: 640px) {
+  .pk-mode-card { padding: 16px 12px; }
+  .pk-mode-card b { font-size: 1.25rem; }
+  .pk-mode-card small { font-size: .86rem; }
+}
