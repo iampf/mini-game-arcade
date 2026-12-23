@@ -2475,11 +2475,13 @@ export default {
        中央役物改為真正的 3D 物件（金屬材質 + 環境光 + 陰影）。
        CDN 載入失敗時自動退回 2D Canvas。 */
     /* ---------- CC0 GLB 中央角色 ----------
-       models.js 內嵌四隻 CC0 GLB（gzip+base64 合計約 525KB）：暴龍/火龍/貓/機器人
-       取代程序化模型（泡泡保留）。程序化模型先顯示，GLB 載入成功才換上；
-       任一步失敗（無 DecompressionStream、CDN 失敗、解析錯誤）保留程序化 fallback。
-       既有特效（聲波環/噴火/金幣雨/雷射眼）與整體搖擺/役物邏輯不變，
-       角色動作改用模型內建動畫（AnimationMixer，idle/reach/fever 切換）。 */
+       models.js 內嵌五隻 Hunyuan3D 生成 GLB（gzip+base64 合計約 1.77MB）：
+       暴龍/火龍/招財貓/機器人/泡泡，取代程序化模型。程序化模型先顯示，
+       GLB 載入成功才換上；任一步失敗（無 DecompressionStream、CDN 失敗、
+       解析錯誤）保留程序化 fallback。白模無紋理，頂點色已烘焙底色，
+       再套程序貼圖/材質；無內建動畫，整體動作（俯衝/搖擺/招手搖晃/
+       懸浮）依期待等級分級，既有特效（聲波環/噴火/金幣雨/雷射眼/
+       彩虹光暈）保留。 */
     function setGlbAnim(ud, state) {
       const acts = ud.glbActions;
       if (!acts) return;
@@ -2498,15 +2500,14 @@ export default {
         // Hunyuan 白模：頭朝 +Z、長尾 -Z、無內建動畫（anim 空，咆哮用整體俯衝搖頭）
         trex:   { rotY: 0.62, h: 2.1, w: 3.3, y: -0.72, z: -0.05,
                   anim: {}, speed: {} },
-        dragon: { rotY: 0, h: 2.0, w: 3.3, y: 0.22, centerY: true, z: -0.05,
-                  anim: { idle: "Flying_Idle", reach: "Headbutt", fever: "Fast_Flying" },
-                  speed: { idle: 1, reach: 1, fever: 1.2 } },
+        dragon: { rotY: 0.12, h: 2.0, w: 3.3, y: -0.85, z: -0.05,
+                  anim: {}, speed: {} },
         cat:    { rotY: 0, h: 1.9, w: 2.6, y: -0.85, z: -0.05,
-                  anim: { idle: "Idle", reach: "Dance", fever: "Dance" },
-                  speed: { idle: 1, reach: 1, fever: 1.35 } },
+                  anim: {}, speed: {} },
         robot:  { rotY: 0, h: 2.05, w: 2.7, y: -0.85, z: -0.05,
-                  anim: { idle: "Idle", reach: "Wave", fever: "Dance" },
-                  speed: { idle: 1, reach: 1, fever: 1.15 } },
+                  anim: {}, speed: {} },
+        bubble: { rotY: 0, h: 1.55, w: 2.6, y: 0.15, centerY: true, z: -0.05,
+                  anim: {}, speed: {} },
       };
       let GLB_MODELS, GLTFLoader;
       try {
@@ -2536,6 +2537,27 @@ export default {
           x.strokeStyle = `rgba(40,42,26,${0.18 + rnd() * 0.2})`; x.lineWidth = 1.6; x.stroke();
           x.beginPath(); x.arc(cx + (ry % 26 ? 7 : 0), ry - 1.5, 8.5, 0.15 * Math.PI, 0.85 * Math.PI);
           x.strokeStyle = "rgba(255,250,225,.16)"; x.lineWidth = 1; x.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      })();
+      // 中性程序貼圖（細噪點+鱗弧，近白底不改頂點色色相）：火龍/招財貓/機器人共用
+      const neutralTex = (() => {
+        const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
+        const x = c.getContext("2d"); let seed = 13579;
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        x.fillStyle = "#e8e6e0"; x.fillRect(0, 0, N, N);
+        for (let i = 0; i < 260; i++) {
+          const bx = rnd() * N, by = rnd() * N, br = 14 + rnd() * 70;
+          const g = x.createRadialGradient(bx, by, 0, bx, by, br);
+          const tone = ["190,186,176", "225,222,214", "168,164,154", "240,238,232"][Math.floor(rnd() * 4)];
+          g.addColorStop(0, `rgba(${tone},${0.10 + rnd() * 0.18})`); g.addColorStop(1, `rgba(${tone},0)`);
+          x.fillStyle = g; x.beginPath(); x.arc(bx, by, br, 0, 7); x.fill();
+        }
+        for (let ry = -8; ry < N + 16; ry += 13) for (let cx = -8; cx < N + 16; cx += 15) {
+          x.beginPath(); x.arc(cx + (ry % 26 ? 7 : 0), ry, 8.5, 0.1 * Math.PI, 0.9 * Math.PI);
+          x.strokeStyle = `rgba(90,88,80,${0.10 + rnd() * 0.14})`; x.lineWidth = 1.4; x.stroke();
         }
         const tex = new THREE.CanvasTexture(c);
         tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
@@ -2590,34 +2612,35 @@ export default {
           const holder = new THREE.Group();
           holder.rotation.y = conf.rotY;
           holder.add(inner);
-          // 材質調整：壓低金屬感/環境反射防洗白；貓改白身（招財貓）
+          // 材質調整：白模換程序材質（頂點色底色 x 程序貼圖 + bump），依角色分級
           let clipPlane = null;
           grp.traverse((o) => { if (!clipPlane && o.material && o.material.clippingPlanes)
             clipPlane = o.material.clippingPlanes[0]; });
+          const MATS = {
+            trex:   { map: trexSkinTex, bumpMap: trexSkinTex, bumpScale: 0.6,
+                      roughness: 0.58, metalness: 0.02, clearcoat: 0.35, clearcoatRoughness: 0.5,
+                      envMapIntensity: 0.45 },
+            dragon: { map: neutralTex, bumpMap: neutralTex, bumpScale: 0.5,
+                      roughness: 0.55, metalness: 0.02, clearcoat: 0.3, clearcoatRoughness: 0.5,
+                      envMapIntensity: 0.45 },
+            cat:    { map: neutralTex, bumpMap: neutralTex, bumpScale: 0.15,
+                      roughness: 0.30, metalness: 0.0, clearcoat: 0.75, clearcoatRoughness: 0.25,
+                      envMapIntensity: 0.4 },
+            robot:  { map: neutralTex, bumpMap: neutralTex, bumpScale: 0.2,
+                      roughness: 0.38, metalness: 0.65, clearcoat: 0.2, clearcoatRoughness: 0.4,
+                      envMapIntensity: 0.7 },
+            bubble: { roughness: 0.08, metalness: 0.0, clearcoat: 1.0, clearcoatRoughness: 0.1,
+                      envMapIntensity: 1.2, transparent: true, opacity: 0.55,
+                      iridescence: 0.9, iridescenceIOR: 1.3, depthWrite: false },
+          };
           model.traverse((o) => {
             o.renderOrder = 10;
-            if (o.isMesh) o.castShadow = true;
-            const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
-            for (const m of mats) {
-              if (kind === "trex") { // 白模換程序鱗皮材質（頂點色底色 x 鱗皮貼圖 + bump）
-                const skin = new THREE.MeshPhysicalMaterial({
-                  vertexColors: true, map: trexSkinTex, bumpMap: trexSkinTex, bumpScale: 0.6,
-                  roughness: 0.58, metalness: 0.02, clearcoat: 0.35, clearcoatRoughness: 0.5,
-                  envMapIntensity: 0.45, depthWrite: true });
-                if (clipPlane) skin.clippingPlanes = [clipPlane];
-                o.material = skin; continue;
-              }
-              if (clipPlane) m.clippingPlanes = [clipPlane];
-              m.depthWrite = true;
-              if ("envMapIntensity" in m) m.envMapIntensity = 0.35;
-              if (kind === "robot") { m.metalness = 0.35; m.roughness = 0.5; }
-              else if (!/eye/i.test(m.name || "")) { m.metalness = 0.05; m.roughness = 0.62; }
-              if (kind === "cat") {
-                if (m.name === "Cat_Main") m.color.set(0xf5efe0);        // 白身
-                else if (m.name === "Cat_Secondary") m.color.set(0xe6d3ae); // 奶油色斑紋
-                else if (m.name === "Ears") m.color.set(0xd84a68);       // 紅耳內
-              }
-            }
+            if (o.isMesh) o.castShadow = kind !== "bubble";
+            if (!o.isMesh) return;
+            const skin = new THREE.MeshPhysicalMaterial({
+              vertexColors: true, depthWrite: kind !== "bubble", ...(MATS[kind] || MATS.dragon) });
+            if (clipPlane) skin.clippingPlanes = [clipPlane];
+            o.material = skin;
           });
           // 保留既有特效物件，其餘程序化身體隱藏（動畫段仍驅動隱藏部件，無害；
           // jaw/eyeMat 等介面引用不變，整體搖擺/役物邏輯照舊作用在 grp 上）
@@ -2627,12 +2650,14 @@ export default {
           if (kind === "dragon") {
             keepFx(fx.fire && fx.fire.points); keepFx(fx.fireCore && fx.fireCore.points);
             if (ud.smoke) { grp.attach(ud.smoke.points); keepFx(ud.smoke.points);
-              ud.smoke.points.position.set(0, 0.16, 0.92); }
+              ud.smoke.points.position.set(0, 0.78, 0.55); }
           }
           if (kind === "cat") { keepFx(fx.coins && fx.coins.points);
-            keepFx(fx.sparkle && fx.sparkle.points); keepFx(fx.bell); keepFx(fx.koban); }
+            keepFx(fx.sparkle && fx.sparkle.points); } // 鈴鐺/小判/綠領已雕在模型上，不再疊程序配件
           if (kind === "robot") { (fx.beams || []).forEach((b) => { grp.attach(b); keepFx(b); });
             keepFx(fx.sparks && fx.sparks.points); }
+          if (kind === "bubble") { (fx.halo || []).forEach(keepFx);
+            keepFx(fx.split && fx.split.points); keepFx(fx.sparkles); } // 衛星泡已在模型上
           for (const child of [...grp.children]) if (!keep.has(child)) child.visible = false;
           grp.add(holder);
           ud.glbHolder = holder;
@@ -2640,22 +2665,9 @@ export default {
           // 特效位置對齊 GLB 頭部/身體
           if (kind === "trex") for (const ring of fx.rings || []) {
             ring.position.x = 0.95; ring.position.y = 0.42; ring.userData.baseZ = 0.72; }
-          if (kind === "dragon") fx.fireOff = { x: 0, y: 0.14, z: -0.08 };
-          if (kind === "cat") {
-            // 紅項圈 + 金鈴 + 小判金幣貼身前（程序化配件，沿用 bell/koban 擺動動畫）
-            const collar = new THREE.Mesh(new THREE.TorusGeometry(0.66, 0.08, 14, 40),
-              new THREE.MeshPhysicalMaterial({ color: 0xc81e2e, roughness: 0.42, clearcoat: 0.6,
-                envMapIntensity: 0.35, depthWrite: true }));
-            collar.position.set(0, -0.32, 0.08); collar.rotation.x = Math.PI / 2 - 0.22;
-            collar.scale.set(1, 1, 0.95); collar.castShadow = true; collar.renderOrder = 10;
-            if (clipPlane) collar.material.clippingPlanes = [clipPlane];
-            grp.add(collar);
-            if (fx.bell) fx.bell.position.set(0, -0.40, 0.70);
-            if (fx.koban) { fx.koban.position.set(-0.46, -0.58, 0.80);
-              fx.koban.rotation.set(-0.10, 0.18, 0.10); fx.koban.userData.baseY = -0.58; }
-          }
+          if (kind === "dragon") fx.fireOff = { x: 0, y: 0.72, z: -0.35 }; // 噴火對齊龍口
           if (kind === "robot") (fx.beams || []).forEach((b, i) =>
-            b.position.set(i === 0 ? -0.19 : 0.19, 0.70, 0.42)); // 雷射眼對齊 GLB 眼位
+            b.position.set(i === 0 ? -0.18 : 0.18, 0.74, 0.30)); // 雷射眼對齊 GLB 眼位
         } catch (e) {
           console.warn(`GLB 角色 ${kind} 載入失敗，保留程序化模型`, e);
           if (!swapped) { // 還原程序化身體（雷射眼維持關閉，待動畫段分級開啟）
@@ -4915,11 +4927,30 @@ export default {
             setGlbAnim(ud2, fxLvl >= 3 ? "fever" : fxLvl >= 2 ? "reach" : "idle");
             ud2.glbMixer.update(dtGlb);
           }
-          if (kind === "trex" && ud2.glbHolder) { // Hunyuan 靜態模型：咆哮俯衝+搖頭（分級）
+          if (ud2.glbHolder) { // Hunyuan 靜態模型整體動作（分級）：俯衝/搖擺/招手搖晃/懸浮
             const h = ud2.glbHolder, amp = [0.02, 0.06, 0.14, 0.22][fxLvl];
-            h.rotation.x = Math.sin(now / (fxLvl >= 2 ? 150 : 700)) * amp;
-            h.rotation.z = Math.sin(now / 210) * amp * 0.55;
-            h.position.z = (fxLvl >= 2 ? 0.16 + Math.sin(now / 130) * 0.06 : Math.sin(now / 800) * 0.02);
+            if (kind === "trex" || kind === "dragon") { // 俯衝搖頭（暴龍咆哮/火龍噴火前撲）
+              h.rotation.x = Math.sin(now / (fxLvl >= 2 ? 150 : 700)) * amp;
+              h.rotation.z = Math.sin(now / 210) * amp * 0.55;
+              h.position.y = Math.sin(now / 620) * 0.02 * (1 + fxLvl * 0.5);
+              h.position.z = (fxLvl >= 2 ? 0.16 + Math.sin(now / 130) * 0.06 : Math.sin(now / 800) * 0.02);
+            } else if (kind === "cat") { // 招手搖晃：左右搖+彈跳，Fever 加快
+              h.rotation.z = Math.sin(now / [520, 420, 300, 200][fxLvl]) * (0.04 + fxLvl * 0.035);
+              h.rotation.x = Math.sin(now / 700) * 0.02 * (1 + fxLvl);
+              h.position.y = Math.abs(Math.sin(now / [520, 420, 300, 200][fxLvl])) * 0.03 * fxLvl;
+              h.position.z = fxLvl >= 2 ? 0.08 : 0;
+            } else if (kind === "robot") { // 踏步搖擺：上下 bob + 左右轉
+              h.position.y = Math.abs(Math.sin(now / [460, 380, 270, 180][fxLvl])) * (0.02 + fxLvl * 0.025);
+              h.rotation.y = Math.sin(now / [900, 750, 550, 380][fxLvl]) * (0.08 + fxLvl * 0.06);
+              h.rotation.z = Math.sin(now / [460, 380, 270, 180][fxLvl]) * 0.03 * (1 + fxLvl * 0.6);
+              h.position.z = fxLvl >= 2 ? 0.08 : 0;
+            } else if (kind === "bubble") { // 懸浮：上下漂+呼吸縮放
+              h.position.y = Math.sin(now / [900, 760, 580, 420][fxLvl]) * (0.05 + fxLvl * 0.03);
+              h.rotation.z = Math.sin(now / 1100) * 0.05 * (1 + fxLvl * 0.5);
+              const bs = 1 + Math.sin(now / [620, 520, 400, 300][fxLvl]) * (0.025 + fxLvl * 0.02);
+              h.scale.set(bs, 2 - bs > 0 ? 1 / bs : 1, bs);
+              h.position.z = fxLvl >= 2 ? 0.10 : 0;
+            }
           }
           if (ud2.paw) // 招財手：級別越高揮越快越大
             ud2.paw.rotation.z = -0.15 + Math.sin(now / [340, 260, 165, 110][fxLvl]) * (0.34 + fxLvl * 0.17);
