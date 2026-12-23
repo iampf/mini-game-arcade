@@ -2495,9 +2495,9 @@ export default {
       const CONF = {
         // rotY：模型皆面朝 +Z；暴龍長身轉側面 3/4 視角（頭朝右前、尾朝左後）
         // h/w：正規化後在角色群組本地座標的目標高/寬上限；y：底部（龍為中心）對齊位置
-        trex:   { rotY: 1.12, h: 2.0, w: 3.3, y: -0.82, z: -0.05,
-                  anim: { idle: "Idle", reach: "Attack", fever: "Attack" },
-                  speed: { idle: 1, reach: 1.1, fever: 1.45 } },
+        // Hunyuan 白模：頭朝 +Z、長尾 -Z、無內建動畫（anim 空，咆哮用整體俯衝搖頭）
+        trex:   { rotY: 0.62, h: 2.1, w: 3.3, y: -0.72, z: -0.05,
+                  anim: {}, speed: {} },
         dragon: { rotY: 0, h: 2.0, w: 3.3, y: 0.22, centerY: true, z: -0.05,
                   anim: { idle: "Flying_Idle", reach: "Headbutt", fever: "Fast_Flying" },
                   speed: { idle: 1, reach: 1, fever: 1.2 } },
@@ -2518,6 +2518,29 @@ export default {
           import("https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"),
         ]);
       } catch (e) { console.warn("GLB 角色載入失敗，保留程序化模型", e); return; }
+      // 暴龍白模無紋理：程序鱗皮 canvas（斑駁+鱗片弧線）作 map/bump，頂點色已烘焙底色
+      const trexSkinTex = (() => {
+        const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
+        const x = c.getContext("2d"); let seed = 987654;
+        const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+        x.fillStyle = "#b9bfa4"; x.fillRect(0, 0, N, N);
+        for (let i = 0; i < 220; i++) {
+          const bx = rnd() * N, by = rnd() * N, br = 20 + rnd() * 90;
+          const g = x.createRadialGradient(bx, by, 0, bx, by, br);
+          const tone = ["90,96,64", "140,138,104", "70,74,50", "170,164,128"][Math.floor(rnd() * 4)];
+          g.addColorStop(0, `rgba(${tone},${0.12 + rnd() * 0.22})`); g.addColorStop(1, `rgba(${tone},0)`);
+          x.fillStyle = g; x.beginPath(); x.arc(bx, by, br, 0, 7); x.fill();
+        }
+        for (let ry = -8; ry < N + 16; ry += 13) for (let cx = -8; cx < N + 16; cx += 15) {
+          x.beginPath(); x.arc(cx + (ry % 26 ? 7 : 0), ry, 8.5, 0.1 * Math.PI, 0.9 * Math.PI);
+          x.strokeStyle = `rgba(40,42,26,${0.18 + rnd() * 0.2})`; x.lineWidth = 1.6; x.stroke();
+          x.beginPath(); x.arc(cx + (ry % 26 ? 7 : 0), ry - 1.5, 8.5, 0.15 * Math.PI, 0.85 * Math.PI);
+          x.strokeStyle = "rgba(255,250,225,.16)"; x.lineWidth = 1; x.stroke();
+        }
+        const tex = new THREE.CanvasTexture(c);
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping; tex.colorSpace = THREE.SRGBColorSpace;
+        return tex;
+      })();
       const loader = new GLTFLoader();
       const gunzip = async (b64) => {
         const bin = atob(b64);
@@ -2576,6 +2599,14 @@ export default {
             if (o.isMesh) o.castShadow = true;
             const mats = Array.isArray(o.material) ? o.material : o.material ? [o.material] : [];
             for (const m of mats) {
+              if (kind === "trex") { // 白模換程序鱗皮材質（頂點色底色 x 鱗皮貼圖 + bump）
+                const skin = new THREE.MeshPhysicalMaterial({
+                  vertexColors: true, map: trexSkinTex, bumpMap: trexSkinTex, bumpScale: 0.6,
+                  roughness: 0.58, metalness: 0.02, clearcoat: 0.35, clearcoatRoughness: 0.5,
+                  envMapIntensity: 0.45, depthWrite: true });
+                if (clipPlane) skin.clippingPlanes = [clipPlane];
+                o.material = skin; continue;
+              }
               if (clipPlane) m.clippingPlanes = [clipPlane];
               m.depthWrite = true;
               if ("envMapIntensity" in m) m.envMapIntensity = 0.35;
@@ -2608,7 +2639,7 @@ export default {
           swapped = true;
           // 特效位置對齊 GLB 頭部/身體
           if (kind === "trex") for (const ring of fx.rings || []) {
-            ring.position.x = 1.28; ring.position.y = 0.52; ring.userData.baseZ = 0.72; }
+            ring.position.x = 0.95; ring.position.y = 0.42; ring.userData.baseZ = 0.72; }
           if (kind === "dragon") fx.fireOff = { x: 0, y: 0.14, z: -0.08 };
           if (kind === "cat") {
             // 紅項圈 + 金鈴 + 小判金幣貼身前（程序化配件，沿用 bell/koban 擺動動畫）
@@ -4883,6 +4914,12 @@ export default {
           if (ud2.glbMixer) { // GLB 內建動畫：待機/聽牌/Fever 切換（搖擺與特效照舊）
             setGlbAnim(ud2, fxLvl >= 3 ? "fever" : fxLvl >= 2 ? "reach" : "idle");
             ud2.glbMixer.update(dtGlb);
+          }
+          if (kind === "trex" && ud2.glbHolder) { // Hunyuan 靜態模型：咆哮俯衝+搖頭（分級）
+            const h = ud2.glbHolder, amp = [0.02, 0.06, 0.14, 0.22][fxLvl];
+            h.rotation.x = Math.sin(now / (fxLvl >= 2 ? 150 : 700)) * amp;
+            h.rotation.z = Math.sin(now / 210) * amp * 0.55;
+            h.position.z = (fxLvl >= 2 ? 0.16 + Math.sin(now / 130) * 0.06 : Math.sin(now / 800) * 0.02);
           }
           if (ud2.paw) // 招財手：級別越高揮越快越大
             ud2.paw.rotation.z = -0.15 + Math.sin(now / [340, 260, 165, 110][fxLvl]) * (0.34 + fxLvl * 0.17);
