@@ -54,7 +54,7 @@ const I18N = {
   zh: {
     guest: "訪客", balls: "鋼珠", best: "最高分", rank: "🏆 排行榜", refill: "補充鋼珠",
     account: "切換帳號 / 登出", theme: "主題背景", upload: "上傳背景照片", dark: "背景暗度",
-    blur: "模糊度", character: "中間角色", mute: "靜音", difficulty: "機台難度",
+    blur: "模糊度", character: "中間角色", charStyle: "角色風格", style3d: "🧊 3D 寫實", style2d: "🎨 2D 動漫", mute: "靜音", difficulty: "機台難度",
     diffEasy: "🌱 簡單", diffNormal: "⚖️ 普通", diffHard: "🔥 困難", diffChanged: "已切換為{0}機台", speed: "發射速度", power: "力道",
     speedTitle: "拖曳旋轉或滾輪調整發射速度", powerTitle: "拖曳旋轉或滾輪調整力道",
     dialHint: "全自動發射（右側出珠）・速度轉到 0 暫停・通常力道瞄準啟動口，Fever 轉滿全力走左通道",
@@ -94,7 +94,7 @@ const I18N = {
   ja: {
     guest: "ゲスト", balls: "持ち玉", best: "最高得点", rank: "🏆 ランキング", refill: "玉を補充",
     account: "アカウント切替 / ログアウト", theme: "背景テーマ", upload: "背景写真をアップロード", dark: "背景の暗さ",
-    blur: "ぼかし", character: "中央キャラ", mute: "ミュート", difficulty: "台の難易度",
+    blur: "ぼかし", character: "中央キャラ", charStyle: "キャラスタイル", style3d: "🧊 3D リアル", style2d: "🎨 2D アニメ", mute: "ミュート", difficulty: "台の難易度",
     diffEasy: "🌱 簡単", diffNormal: "⚖️ 普通", diffHard: "🔥 辛口", diffChanged: "難易度を{0}に変更しました", speed: "発射速度", power: "打ち出しの強さ",
     speedTitle: "ドラッグ回転またはホイールで発射速度を調整", powerTitle: "ドラッグ回転またはホイールで強さを調整",
     dialHint: "全自動発射（右側から発射）・速度0で一時停止・通常はヘソ狙い、FeverはMAXで左ルート",
@@ -131,7 +131,7 @@ const I18N = {
   en: {
     guest: "Guest", balls: "Balls", best: "Best", rank: "🏆 Leaderboard", refill: "Refill balls",
     account: "Switch account / Log out", theme: "Theme", upload: "Upload background photo", dark: "Background darkness",
-    blur: "Blur", character: "Center character", mute: "Mute", difficulty: "Machine difficulty",
+    blur: "Blur", character: "Center character", charStyle: "Character style", style3d: "🧊 3D Realistic", style2d: "🎨 2D Anime", mute: "Mute", difficulty: "Machine difficulty",
     diffEasy: "🌱 Easy", diffNormal: "⚖️ Normal", diffHard: "🔥 Hard", diffChanged: "Switched to {0} machine", speed: "Fire rate", power: "Power",
     speedTitle: "Drag to rotate or scroll to adjust fire rate", powerTitle: "Drag to rotate or scroll to adjust power",
     dialHint: "Fully automatic fire (right-side launch) · rate 0 pauses · normal power aims at the start pocket, Fever = full power down the left lane",
@@ -271,6 +271,12 @@ export default {
               <option value="bubble">${t("charBubble")}</option>
             </select>
           </label>
+          <label>${t("charStyle")}
+            <select id="pk-charstyle">
+              <option value="3d">${t("style3d")}</option>
+              <option value="2d">${t("style2d")}</option>
+            </select>
+          </label>
           <label>${t("difficulty")}
             <select id="pk-difficulty">
               ${Object.entries(DIFFICULTIES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
@@ -408,6 +414,7 @@ export default {
       if (m.yakumono === undefined) m.yakumono = true;
       if (m.holdColorOn === undefined) m.holdColorOn = true;
       if (!m.character) m.character = "trex";
+      if (m.charStyle !== "2d" && m.charStyle !== "3d") m.charStyle = "3d";
       if (!m.runUpgrades || typeof m.runUpgrades !== "object") m.runUpgrades = {};
       for (const k of Object.keys(m.runUpgrades)) if (!UPGRADES.includes(k)) delete m.runUpgrades[k];
       m.runShots = Math.max(0, m.runShots | 0);
@@ -478,7 +485,7 @@ export default {
         balls: me.balls, best: me.best, feverMax: me.feverMax,
         refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats,
         pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
-        signinDay: me.signinDay, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
+        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
     }
     function guestLoad() {
       try { return JSON.parse(localStorage.getItem(GUEST_KEY)) || {}; } catch (e) { return {}; }
@@ -489,7 +496,7 @@ export default {
       if (me.guest) { guestSave(); return; }
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
-        dark: me.dark, blur: me.blur, character: me.character || "trex",
+        dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d",
         difficulty: me.difficulty || "normal", refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats, pity: me.pity | 0, energy: me.energy | 0,
         lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic", shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades || {}, runShots: me.runShots | 0, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx };
       DB.save(db);
@@ -501,6 +508,7 @@ export default {
       $("pk-best").textContent = me ? me.best : 0;
       $("pk-theme").value = me ? me.theme : "cyber";
       $("pk-character").value = (me && me.character) || "trex";
+      $("pk-charstyle").value = (me && me.charStyle) || "3d";
       $("pk-difficulty").value = (me && me.difficulty) || "normal";
       $("pk-layout").value = (me && me.layout) || "classic";
       $("pk-shape").value = (me && me.shape) || "tomb";
@@ -533,7 +541,7 @@ export default {
       const u = db.users[name];
       me = normalizeMe({ name, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
       sessionScore = 0;
@@ -545,7 +553,7 @@ export default {
       try { const v = localStorage.getItem(GUEST_DIFF_KEY); if (DIFFICULTIES[v]) diff = v; } catch (e) { /* ignore */ }
       if (DIFFICULTIES[saved.difficulty]) diff = saved.difficulty;
       me = normalizeMe({ name: t("guest"), guest: true, balls: saved.balls ?? START_BALLS, best: saved.best | 0, feverMax: saved.feverMax | 0,
-        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff,
+        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle,
         pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
         signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, daily: saved.daily, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
       applyMe();
@@ -591,7 +599,7 @@ export default {
       const u = db.users[lastUser];
       me = normalizeMe({ name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       applyMe();
     } else {
@@ -652,6 +660,12 @@ export default {
     }
     $("pk-character").addEventListener("change", (e) => {
       if (me) { me.character = e.target.value; saveMe(); }
+    });
+    $("pk-charstyle").addEventListener("change", (e) => {
+      if (!me) return;
+      me.charStyle = e.target.value === "2d" ? "2d" : "3d"; // 即時生效：renderThree 每幀依此切換顯示
+      saveMe();
+      if (me.charStyle === "2d") ensureSprites();
     });
     $("pk-difficulty").addEventListener("change", (e) => {
       if (!me || !DIFFICULTIES[e.target.value]) return;
@@ -1771,9 +1785,16 @@ export default {
         }
         g.globalAlpha = 1;
       }
-      if (!three) { // Three 可用時改由 3D 模型呈現，避免重疊
-        g.font = "50px sans-serif"; g.textAlign = "center";
-        g.fillText(ch.emoji, 0, 18);
+      if (!three) { // Three 可用時改由 3D 模型/sprite 平面呈現，避免重疊
+        const kind2 = (me && me.character) || "trex";
+        const img = me && me.charStyle === "2d" ? spriteImgs[kind2] : null;
+        if (img && img.complete && img.naturalWidth) { // 無 WebGL 的 2D 動漫風
+          const ih = 118, iw = ih * img.naturalWidth / img.naturalHeight;
+          g.drawImage(img, -iw / 2, -ih / 2 + 8, iw, ih);
+        } else {
+          g.font = "50px sans-serif"; g.textAlign = "center";
+          g.fillText(ch.emoji, 0, 18);
+        }
       }
       if (roaring && ch.roarKey) {
         g.font = "bold 16px sans-serif"; g.fillStyle = "#ffe74c";
@@ -2493,6 +2514,73 @@ export default {
       if (ud.glbCurrent) ud.glbCurrent.fadeOut(0.25);
       ud.glbCurrent = next;
     }
+    /* ---------- 2D 動漫風 sprite ----------
+       sprites.js 內嵌五隻去背透明 webp（合計約 286KB），選 2D 時才懶載入。
+       sprite 平面掛在角色群組內（同位置/同裁切），隱藏 GLB/程序化身體、
+       保留特效；整體動作（俯衝/搖擺/招手搖晃/懸浮）沿用 glbHolder 分級邏輯。 */
+    const spriteImgs = {}; // 無 WebGL fallback 用
+    let spritesData = null, spritePlanesDone = false;
+    async function ensureSprites() {
+      if (!spritesData) {
+        try { ({ SPRITES: spritesData } = await import("./sprites.js")); }
+        catch (e) { console.warn("2D sprite 載入失敗，維持 3D", e); return; }
+        for (const [kind, url] of Object.entries(spritesData)) {
+          const img = new Image(); img.src = url; spriteImgs[kind] = img;
+        }
+      }
+      const SPRITES = spritesData;
+      if (!three || spritePlanesDone) return; // 無 WebGL：drawCharacter 直接畫圖；Three 就緒後再呼叫會補建平面
+      spritePlanesDone = true;
+        const THREE = three.THREE;
+        const CONF2D = { // h/底部 y 對齊 GLB 角色尺寸（本地座標）
+          trex: { h: 2.1, y: -0.72 }, dragon: { h: 2.0, y: -0.85 },
+          cat: { h: 1.9, y: -0.85 }, robot: { h: 2.05, y: -0.85 },
+          bubble: { h: 1.55, y: -0.62 },
+        };
+        for (const [kind, url] of Object.entries(SPRITES)) {
+          const grp = three.characters3d[kind];
+          if (!grp || grp.userData.spriteHolder) continue;
+          const ud = grp.userData, fx = ud.fx || {};
+          // 特效保留清單（同 GLB 換裝邏輯）：2D 時只隱藏身體、不隱藏特效
+          const keep = new Set();
+          const keepFx = (o) => { if (o) keep.add(o); };
+          if (kind === "trex") { (fx.rings || []).forEach(keepFx); keepFx(fx.dust && fx.dust.points); }
+          if (kind === "dragon") { keepFx(fx.fire && fx.fire.points); keepFx(fx.fireCore && fx.fireCore.points); }
+          if (kind === "cat") { keepFx(fx.coins && fx.coins.points); keepFx(fx.sparkle && fx.sparkle.points); }
+          if (kind === "robot") { (fx.beams || []).forEach(keepFx); keepFx(fx.sparks && fx.sparks.points); }
+          if (kind === "bubble") { (fx.halo || []).forEach(keepFx); keepFx(fx.split && fx.split.points); keepFx(fx.sparkles); }
+          ud._fxKeep = new Set(grp.children.filter((child) => {
+            let hit = keep.has(child);
+            if (!hit) child.traverse((o) => { if (keep.has(o)) hit = true; });
+            return hit;
+          }));
+          const tex = new THREE.TextureLoader().load(url, (tx) => {
+            const aspect = tx.image.width / tx.image.height;
+            const conf = CONF2D[kind] || CONF2D.trex;
+            let h = conf.h, w = h * aspect;
+            if (w > 3.2) { w = 3.2; h = w / aspect; }
+            mesh.geometry.dispose();
+            mesh.geometry = new THREE.PlaneGeometry(w, h);
+            mesh.position.y = conf.y + h / 2;
+          });
+          tex.colorSpace = THREE.SRGBColorSpace;
+          tex.anisotropy = 4;
+          let clipPlane = null;
+          grp.traverse((o) => { if (!clipPlane && o.material && o.material.clippingPlanes)
+            clipPlane = o.material.clippingPlanes[0]; });
+          const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true,
+            depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+          if (clipPlane) mat.clippingPlanes = [clipPlane]; // 不遮滾輪數字（同 3D 角色）
+          const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.6, 2), mat);
+          mesh.position.set(0, 0.15, 0.18);
+          mesh.renderOrder = 9; // 特效（10）畫在 sprite 之上
+          const holder = new THREE.Group();
+          holder.add(mesh);
+          holder.visible = !!(me && me.charStyle === "2d");
+          grp.add(holder);
+          ud.spriteHolder = holder;
+        }
+    }
     async function loadGlbCharacters(THREE, characters3d) {
       const CONF = {
         // rotY：模型皆面朝 +Z；暴龍長身轉側面 3/4 視角（頭朝右前、尾朝左後）
@@ -2658,7 +2746,9 @@ export default {
             keepFx(fx.sparks && fx.sparks.points); }
           if (kind === "bubble") { (fx.halo || []).forEach(keepFx);
             keepFx(fx.split && fx.split.points); keepFx(fx.sparkles); } // 衛星泡已在模型上
+          if (ud.spriteHolder) keepFx(ud.spriteHolder); // 2D sprite 不被換裝隱藏
           for (const child of [...grp.children]) if (!keep.has(child)) child.visible = false;
+          holder.visible = !(me && me.charStyle === "2d");
           grp.add(holder);
           ud.glbHolder = holder;
           swapped = true;
@@ -4779,6 +4869,7 @@ export default {
           three.bloom = bloom;
         } catch (e) { /* 無 Bloom 也能玩 */ }
         loadGlbCharacters(THREE, characters3d); // 背景換上 GLB 角色，失敗保留程序化模型
+        if (me && me.charStyle === "2d") ensureSprites(); // 存檔為 2D 風格時載入 sprite
       } catch (e) {
         three = null; // 退回 2D
       }
@@ -4870,8 +4961,19 @@ export default {
         const ch = CHARACTERS[kind] || CHARACTERS.trex;
         const excited = (spin && spin.reach) || fever;
         const roaring = ch.roars && (excited || (now % 2400) / 2400 < 0.32);
+        const is2d = !!(me && me.charStyle === "2d");
         for (const [k, grp] of Object.entries(t.characters3d)) grp.visible = k === kind;
         const grp = t.characters3d[kind] || t.characters3d.trex;
+        { // 風格切換即時生效：2D 顯示 sprite 平面、隱藏 GLB/程序化身體（特效保留）
+          const udS = grp.userData;
+          if (udS.spriteHolder) udS.spriteHolder.visible = is2d;
+          if (udS.glbHolder) udS.glbHolder.visible = !is2d;
+          else if (udS.spriteHolder) // GLB 未載入/失敗：程序化身體在 2D 時隱藏
+            for (const child of grp.children) {
+              if (child === udS.spriteHolder || (udS._fxKeep && udS._fxKeep.has(child))) continue;
+              child.visible = !is2d;
+            }
+        }
         const jawTarget = roaring ? 0.72 + Math.sin(now / 85) * 0.26
           : 0.06 + Math.sin(now / 620) * 0.035;
         t.jawOpen += (jawTarget - t.jawOpen) * 0.35;
@@ -4881,7 +4983,8 @@ export default {
         grp.position.y = baseY + Math.sin(now / 380) * 0.035
           + (dancing3d ? Math.abs(Math.sin(now / 190)) * 0.055 * lcdIntensity() * 0.6 : 0);
         grp.rotation.z = dancing3d ? Math.sin(now / 190) * 0.13 * lcdIntensity() * 0.6 : 0;
-        grp.rotation.y = (grp.userData.baseRotY ?? -0.42) + Math.sin(now / 1500) * 0.16;
+        grp.rotation.y = is2d ? Math.sin(now / 1500) * 0.07
+          : (grp.userData.baseRotY ?? -0.42) + Math.sin(now / 1500) * 0.16;
         grp.rotation.x = roaring ? 0.22 + Math.sin(now / 70) * 0.05 : Math.sin(now / 900) * 0.03;
         // 咆哮時頭往鏡頭前衝
         const yLvl = (!me || me.yakumono !== false) ? expLevel() : 0;
@@ -4927,8 +5030,9 @@ export default {
             setGlbAnim(ud2, fxLvl >= 3 ? "fever" : fxLvl >= 2 ? "reach" : "idle");
             ud2.glbMixer.update(dtGlb);
           }
-          if (ud2.glbHolder) { // Hunyuan 靜態模型整體動作（分級）：俯衝/搖擺/招手搖晃/懸浮
-            const h = ud2.glbHolder, amp = [0.02, 0.06, 0.14, 0.22][fxLvl];
+          const bodyHolder = (is2d && ud2.spriteHolder) ? ud2.spriteHolder : ud2.glbHolder;
+          if (bodyHolder) { // 整體動作（分級）：俯衝/搖擺/招手搖晃/懸浮（3D 模型與 2D sprite 共用）
+            const h = bodyHolder, amp = [0.02, 0.06, 0.14, 0.22][fxLvl];
             if (kind === "trex" || kind === "dragon") { // 俯衝搖頭（暴龍咆哮/火龍噴火前撲）
               h.rotation.x = Math.sin(now / (fxLvl >= 2 ? 150 : 700)) * amp;
               h.rotation.z = Math.sin(now / 210) * amp * 0.55;
