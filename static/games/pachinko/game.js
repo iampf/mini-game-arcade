@@ -88,8 +88,8 @@ const I18N = {
     up_heso: "🎯 命釘擴張", up_heso_d: "啟動口判定寬度 +10%", up_pay: "💰 派彩強化", up_pay_d: "所有派彩 +8%", up_odds: "🍀 幸運星", up_odds_d: "大當機率 +15%", up_pity: "⏩ 保底加速", up_pity_d: "保底累積速度 +25%", up_energy: "⚡ 能量湧泉", up_energy_d: "技能能量取得 +40%", up_gold: "✨ 金珠召喚", up_gold_d: "金珠出現率 +0.7%", up_tulip: "🌷 鬱金香親和", up_tulip_d: "鬱金香更常開啟", up_cd: "❄️ 冷卻縮減", up_cd_d: "技能冷卻 -15%", up_magnet: "🧲 磁力增幅", up_magnet_d: "磁力範圍與吸力提升", up_double: "⏱️ 雙倍延長", up_double_d: "雙倍派彩持續 +2 秒", up_chance: "🔥 連打之魂", up_chance_d: "連打所需 -1 下（最低 8 下，點滿必成功）", up_free: "🆓 免費發射", up_free_d: "4% 發射不耗鋼珠", up_funnel: "🌀 舞台漏斗", up_funnel_d: "舞台導向啟動口更強", up_attacker: "🏹 大入賞擴張", up_attacker_d: "大入賞口寬度 +8%",
     lcdFx: "液晶背景動畫", lcdDance: "💃 角色跳舞", lcdVolcano: "🌋 火山爆發", lcdFireworks: "🎆 煙火", lcdAurora: "🌌 極光", lcdNone: "無",
     bgm: "背景音樂", bgmElectro: "🎹 輕快電子", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 爵士", bgmSpace: "🪐 太空氛圍", bgmOff: "關閉", bgmVol: "音樂音量", muteBgm: "背景音樂靜音", muteSfx: "音效靜音",
-    refillBtn: "補充 +500（剩 {0} 次）", dailyTitle: "📋 每日任務（合計 +1000）", dailyShots: "發射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大當 {0}/{1}（+{2}）", dailyDone: "✓ 已領", dailyClaimed: "📋 每日任務完成 +{0} 顆！", gameOverTitle: "🎮 遊戲結束", gameOverScore: "本局最高分", gameOverJackpots: "大當次數", gameOverShots: "發射數", restart: "🔄 重來（1000 顆）",
-    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", pickModeTitle: "🎮 選擇模式", pickInfiniteDesc: "一直射鋼珠累積分數，挑戰排行榜最高分", pickCampaignDesc: "10 關魔王等你挑戰，打倒魔王晉級下一關", skillsReset: "🔄 技能已重置", stageRefill: "🎁 過關補充 +{0} 顆鋼珠！", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
+    refillBtn: "補充 +500（剩 {0} 次）", dailyTitle: "📋 每日任務（合計 +1000）", dailyShots: "發射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大當 {0}/{1}（+{2}）", dailyDone: "✓ 已領", dailyGuestHint: "🔒 登入後開啟每日任務", dailyClaimed: "📋 每日任務完成 +{0} 顆！", gameOverTitle: "🎮 遊戲結束", gameOverScore: "本局最高分", gameOverJackpots: "大當次數", gameOverShots: "發射數", restart: "🔄 重來（1000 顆）",
+    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", pickModeTitle: "🎮 選擇模式", pickInfiniteDesc: "一直射鋼珠累積分數，挑戰排行榜最高分", pickCampaignDesc: "20 關魔王等你挑戰，打倒魔王晉級下一關", skillsReset: "🔄 技能已重置", stageRefill: "🎁 過關補充 +{0} 顆鋼珠！", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", bossRebirth: "🔥 涅槃！魔王復活並狂暴！", bossFakeHit: "假弱點！沒有傷害加倍…", bossShieldBreak: "💥 Fever 大招破盾！", bossFakeWeak: "？{0}", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -126,8 +126,8 @@ const I18N = {
     up_heso: "🎯 命釘拡張", up_heso_d: "ヘソ判定幅 +10%", up_pay: "💰 払い出し強化", up_pay_d: "全払い出し +8%", up_odds: "🍀 ラッキースター", up_odds_d: "大当たり確率 +15%", up_pity: "⏩ 天井加速", up_pity_d: "天井蓄積速度 +25%", up_energy: "⚡ エネルギー泉", up_energy_d: "スキルエネルギー獲得 +40%", up_gold: "✨ 金玉召喚", up_gold_d: "金玉出現率 +0.7%", up_tulip: "🌷 チューリップ親和", up_tulip_d: "チューリップが開きやすく", up_cd: "❄️ クールダウン短縮", up_cd_d: "スキルCD -15%", up_magnet: "🧲 磁力増幅", up_magnet_d: "磁力の範囲と吸引力アップ", up_double: "⏱️ 2倍延長", up_double_d: "2倍払い出し持続 +2秒", up_chance: "🔥 連打の魂", up_chance_d: "連打必要回数 -1（最低8回、MAXで必ず逆転）", up_free: "🆓 無料発射", up_free_d: "4%で玉を消費せず発射", up_funnel: "🌀 ステージ漏斗", up_funnel_d: "ステージのヘソ誘導が強く", up_attacker: "🏹 アタッカー拡張", up_attacker_d: "アタッカー幅 +8%",
     lcdFx: "液晶背景アニメ", lcdDance: "💃 キャラダンス", lcdVolcano: "🌋 火山噴火", lcdFireworks: "🎆 花火", lcdAurora: "🌌 オーロラ", lcdNone: "なし",
     bgm: "BGM", bgmElectro: "🎹 軽快エレクトロ", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 ジャズ", bgmSpace: "🪐 宇宙アンビエント", bgmOff: "オフ", bgmVol: "音楽音量", muteBgm: "BGMミュート", muteSfx: "効果音ミュート",
-    refillBtn: "補充 +500（残り{0}回）", dailyTitle: "📋 デイリー任務（合計+1000）", dailyShots: "発射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大当たり {0}/{1}（+{2}）", dailyDone: "✓ 受取済", dailyClaimed: "📋 デイリー任務達成 +{0}個！", gameOverTitle: "🎮 ゲームオーバー", gameOverScore: "今回の最高得点", gameOverJackpots: "大当たり回数", gameOverShots: "発射数", restart: "🔄 リスタート（1000個）",
-    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", pickModeTitle: "🎮 モード選択", pickInfiniteDesc: "玉を打ち続けてスコアを稼ぎ、ランキング上位を目指そう", pickCampaignDesc: "全10ステージのボスを倒して次へ進もう", skillsReset: "🔄 スキルをリセット", stageRefill: "🎁 クリア補充 +{0}個！", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
+    refillBtn: "補充 +500（残り{0}回）", dailyTitle: "📋 デイリー任務（合計+1000）", dailyShots: "発射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大当たり {0}/{1}（+{2}）", dailyDone: "✓ 受取済", dailyGuestHint: "🔒 ログイン後にデイリー任務が開きます", dailyClaimed: "📋 デイリー任務達成 +{0}個！", gameOverTitle: "🎮 ゲームオーバー", gameOverScore: "今回の最高得点", gameOverJackpots: "大当たり回数", gameOverShots: "発射数", restart: "🔄 リスタート（1000個）",
+    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", pickModeTitle: "🎮 モード選択", pickInfiniteDesc: "玉を打ち続けてスコアを稼ぎ、ランキング上位を目指そう", pickCampaignDesc: "全20ステージのボスを倒して次へ進もう", skillsReset: "🔄 スキルをリセット", stageRefill: "🎁 クリア補充 +{0}個！", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", bossRebirth: "🔥 涅槃！ボスが復活し激怒！", bossFakeHit: "偽の弱点！ダメージ倍増なし…", bossShieldBreak: "💥 Fever大技でシールド破壊！", bossFakeWeak: "？{0}", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -164,8 +164,8 @@ const I18N = {
     up_heso: "🎯 Wide Life Pins", up_heso_d: "Start pocket width +10%", up_pay: "💰 Payout Boost", up_pay_d: "All payouts +8%", up_odds: "🍀 Lucky Star", up_odds_d: "Jackpot chance +15%", up_pity: "⏩ Pity Rush", up_pity_d: "Pity builds 25% faster", up_energy: "⚡ Energy Spring", up_energy_d: "Skill energy gain +40%", up_gold: "✨ Gold Summon", up_gold_d: "Gold ball rate +0.7%", up_tulip: "🌷 Tulip Friend", up_tulip_d: "Tulips open more often", up_cd: "❄️ Cooldown Cut", up_cd_d: "Skill cooldowns -15%", up_magnet: "🧲 Magnet Amp", up_magnet_d: "Magnet range & pull up", up_double: "⏱️ Double Extend", up_double_d: "Double payout lasts +2s", up_chance: "🔥 Mash Soul", up_chance_d: "Mash taps needed -1 (min 8, full = guaranteed)", up_free: "🆓 Free Shot", up_free_d: "4% shots cost no ball", up_funnel: "🌀 Stage Funnel", up_funnel_d: "Stage guides balls to start pocket", up_attacker: "🏹 Wide Attacker", up_attacker_d: "Attacker width +8%",
     lcdFx: "LCD background animation", lcdDance: "💃 Character dance", lcdVolcano: "🌋 Volcano", lcdFireworks: "🎆 Fireworks", lcdAurora: "🌌 Aurora", lcdNone: "None",
     bgm: "Background music", bgmElectro: "🎹 Upbeat Electro", bgmEnka: "🎤 Showa Enka", bgmJazz: "🎷 Jazz", bgmSpace: "🪐 Space Ambient", bgmOff: "Off", bgmVol: "Music volume", muteBgm: "Mute music", muteSfx: "Mute sound FX",
-    refillBtn: "Refill +500 ({0} left)", dailyTitle: "📋 Daily tasks (+1000 total)", dailyShots: "Shots {0}/{1} (+{2})", dailyAwards: "Prizes {0}/{1} (+{2})", dailyJackpot: "Jackpots {0}/{1} (+{2})", dailyDone: "✓ Claimed", dailyClaimed: "📋 Daily task done +{0} balls!", gameOverTitle: "🎮 Game Over", gameOverScore: "Best score this run", gameOverJackpots: "Jackpots", gameOverShots: "Shots fired", restart: "🔄 Restart (1000 balls)",
-    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", pickModeTitle: "🎮 Choose Mode", pickInfiniteDesc: "Keep firing balls to build your score and climb the leaderboard", pickCampaignDesc: "Battle bosses across 10 stages — defeat each to advance", skillsReset: "🔄 Skills reset", stageRefill: "🎁 Stage clear refill +{0} balls!", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", serverRank: "Server-verified board", localRank: "Local board (unverified)",
+    refillBtn: "Refill +500 ({0} left)", dailyTitle: "📋 Daily tasks (+1000 total)", dailyShots: "Shots {0}/{1} (+{2})", dailyAwards: "Prizes {0}/{1} (+{2})", dailyJackpot: "Jackpots {0}/{1} (+{2})", dailyDone: "✓ Claimed", dailyGuestHint: "🔒 Log in to unlock daily tasks", dailyClaimed: "📋 Daily task done +{0} balls!", gameOverTitle: "🎮 Game Over", gameOverScore: "Best score this run", gameOverJackpots: "Jackpots", gameOverShots: "Shots fired", restart: "🔄 Restart (1000 balls)",
+    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", pickModeTitle: "🎮 Choose Mode", pickInfiniteDesc: "Keep firing balls to build your score and climb the leaderboard", pickCampaignDesc: "Battle bosses across 20 stages — defeat each to advance", skillsReset: "🔄 Skills reset", stageRefill: "🎁 Stage clear refill +{0} balls!", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", bossRebirth: "🔥 Nirvana! The boss revived enraged!", bossFakeHit: "Fake weakness — no bonus damage…", bossShieldBreak: "💥 Fever smashed the shield!", bossFakeWeak: "?{0}", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", serverRank: "Server-verified board", localRank: "Local board (unverified)",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -215,7 +215,9 @@ const UPGRADES = ["heso","pay","odds","pity","energy","gold","tulip","cd","magne
 const UP_MAX = 5;
 const LCDFXS = { dance: "lcdDance", volcano: "lcdVolcano", fireworks: "lcdFireworks", aurora: "lcdAurora", none: "lcdNone" };
 const BGM_TRACKS = { electro: "bgmElectro", enka: "bgmEnka", jazz: "bgmJazz", space: "bgmSpace", off: "bgmOff" };
-/* 闖關模式 10 關（設計見 CAMPAIGN-DESIGN.md）：魔王=現有角色變體+色調，場景=主題/佈局 */
+/* 闖關模式 20 關（設計見 CAMPAIGN-DESIGN.md）：1-10 關魔王=現有角色變體+色調；
+   11-20 關=新 10 魔王立繪 sprite（bosses.js 懶載入，char 僅作特效/無圖後備），場景=主題/佈局。
+   11-12 關（owl/whale）另有 Hunyuan GLB（models.js）：3D 風格顯示 GLB、2D 風格顯示立繪。 */
 const CAMPAIGN = [
   { name: "泡泡小卒・噗噗", char: "bubble", tint: "#4fc3f7", theme: "custom", layout: "classic", hp: 300, weak: "pocket", counter: "steal", counterN: 5, every: 25, reward: 300 },
   { name: "招財見習・小判丸", char: "cat", tint: "#ffd700", theme: "showa", layout: "retro", hp: 500, weak: "tulip", counter: "steal", counterN: 10, every: 24, reward: 400 },
@@ -227,6 +229,34 @@ const CAMPAIGN = [
   { name: "深海泡泡王・渦潮", char: "bubble", tint: "#1565c0", theme: "custom", layout: "ocean", hp: 5000, weak: "tulip", counter: "drain", counterN: 50, every: 18, reward: 1500 },
   { name: "隕星暴龍・星骸", char: "trex", tint: "#7e57c2", theme: "cosmic", layout: "storm", hp: 7000, weak: "heso", counter: "enrage", counterN: 0, every: 16, reward: 2000 },
   { name: "終焉火龍・燼皇", char: "dragon", tint: "#212121", theme: "cosmic", layout: "hane", hp: 10000, weak: "rotate", counter: "rotate", counterN: 0, every: 14, reward: 3000 },
+  // 11-20 關：傷害加成 ×(1+(關-10)×0.35)、Fever 大招 800+(關-10)×400（見 bossDamage/finishSpin）；
+  // 反擊間隔 14s→8s；actions=複合反擊（依序施放），seal 可指定洞型（雙重/三重封洞）。
+  { name: "忍者貓頭鷹・夜羽", names: { zh: "忍者貓頭鷹・夜羽", ja: "忍者フクロウ・夜羽", en: "Ninja Owl Yoruha" }, sprite: "owl", char: "cat", tint: "#2e7d32", theme: "custom", layout: "classic", hp: 13000, weak: "heso", counter: "combo", every: 14, reward: 4000,
+    actions: [{ kind: "seal", types: ["tulip"], dur: 6 }, { kind: "steal", n: 15 }] }, // 竹林夜月：煙霧封鬱金香+偷珠
+  { name: "蒸汽鯨魚・鍋爐丸", names: { zh: "蒸汽鯨魚・鍋爐丸", ja: "蒸気クジラ・ボイラー丸", en: "Steam Whale Boilermaru" }, sprite: "whale", char: "bubble", tint: "#8d6e63", theme: "showa", layout: "waterfall", hp: 17000, weak: "attacker", counter: "combo", every: 13.3, reward: 5000,
+    actions: [{ kind: "seal", types: ["pocket"], dur: 8 }, { kind: "drain", n: 40 }] }, // 蒸汽港灣：蒸汽封一般口+吸能量
+  { name: "蘑菇騎士・傘盾", names: { zh: "蘑菇騎士・傘盾", ja: "キノコ騎士・傘盾", en: "Mushroom Knight Umbrellashield" }, sprite: "mushroom", char: "bubble", tint: "#c62828", theme: "custom", layout: "retro", hp: 22000, weak: "pocket", counter: "combo", every: 12.7, reward: 6000,
+    actions: [{ kind: "shield", dur: 7 }] }, // 森林城堡：盾牆護盾（Fever 大招可破盾）
+  { name: "雷電麒麟・霆角", names: { zh: "雷電麒麟・霆角", ja: "雷電麒麟・霆角", en: "Lightning Qilin Thunderhorn" }, sprite: "qilin", char: "dragon", tint: "#fdd835", theme: "cyber", layout: "storm", hp: 29000, weak: "tulip", counter: "combo", every: 12, reward: 7500,
+    actions: [{ kind: "sealRandom", dur: 6 }, { kind: "enrage" }] }, // 雷雲高原：連鎖閃電封隨機洞+狂暴
+  { name: "深海章魚・墨腕", names: { zh: "深海章魚・墨腕", ja: "深海タコ・墨腕", en: "Abyss Octopus Inkarm" }, sprite: "octopus", char: "bubble", tint: "#6a1b9a", theme: "custom", layout: "ocean", hp: 38000, weak: "rotate", weakEvery: 30, counter: "combo", every: 11.3, reward: 9000,
+    actions: [{ kind: "seal", types: ["pocket", "tulip"], dur: 8 }] }, // 深海神殿：墨汁雙重封洞
+  { name: "雪人武士・霜刀", names: { zh: "雪人武士・霜刀", ja: "雪だるま武士・霜刀", en: "Snowman Samurai Frostblade" }, sprite: "snowman", char: "robot", tint: "#b3e5fc", theme: "cosmic", layout: "fortress", hp: 50000, weak: "heso", counter: "combo", every: 10.7, reward: 11000,
+    actions: [{ kind: "seal", types: ["heso"], dur: 10 }, { kind: "steal", n: 25 }] }, // 雪原道場：凍結封啟動口+偷珠
+  { name: "熔岩烏龜・熔殼", names: { zh: "熔岩烏龜・熔殼", ja: "溶岩ガメ・溶殻", en: "Lava Turtle Meltedshell" }, sprite: "turtle", char: "trex", tint: "#e64a19", theme: "cyber", layout: "biglcd", hp: 65000, weak: "attacker", counter: "combo", every: 10, reward: 13000,
+    actions: [{ kind: "shield", dur: 6 }, { kind: "steal", n: 30, doubleIfShield: true }] }, // 熔岩洞窟：熔殼護盾+偷珠（護盾期間偷珠加倍）
+  { name: "星塵狐狸・星尾", names: { zh: "星塵狐狸・星尾", ja: "星屑キツネ・星尾", en: "Stardust Fox Startail" }, sprite: "fox", char: "cat", tint: "#ff8f00", theme: "cosmic", layout: "storm", hp: 85000, weak: "rotate", weakEvery: 20, fakeWeak: true, counter: "combo", every: 9.3, reward: 16000,
+    actions: [{ kind: "fake" }, { kind: "drain", n: 40 }, { kind: "steal", n: 20 }] }, // 星空神社：幻影假弱點+吸能量+偷珠
+  { name: "機械蜘蛛・鋼絲", names: { zh: "機械蜘蛛・鋼絲", ja: "機械グモ・鋼糸", en: "Mech Spider Steelwire" }, sprite: "spider", char: "robot", tint: "#546e7a", theme: "cyber", layout: "fortress", hp: 110000, weak: "tulip", counter: "combo", every: 8.7, reward: 20000,
+    actions: [{ kind: "seal", types: ["pocket", "tulip", "heso"], dur: 8 }, { kind: "enrage" }] }, // 機械巢穴：蛛網三重封洞+狂暴
+  { name: "翡翠鳳凰・翠焰", names: { zh: "翡翠鳳凰・翠焰", ja: "翡翠鳳凰・翠炎", en: "Jade Phoenix Jadeflame" }, sprite: "phoenix", char: "dragon", tint: "#00c853", theme: "cosmic", layout: "hane", hp: 150000, weak: "rotate", weakEvery: 15, fakeWeak: true, rebirth: 1, counter: "combo", every: 8, reward: 30000,
+    actionSets: [ // 翡翠天宮：全招式輪替 + 涅槃復活一次（30% HP）
+      [{ kind: "steal", n: 35 }],
+      [{ kind: "seal", types: ["pocket", "tulip"], dur: 8 }],
+      [{ kind: "drain", n: 50 }],
+      [{ kind: "shield", dur: 6 }],
+      [{ kind: "fake" }, { kind: "steal", n: 20 }],
+    ] },
 ];
 const HOLD_COLORS = { white: "#f5f7fa", blue: "#29b6f6", green: "#66bb6a", red: "#ef5350", gold: "#ffd700" };
 
@@ -388,11 +418,6 @@ export default {
       <div class="pk-modal" id="pk-gameover" hidden>
         <div class="pk-box pk-gameover-box">
           <h3>${t("gameOverTitle")}</h3>
-          <div class="pk-gameover-stats">
-            <div><small>${t("gameOverScore")}</small><b id="pk-go-score">0</b></div>
-            <div><small>${t("gameOverJackpots")}</small><b id="pk-go-jackpots">0</b></div>
-            <div><small>${t("gameOverShots")}</small><b id="pk-go-shots">0</b></div>
-          </div>
           <button class="pk-primary" id="pk-restart">${t("restart")}</button>
         </div>
       </div>
@@ -452,6 +477,7 @@ export default {
     const skillOn = { magnet: 0, slow: 0, double: 0 };
     const upLv = (id) => (me && me.runUpgrades && me.runUpgrades[id]) | 0;
     let upgradeOpen = false;
+    let pendingUpgrades = 0; // 已滿 200 發待跳的三選一佇列（不漏不重複）
     let currentLayout = null;
     function normalizeMe(m) { // 舊存檔相容：補齊新欄位
       m.pity = m.pity | 0; m.energy = Math.max(0, Math.min(100, m.energy | 0));
@@ -468,9 +494,10 @@ export default {
       if (!["3d", "2d", "classic"].includes(m.bgStyle)) m.bgStyle = "classic";
       if (m.playMode !== "campaign") m.playMode = "infinite";
       if (!m.campaign || typeof m.campaign !== "object") m.campaign = {};
-      m.campaign.unlocked = Math.max(1, Math.min(10, m.campaign.unlocked | 0 || 1));
+      m.campaign.unlocked = Math.max(1, Math.min(CAMPAIGN.length, m.campaign.unlocked | 0 || 1));
       if (!Array.isArray(m.campaign.cleared)) m.campaign.cleared = [];
-      m.campaign.stage = Math.max(1, Math.min(10, m.campaign.stage | 0 || 1));
+      m.campaign.cleared = m.campaign.cleared.filter((n) => n >= 1 && n <= CAMPAIGN.length);
+      m.campaign.stage = Math.max(1, Math.min(CAMPAIGN.length, m.campaign.stage | 0 || 1));
       if (!m.runUpgrades || typeof m.runUpgrades !== "object") m.runUpgrades = {};
       for (const k of Object.keys(m.runUpgrades)) if (!UPGRADES.includes(k)) delete m.runUpgrades[k];
       m.runShots = Math.max(0, m.runShots | 0);
@@ -493,9 +520,15 @@ export default {
       for (const task of DAILY_TASKS) m.daily[task.key] = Math.max(0, m.daily[task.key] | 0);
       return m.daily;
     }
+    const isMember = () => !!(me && !me.guest); // 沿用既有 guest 判定：登入會員才有每日任務
     let dailySig = "";
     function renderDaily() {
       const el = $("pk-daily-list"); if (!el || !me) return;
+      if (!isMember()) { // 訪客：不顯示任務列表，只顯示登入提示
+        if (dailySig !== "guest") { dailySig = "guest";
+          el.innerHTML = `<div class="pk-daily-guest">${t("dailyGuestHint")}</div>`; }
+        return;
+      }
       ensureDaily(me);
       const sig = DAILY_TASKS.map((task) => me.daily[task.key] + (me.daily.claimed[task.key] ? "c" : "")).join("|");
       if (sig === dailySig) return; dailySig = sig;
@@ -505,8 +538,8 @@ export default {
           Math.min(me.daily[task.key], task.goal), task.goal, task.reward)}</span>${done ? `<em>${t("dailyDone")}</em>` : ""}</div>`;
       }).join("");
     }
-    function dailyAdd(key, n = 1) { // 進度累積；達標自動入帳+提示
-      if (!me) return;
+    function dailyAdd(key, n = 1) { // 進度累積；達標自動入帳+提示（訪客不累積不發獎）
+      if (!isMember()) return;
       ensureDaily(me);
       me.daily[key] = (me.daily[key] | 0) + n;
       for (const task of DAILY_TASKS) {
@@ -528,11 +561,8 @@ export default {
     function checkGameOver() { // 歸零+補充用完+場上無球+非 Fever+無抽選/保留 才結算
       if (!me || gameOverShown || me.balls > 0 || me.refillsLeft > 0) return;
       if (mode === "fever" || spin || holds.length || balls.some((b) => !b.done)) return;
-      if (!$("pk-auth").hidden || !$("pk-signin").hidden || upgradeOpen) return;
-      gameOverShown = true;
-      $("pk-go-score").textContent = me.runStats.score;
-      $("pk-go-jackpots").textContent = me.runStats.jackpots;
-      $("pk-go-shots").textContent = me.runStats.shots;
+      if (!$("pk-auth").hidden || !$("pk-signin").hidden || upgradeOpen || pendingUpgrades > 0) return;
+      gameOverShown = true; // runStats 僅供內部防刷分結算，不再顯示發射/入賞/大當統計
       $("pk-gameover").hidden = false;
       acCheckpoint(true);
       saveMe();
@@ -540,7 +570,7 @@ export default {
     function guestSave() {
       try { localStorage.setItem(GUEST_KEY, JSON.stringify({
         balls: me.balls, best: me.best, feverMax: me.feverMax,
-        refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats,
+        refillsLeft: me.refillsLeft, runStats: me.runStats,
         pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
         signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, playMode: me.playMode, campaign: me.campaign, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
     }
@@ -613,7 +643,7 @@ export default {
       me = normalizeMe({ name: t("guest"), guest: true, balls: saved.balls ?? START_BALLS, best: saved.best | 0, feverMax: saved.feverMax | 0,
         theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle, bgStyle: saved.bgStyle, playMode: saved.playMode, campaign: saved.campaign,
         pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
-        signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, daily: saved.daily, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
+        signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
       applyMe();
     }
 
@@ -643,7 +673,7 @@ export default {
     $("pk-restart").addEventListener("click", () => { // 重來：1000 顆+補充 2 次+本局升級/統計重置（每日任務與保底保留）
       if (!me) return;
       me.balls = START_BALLS; me.refillsLeft = REFILL_MAX;
-      me.runUpgrades = {}; me.runShots = 0;
+      me.runUpgrades = {}; me.runShots = 0; pendingUpgrades = 0;
       me.runStats = { score: 0, jackpots: 0, shots: 0 };
       sessionScore = 0; gameOverShown = false;
       mode = "normal"; chain = 0; spin = null; holds.length = 0; balls = [];
@@ -1120,6 +1150,37 @@ export default {
       if (me.fxFreq === "high") return c;
       return c === "blue" ? "white" : c;
     }
+    /* ---------- 角色攻擊動畫（程序化 windup→strike→recover，非單純晃動） ----------
+       觸發：命中入賞 / 期待等級上升 / 魔王反擊 / 定時 idle 招式。
+       3D GLB（無骨骼）與 2D sprite 共用 holder 變形曲線 + 既有粒子/平面特效圖層；
+       無 WebGL 時 drawCharacter 以 canvas 位移/縮放 + 平面特效呈現同一曲線。 */
+    let charAtk = null; // { kind, t0, dur, power }
+    let lastExpLvl = 0, nextIdleAtkAt = performance.now() + 7000;
+    function triggerCharAttack(power = 1) {
+      const now = performance.now();
+      if (charAtk && now - charAtk.t0 < charAtk.dur && power <= charAtk.power) return; // 同級/較弱不重啟，較強招式才打斷
+      charAtk = { kind: (me && me.character) || "trex", t0: now, dur: 780 + power * 160, power };
+      nextIdleAtkAt = now + 6500 + Math.random() * 4500; // 出招後重置 idle 計時
+    }
+    function charAtkPose(now) { // {kind,power,p,wind,strike,lunge,squash}；無招式回 null
+      if (!charAtk) return null;
+      const p = (now - charAtk.t0) / charAtk.dur;
+      if (p >= 1) { charAtk = null; return null; }
+      const easeOut = (x) => 1 - Math.pow(1 - x, 3);
+      const easeInOut = (x) => x < 0.5 ? 2 * x * x : 1 - Math.pow(-2 * x + 2, 2) / 2;
+      let lunge, wind = 0, strike = 0;
+      if (p < 0.30) { wind = easeInOut(p / 0.30); lunge = -0.38 * wind; } // 蓄力：後縮
+      else if (p < 0.52) { strike = easeOut((p - 0.30) / 0.22); lunge = -0.38 + 1.38 * strike; } // 命中：快速前衝
+      else { const r = easeInOut((p - 0.52) / 0.48); strike = 1 - r; lunge = 1 - r; } // 收招：回位
+      return { kind: charAtk.kind, power: charAtk.power, p, wind, strike, lunge,
+        squash: wind * 0.16 - strike * 0.10 }; // 蓄力壓扁、命中拉長
+    }
+    function charAtkTick(now) { // 主迴圈：期待等級上升 + 定時 idle 招式
+      const lvl = expLevel();
+      if (lvl > lastExpLvl && lvl >= 1) triggerCharAttack(1 + lvl * 0.5);
+      lastExpLvl = lvl;
+      if (now >= nextIdleAtkAt && me && $("pk-auth").hidden) triggerCharAttack(0.7);
+    }
     let fxParts = [];
     function triggerFullFx() { // 全屏先読み：原創泡泡群/星群/流星雨（不抄任何 IP 圖案）
       if (!me || me.fullFx === "off") return;
@@ -1148,10 +1209,13 @@ export default {
     let awardStreak = 0, lastAwardAt = 0, burnUntil = 0; // 連續入賞燃燒
     const isBurning = () => mode === "fever" || mode === "rush" || performance.now() < burnUntil;
     /* ---------- 雙模式：無限 / 闖關（設計見 CAMPAIGN-DESIGN.md） ---------- */
-    let boss = null; // {stage, def, hp, maxHp, sealedUntil, shieldUntil, nextCounter, enraged, weakIdx}
+    let boss = null; // {stage, def, hp, maxHp, sealed:{洞型:until}, shieldUntil, nextCounter, enraged, weakIdx, fakeWeak, rebirthsLeft, counterIdx}
+    const bossName = (def) => (def.names && (def.names[LANG] || def.names.zh)) || def.name; // 11-20 三語名，1-10 沿用原名
+    const isSealed = (kind) => !!(boss && boss.sealed && performance.now() < (boss.sealed[kind] || 0));
+    const WEAK_TYPES = ["pocket", "tulip", "heso", "attacker"];
     let savedPrefs = null; // 進闖關前的無限模式偏好，離開時恢復
     const weakOf = () => !boss ? null
-      : boss.def.weak === "rotate" ? ["pocket", "tulip", "heso", "attacker"][boss.weakIdx % 4]
+      : boss.def.weak === "rotate" ? WEAK_TYPES[boss.weakIdx % 4]
       : boss.def.weak;
     const weakLabel = (k) => t({ pocket: "weakPocket", tulip: "weakTulip", heso: "weakHeso", attacker: "weakAttacker" }[k] || "weakPocket");
     function syncBossUI() {
@@ -1160,14 +1224,17 @@ export default {
       $("pk-mode-infinite").classList.toggle("active", !boss);
       $("pk-mode-campaign").classList.toggle("active", !!boss);
       if (!boss) return;
-      $("pk-boss-name").textContent = `⚔️ ${t("stageN", boss.stage)} ${boss.def.name}`;
-      $("pk-boss-weak").textContent = t("weak", weakLabel(weakOf()));
+      $("pk-boss-name").textContent = `⚔️ ${t("stageN", boss.stage)} ${bossName(boss.def)}`;
+      // 假弱點（18 關起）：真弱點亮色、假弱點淡色+？，靠深淺分辨；打中假弱點不加倍
+      $("pk-boss-weak").innerHTML = t("weak", weakLabel(weakOf()))
+        + (boss.fakeWeak && boss.fakeWeak !== weakOf()
+          ? ` <span class="pk-boss-weak-fake">${t("bossFakeWeak", weakLabel(boss.fakeWeak))}</span>` : "");
       $("pk-boss-hp").style.width = Math.max(0, boss.hp / boss.maxHp * 100) + "%";
       $("pk-boss-hp-num").textContent = `${t("bossHp")} ${Math.max(0, Math.ceil(boss.hp))} / ${boss.maxHp}`;
     }
     function resetSkills() { // 切換模式：Roguelike 升級 + 主動技能能量/冷卻/持續全部重來
       if (!me) return;
-      me.runUpgrades = {}; me.runShots = 0; me.energy = 0;
+      me.runUpgrades = {}; me.runShots = 0; pendingUpgrades = 0; me.energy = 0;
       for (const k in skillCd) skillCd[k] = 0;
       for (const k in skillOn) skillOn[k] = 0;
       upgradeOpen = false; $("pk-upgrade").hidden = true;
@@ -1190,27 +1257,42 @@ export default {
       if (!boss || amount <= 0) return;
       const now = performance.now();
       if (now < boss.shieldUntil && kind !== "jackpot") { flash(t("bossShield")); return; }
+      if (now < boss.shieldUntil && kind === "jackpot") { boss.shieldUntil = 0; flash(t("bossShieldBreak"), "win"); } // Fever 大招破盾
       const weak = kind === weakOf();
       let dmg = amount;
       if (weak) dmg *= 3;
+      else if (boss.fakeWeak && kind === boss.fakeWeak) flash(t("bossFakeHit")); // 假弱點：不加倍
+      // 11-20 關傷害加成 ×(1+(關-10)×0.35)；Fever 大招為固定值成長（finishSpin），不重複乘加成
+      if (boss.stage > 10 && kind !== "jackpot") dmg *= 1 + (boss.stage - 10) * 0.35;
       boss.hp -= dmg;
       spawnBossFx(Math.round(dmg), kind, weak);
       shake = Math.max(shake, 5); lightFlash = Math.max(lightFlash, 0.7);
       if (boss.hp <= 0) {
+        if (boss.rebirthsLeft > 0) { // 涅槃（20 關）：復活一次、回復 30% HP 並狂暴，第二次歸零才過關
+          boss.rebirthsLeft--; boss.hp = Math.round(boss.maxHp * 0.3); boss.enraged = true;
+          boss.shieldUntil = 0; boss.sealed = {};
+          flash(t("bossRebirth")); shake = Math.max(shake, 14); lightFlash = 1.3;
+          triggerCharAttack(2.2); syncBossUI(); return;
+        }
         const def = boss.def, stage = boss.stage;
         const first = !me.campaign.cleared.includes(stage);
         if (first) me.campaign.cleared.push(stage);
-        me.campaign.unlocked = Math.max(me.campaign.unlocked, Math.min(10, stage + 1));
+        me.campaign.unlocked = Math.max(me.campaign.unlocked, Math.min(CAMPAIGN.length, stage + 1));
         const reward = first ? def.reward : Math.round(def.reward / 2);
         me.balls += reward;
-        const refill = stage < 10 ? Math.max(0, START_BALLS - me.balls) : 0; // 進下一關補到至少 1000 顆，確保夠打
+        const refill = stage < CAMPAIGN.length ? Math.max(0, START_BALLS - me.balls) : 0; // 進下一關補到至少 1000 顆，確保夠打
         if (refill > 0) me.balls += refill;
-        flash(t("bossDown", def.name, reward), "win");
+        flash(t("bossDown", bossName(def), reward), "win");
         if (refill > 0) setTimeout(() => flash(t("stageRefill", refill), "win"), 1900);
         boss = null; saveMe(); applyMe(); syncBossUI();
-        if (stage < 10) setTimeout(() => { if (me && me.playMode === "campaign") startStage(stage + 1); }, 1600);
+        if (stage < CAMPAIGN.length) setTimeout(() => { if (me && me.playMode === "campaign") startStage(stage + 1); }, 1600);
         return;
       }
+      syncBossUI();
+    }
+    function setFakeWeak() { // 假弱點：隨機挑一個非真弱點洞型顯示（淡色），持續到下次輪替/反擊
+      const others = WEAK_TYPES.filter((k) => k !== weakOf());
+      boss.fakeWeak = others[Math.floor(Math.random() * others.length)];
       syncBossUI();
     }
     function bossCounterTick(dt) {
@@ -1218,41 +1300,71 @@ export default {
       boss.nextCounter -= dt;
       if (boss.def.weak === "rotate") {
         boss.weakT = (boss.weakT || 0) + dt;
-        if (boss.weakT > 20) { boss.weakT = 0; boss.weakIdx++; syncBossUI(); }
+        if (boss.weakT > (boss.def.weakEvery || 20)) {
+          boss.weakT = 0; boss.weakIdx++;
+          if (boss.def.fakeWeak) { // 18 關起：輪替時偶爾（60%）刷新假弱點
+            if (Math.random() < 0.6) setFakeWeak(); else { boss.fakeWeak = null; syncBossUI(); }
+          } else syncBossUI();
+        }
       }
       if (boss.nextCounter > 0) return;
       const def = boss.def;
-      boss.nextCounter = def.every * (boss.enraged ? 0.55 : 1);
-      let kind = def.counter;
-      if (kind === "rotate") kind = ["steal", "seal", "drain", "shield"][boss.weakIdx % 4];
+      boss.nextCounter = def.every * (boss.enraged ? (boss.stage > 10 ? 0.6 : 0.55) : 1);
       const now = performance.now();
-      if (kind === "steal") {
-        const n = Math.min(me.balls, def.counterN || 15);
-        me.balls -= n; flash(t("bossSteal", n));
-      } else if (kind === "seal") {
-        boss.sealedUntil = now + (def.counterN || 6) * 1000; flash(t("bossSeal"));
-      } else if (kind === "drain") {
-        me.energy = Math.max(0, (me.energy | 0) - (def.counterN || 30));
-        flash(t("bossDrain")); updateSkillUI();
-      } else if (kind === "shield") {
-        boss.shieldUntil = now + (def.counterN || 5) * 1000; flash(t("bossShield"));
-      } else if (kind === "enrage") {
-        boss.enraged = true; flash(t("bossEnrage"));
+      // 反擊清單：11-20 複合 actions / 20 關 actionSets 輪替；1-10 沿用單一 counter
+      let actions;
+      if (def.actionSets) actions = def.actionSets[boss.counterIdx++ % def.actionSets.length];
+      else if (def.actions) actions = def.actions;
+      else {
+        let kind = def.counter;
+        if (kind === "rotate") kind = ["steal", "seal", "drain", "shield"][boss.weakIdx % 4];
+        actions = [{ kind, n: def.counterN, dur: def.counterN }];
       }
+      const msgs = [];
+      for (const a of actions) {
+        if (a.kind === "steal") {
+          let want = a.n || 15;
+          if (a.doubleIfShield && now < boss.shieldUntil) want *= 2; // 熔殼：護盾期間偷珠加倍
+          const n = Math.min(me.balls, want);
+          me.balls -= n; msgs.push(t("bossSteal", n));
+        } else if (a.kind === "seal" || a.kind === "sealRandom") {
+          const types = a.kind === "sealRandom"
+            ? [WEAK_TYPES[Math.floor(Math.random() * WEAK_TYPES.length)]]
+            : (a.types || ["pocket", "tulip"]); // 1-10 舊封洞=一般口+鬱金香
+          for (const ty of types) boss.sealed[ty] = now + (a.dur || 6) * 1000; // 雙重/三重封洞
+          msgs.push(t("bossSeal"));
+        } else if (a.kind === "drain") {
+          me.energy = Math.max(0, (me.energy | 0) - (a.n || 30));
+          msgs.push(t("bossDrain")); updateSkillUI();
+        } else if (a.kind === "shield") {
+          boss.shieldUntil = now + (a.dur || 5) * 1000; msgs.push(t("bossShield"));
+        } else if (a.kind === "enrage") {
+          if (!boss.enraged) msgs.push(t("bossEnrage"));
+          boss.enraged = true;
+        } else if (a.kind === "fake") {
+          setFakeWeak();
+        }
+      }
+      if (msgs.length) flash(msgs.join(" "));
       shake = Math.max(shake, 8); saveMe(); applyMe();
+      triggerCharAttack(1.8); // 魔王反擊出招（闖關時角色即魔王）
     }
     function startStage(stage, fromModeSwitch) {
       if (!me) return;
       if (fromModeSwitch) resetSkills();
-      stage = Math.max(1, Math.min(10, stage));
+      stage = Math.max(1, Math.min(CAMPAIGN.length, stage));
       const def = CAMPAIGN[stage - 1];
       if (!savedPrefs) savedPrefs = { character: me.character, theme: me.theme, layout: me.layout };
       me.playMode = "campaign"; me.campaign.stage = stage;
       me.character = def.char; me.theme = def.theme;
-      boss = { stage, def, hp: def.hp, maxHp: def.hp, sealedUntil: 0, shieldUntil: 0,
-               nextCounter: def.every, enraged: false, weakIdx: 0, weakT: 0 };
+      boss = { stage, def, hp: def.hp, maxHp: def.hp, sealed: {}, shieldUntil: 0,
+               nextCounter: def.every, enraged: false, weakIdx: 0, weakT: 0,
+               fakeWeak: null, rebirthsLeft: def.rebirth || 0, counterIdx: 0 };
+      if (stage >= 11) ensureBossSprites(); // 進 11+ 關才懶載入 bosses.js（約 976KB）
+      if (BOSS_GLB[def.sprite]) ensureBossGlb(def.sprite); // 11/12 關 GLB（Three 未就緒時 renderThree 補觸發）
+      if (def.fakeWeak) setFakeWeak(); // 18/20 關開局即有假弱點（淡色）
       setLayout(def.layout); applyMe(); saveMe(); syncBossUI();
-      flash(`⚔️ ${t("stageN", stage)} ${def.name}` + (fromModeSwitch ? " · " + t("skillsReset") : ""));
+      flash(`⚔️ ${t("stageN", stage)} ${bossName(def)}` + (fromModeSwitch ? " · " + t("skillsReset") : ""));
     }
     function exitCampaign() {
       boss = null; bossFx = [];
@@ -1271,7 +1383,7 @@ export default {
         const stage = i + 1, locked = stage > me.campaign.unlocked;
         const cleared = me.campaign.cleared.includes(stage);
         return `<button class="pk-stage-btn" data-stage="${stage}" ${locked ? "disabled" : ""}>
-          <b>${t("stageN", stage)}</b><span>${locked ? t("locked") : def.name}</span>
+          <b>${t("stageN", stage)}</b><span>${locked ? t("locked") : bossName(def)}</span>
           <small>${locked ? "" : "HP " + def.hp + (cleared ? " · " + t("cleared") : "")}</small></button>`;
       }).join("");
       root.querySelectorAll(".pk-stage-btn").forEach((btn) =>
@@ -1385,15 +1497,19 @@ export default {
     function renderUpgrades() {
       const prog = $("pk-up-progress"), icons = $("pk-up-icons");
       if (!prog || !icons) return;
-      prog.textContent = t("upProgress", me ? Math.min(200, me.runShots | 0) : 0);
+      prog.textContent = t("upProgress", me ? (me.runShots | 0) % 200 : 0);
       icons.innerHTML = UPGRADES.filter((id) => upLv(id) > 0)
         .map((id) => `<span class="pk-up-icon" title="${t("up_" + id)}">${t("up_" + id).split(" ")[0]}<b>${upLv(id)}</b></span>`).join("");
     }
-    function maybeOpenUpgrade() { // Fever/彈窗期間不打斷，之後再跳
-      if (!me || upgradeOpen || (me.runShots | 0) < 200) return;
-      if (mode === "fever" || !$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden || !$("pk-gameover").hidden || !$("pk-mode-pick").hidden) return;
+    function maybeOpenUpgrade() { // 每滿 200 發立即跳三選一（射出當下 + 主迴圈每幀強制檢查）
+      if (!me) return;
+      while ((me.runShots | 0) >= 200) { me.runShots -= 200; pendingUpgrades++; } // 超出部分進佇列不丟棄（Fever 連射/舊存檔）
+      if (upgradeOpen && $("pk-upgrade").hidden) upgradeOpen = false; // 旗標自癒：modal 已關但旗標卡住時重置
+      if (!pendingUpgrades || upgradeOpen) return;
+      // Fever 中也立即跳（modal 開啟期間發射暫停）；僅登入/簽到/排行榜/結算/選模式等彈窗擋住時留在佇列
+      if (!$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden || !$("pk-gameover").hidden || !$("pk-mode-pick").hidden || !$("pk-stage-modal").hidden) return;
       const pool = UPGRADES.filter((id) => upLv(id) < UP_MAX);
-      if (!pool.length) { me.runShots = 0; saveMe(); renderUpgrades(); return; }
+      if (!pool.length) { pendingUpgrades = 0; saveMe(); renderUpgrades(); return; }
       const picks = [];
       while (picks.length < Math.min(3, pool.length)) {
         const id = pool[Math.floor(Math.random() * pool.length)];
@@ -1411,20 +1527,21 @@ export default {
         btn.addEventListener("click", () => {
           const id = btn.dataset.up;
           me.runUpgrades[id] = upLv(id) + 1;
-          me.runShots = 0;
+          pendingUpgrades = Math.max(0, pendingUpgrades - 1); // 消耗佇列一組；runShots 餘數保留累積下一組
           upgradeOpen = false;
           $("pk-upgrade").hidden = true;
           flash(t("upGot", t("up_" + id), me.runUpgrades[id]), "win");
           lightFlash = Math.max(lightFlash, 1);
           [659, 880, 1174].forEach((f, i) => setTimeout(() => tone(f, 0.18, "triangle", 0.08), i * 90));
           saveMe(); applyMe();
+          maybeOpenUpgrade(); // 佇列還有下一組就接著跳，不漏
         }));
       $("pk-upgrade").hidden = false;
       sfx.fever();
     }
     $("pk-up-reset").addEventListener("click", () => {
       if (!me) return;
-      me.runUpgrades = {}; me.runShots = 0; saveMe(); applyMe();
+      me.runUpgrades = {}; me.runShots = 0; pendingUpgrades = 0; saveMe(); applyMe();
     });
 
     /* ---------- 技能系統 ---------- */
@@ -1598,6 +1715,7 @@ export default {
       acDigestInput("f" + Math.round(effPower * 100) + ":" + Math.round(fireRate * 10));
       sfx.launch();
       lastFire = performance.now();
+      maybeOpenUpgrade(); // 第 200 顆射出當下立即跳三選一，不等下一幀/事件
     }
     function stepRail(b, dt) {
       const onClimb = b.railS < RAIL_VERT + RAIL_ARC * 0.7;
@@ -1621,9 +1739,7 @@ export default {
       }
     }
     function award(n, label, fx, fy, mult = 1, kind = "pocket") {
-      if (boss && performance.now() < boss.sealedUntil && (kind === "pocket" || kind === "tulip")) {
-        flash(t("sealed")); return 0;
-      }
+      if (isSealed(kind)) { flash(t("sealed")); return 0; } // 封洞（含雙重/三重）：該洞型無派彩無傷害
       n = Math.max(1, Math.round(n * diff().pay * (1 + 0.08 * upLv("pay")) * mult * (skillOn.double > 0 ? 2 : 1))); // 難度倍率 x 金珠x3 x 雙倍技能
       gainEnergy(1);
       const nowMs = performance.now();
@@ -1643,6 +1759,7 @@ export default {
       }
       if (label) flash(`${label} +${n}`);
       bossDamage(n * ({ pocket: 1, tulip: 2, heso: 3, attacker: 4, v: 8 }[kind] || 1), kind);
+      triggerCharAttack(kind === "attacker" || kind === "v" ? 1.6 : kind === "heso" || kind === "tulip" ? 1.2 : 1); // 命中入賞出招
       return n;
     }
 
@@ -1693,6 +1810,7 @@ export default {
       }
     }
     function onHeso(mult = 1) {
+      if (isSealed("heso")) { flash(t("sealed")); return; } // 凍結/蛛網封啟動口：不抽選
       award(2, null, HESO.x, HESO.y - 8, mult, "heso");
       const result = drawLottery();
       const dispC = dispHoldColor(result.holdColor);
@@ -1731,7 +1849,7 @@ export default {
             rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(),
             color: ["#ffd700","#ff4081","#00e5ff","#76ff03","#ff9100"][i % 5] });
         }
-        bossDamage(120 + (boss ? boss.stage * 60 : 0), "jackpot");
+        bossDamage(boss && boss.stage > 10 ? 800 + (boss.stage - 10) * 400 : 120 + (boss ? boss.stage * 60 : 0), "jackpot"); // Fever 大招：11-20 關 800+(關-10)×400
         lcdFace = "🎉"; lcdMsg = t("jackpotMsg", digit);
         flash(t("jackpotFlash", digit));
         saveMe(); applyMe();
@@ -2057,6 +2175,62 @@ export default {
       robot: { emoji: "🤖", roarKey: "roarRobot", roars: false },
       bubble: { emoji: "🫧", roarKey: "", roars: false },
     };
+    function drawCharAtkFx2d(atk) { // 命中階段的平面特效（座標為角色中心）
+      const st = atk.strike, kind = atk.kind;
+      g.save();
+      if (kind === "dragon") { // 火焰粒子噴射錐
+        for (let i = 0; i < 26; i++) {
+          const life = (atk.p * 2.2 + (i * 0.618) % 1) % 1;
+          const x = 24 + life * 95 * st, y = -4 + Math.sin(i * 39.7) * life * 26 - life * life * 18;
+          g.globalAlpha = (1 - life) * 0.9 * st;
+          g.fillStyle = i % 3 ? "#ff7a1a" : "#ffe98a";
+          g.beginPath(); g.arc(x, y, 3 + life * 9, 0, 6.29); g.fill();
+        }
+      } else if (kind === "cat") { // 爪子伸出揮擊 + 金幣
+        const sw = -atk.wind * 0.9 + st * 1.6;
+        g.translate(34, -6); g.rotate(sw);
+        g.fillStyle = "#fff3d6"; g.fillRect(-6, -52, 13, 52);
+        g.fillStyle = "#ff9ec4"; g.beginPath(); g.arc(0, -56, 15, 0, 6.29); g.fill();
+        for (let i = -1; i <= 1; i++) { g.beginPath(); g.arc(i * 11, -70, 5.5, 0, 6.29); g.fill(); }
+        g.rotate(-sw); g.translate(-34, 6);
+        g.fillStyle = "#ffd94d";
+        for (let i = 0; i < 14; i++) {
+          const life = (atk.p * 1.6 + (i * 0.37) % 1) % 1;
+          g.globalAlpha = (1 - life) * st;
+          g.beginPath(); g.arc(-50 + (i * 53) % 100, -58 + life * 105, 5, 0, 6.29); g.fill();
+        }
+      } else if (kind === "trex") { // 咆哮衝擊波環
+        for (let i = 0; i < 3; i++) {
+          const life = Math.min(1, atk.p * 1.9 - i * 0.18);
+          if (life <= 0) continue;
+          g.globalAlpha = (1 - life) * 0.85 * st;
+          g.strokeStyle = "#ffd75e"; g.lineWidth = 4 - i;
+          g.beginPath(); g.arc(16, -4, 22 + life * 88, -0.85, 0.85); g.stroke();
+          g.beginPath(); g.arc(-16, -4, 22 + life * 88, Math.PI - 0.85, Math.PI + 0.85); g.stroke();
+        }
+      } else if (kind === "robot") { // 雷射束 + 手臂平面擺動
+        g.globalAlpha = 0.9 * st; g.lineCap = "round";
+        for (const ex of [-13, 13]) {
+          g.strokeStyle = "#ff2ea6"; g.lineWidth = 5;
+          g.beginPath(); g.moveTo(ex, -14); g.lineTo(ex * 3.4, 34 + st * 26); g.stroke();
+          g.strokeStyle = "#ffe3f4"; g.lineWidth = 2;
+          g.beginPath(); g.moveTo(ex, -14); g.lineTo(ex * 3.4, 34 + st * 26); g.stroke();
+        }
+        g.globalAlpha = st;
+        g.translate(-36, 8); g.rotate(atk.wind * 0.8 - st * 1.5);
+        g.fillStyle = "#b0bec5"; g.fillRect(-6, 0, 12, 44);
+        g.fillStyle = "#18c8f0"; g.beginPath(); g.arc(0, 50, 11, 0, 6.29); g.fill();
+      } else if (kind === "bubble") { // 分裂小泡彈跳
+        for (let i = 0; i < 7; i++) {
+          const a = i / 7 * 6.29, rr = 26 + st * 46;
+          const x = Math.cos(a) * rr, y = Math.sin(a) * rr * 0.8 - Math.abs(Math.sin(atk.p * 9 + i)) * 14 * st;
+          g.globalAlpha = 0.75 * st;
+          g.fillStyle = "rgba(160,225,255,.55)"; g.strokeStyle = "#dff6ff"; g.lineWidth = 1.6;
+          g.beginPath(); g.arc(x, y, 6 + (i % 3) * 3.5, 0, 6.29); g.fill(); g.stroke();
+        }
+      }
+      g.restore(); g.globalAlpha = 1;
+    }
     function drawCharacter(now) {
       const ch = CHARACTERS[(me && me.character) || "trex"] || CHARACTERS.trex;
       const excited = spin && spin.reach || mode === "fever" || mode === "rush" || expLevel() >= 2;
@@ -2068,8 +2242,16 @@ export default {
       const cx = W / 2 + (dancing ? Math.sin(now / 190) * 13 * danceAmp * 0.55 : 0);
       const cy = LCD.y + 50 + Math.sin(now / 380) * 3 - lvl * 3
         - (dancing ? Math.abs(Math.sin(now / 190)) * 9 * danceAmp * 0.6 : 0);
+      const atk = charAtkPose(now);
+      const atkOn = atk && atk.kind === ((me && me.character) || "trex") ? atk : null;
       g.save();
       g.translate(cx, cy);
+      if (atkOn) { // 攻擊曲線：蓄力後縮壓扁 → 命中前衝拉長 → 收招（2D sprite/emoji 同步）
+        const L = atkOn.lunge * (0.7 + atkOn.power * 0.3);
+        g.translate(L * 14, atkOn.wind * 5 - atkOn.strike * 7);
+        g.rotate(-atkOn.wind * 0.10 + atkOn.strike * 0.14);
+        g.scale(1 + atkOn.squash + atkOn.strike * 0.10, 1 - atkOn.squash + atkOn.strike * 0.06);
+      }
       if (dancing) g.rotate(Math.sin(now / 190) * 0.14 * danceAmp * 0.6);
       if (lvl > 0) { const sc = 1 + lvl * 0.13 + Math.sin(now / 90) * 0.03 * lvl; g.scale(sc, sc); }
       if (roaring) {
@@ -2086,18 +2268,22 @@ export default {
         }
         g.globalAlpha = 1;
       }
+      const bossSpriteImg = boss && boss.stage >= 11 ? bossImgs[boss.def.sprite] : null;
+      const bossSpriteShown = !!(bossSpriteImg && bossSpriteImg.complete && bossSpriteImg.naturalWidth);
       if (!three) { // Three 可用時改由 3D 模型/sprite 平面呈現，避免重疊
         const kind2 = (me && me.character) || "trex";
-        const img = me && me.charStyle === "2d" ? spriteImgs[kind2] : null;
-        if (img && img.complete && img.naturalWidth) { // 無 WebGL 的 2D 動漫風
-          const ih = 118, iw = ih * img.naturalWidth / img.naturalHeight;
+        const img = bossSpriteShown ? bossSpriteImg
+          : me && me.charStyle === "2d" ? spriteImgs[kind2] : null;
+        if (img && img.complete && img.naturalWidth) { // 無 WebGL：11-20 魔王立繪 / 2D 動漫風
+          const ih = bossSpriteShown ? 134 : 118, iw = ih * img.naturalWidth / img.naturalHeight;
           g.drawImage(img, -iw / 2, -ih / 2 + 8, iw, ih);
         } else {
           g.font = "50px sans-serif"; g.textAlign = "center";
           g.fillText(ch.emoji, 0, 18);
         }
       }
-      if (roaring && ch.roarKey) {
+      if (!three && atkOn && atkOn.strike > 0.05) drawCharAtkFx2d(atkOn); // 無 WebGL：平面特效圖層
+      if (roaring && ch.roarKey && !bossSpriteShown) { // 魔王立繪不喊後備角色的吼字
         g.font = "bold 16px sans-serif"; g.fillStyle = "#ffe74c";
         g.shadowColor = "#ff5722"; g.shadowBlur = 12;
         g.fillText(t(ch.roarKey), 0, -30);
@@ -2998,6 +3184,124 @@ export default {
           grp.add(holder);
           ud.spriteHolder = holder;
         }
+    }
+    /* ---------- 11-20 關魔王立繪 sprite ----------
+       bosses.js 內嵌 10 隻去背透明 webp（約 976KB），進 11+ 關才懶載入。
+       立繪平面掛獨立 bossHolder 取代角色 holder 顯示，視差搖擺 +
+       triggerCharAttack 攻擊曲線在 renderThree 套用（GLB/立繪共用）。
+       11-12 關另有 GLB（ensureBossGlb）：3D 風格顯示 GLB、2D 風格顯示立繪。 */
+    const bossImgs = {}; // 無 WebGL fallback 用
+    let bossSpritesData = null, bossPlanesDone = false;
+    const bossPlanes = {};
+    let bossHolder = null;
+    async function ensureBossSprites() {
+      if (!bossSpritesData) {
+        try { ({ BOSS_SPRITES: bossSpritesData } = await import("./bosses.js")); }
+        catch (e) { console.warn("魔王立繪載入失敗，維持後備角色", e); return; }
+        for (const [kind, url] of Object.entries(bossSpritesData)) {
+          const img = new Image(); img.src = url; bossImgs[kind] = img;
+        }
+      }
+      if (!three || bossPlanesDone) return; // 無 WebGL：drawCharacter 直接畫圖；Three 就緒後再呼叫補建平面
+      bossPlanesDone = true;
+      const THREE = three.THREE;
+      bossHolder = new THREE.Group();
+      bossHolder.visible = false;
+      let clipPlane = null;
+      const anyGrp = three.characters3d.trex;
+      if (anyGrp) anyGrp.traverse((o) => { if (!clipPlane && o.material && o.material.clippingPlanes)
+        clipPlane = o.material.clippingPlanes[0]; });
+      for (const [kind, url] of Object.entries(bossSpritesData)) {
+        const tex = new THREE.TextureLoader().load(url, (tx) => {
+          const aspect = tx.image.width / tx.image.height;
+          let h = 2.15, w = h * aspect;
+          if (w > 3.4) { w = 3.4; h = w / aspect; }
+          mesh.geometry.dispose();
+          mesh.geometry = new THREE.PlaneGeometry(w, h);
+          mesh.position.y = -0.88 + h / 2; // 底部對齊角色舞台
+        });
+        tex.colorSpace = THREE.SRGBColorSpace;
+        tex.anisotropy = 4;
+        const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true,
+          depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+        if (clipPlane) mat.clippingPlanes = [clipPlane]; // 不遮滾輪數字（同角色）
+        const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 2.15), mat);
+        mesh.position.set(0, 0.2, 0.18);
+        mesh.renderOrder = 9;
+        mesh.visible = false;
+        bossHolder.add(mesh);
+        bossPlanes[kind] = mesh;
+      }
+      three.scene.add(bossHolder);
+    }
+    /* ---------- 11-12 關魔王 GLB（owl/whale）----------
+       models.js 內嵌 Hunyuan 白模（減面/量化/頂點色），進 11/12 關且
+       3D 風格時懶載入；holder 掛 bossHolder，攻擊曲線/搖擺與立繪共用。
+       載入失敗或 2D 風格時維持立繪平面。 */
+    const BOSS_GLB = { // rotY/h/w/y：同 loadGlbCharacters 正規化約定（模型面朝 +Z）
+      owl:   { rotY: 0.15, h: 2.15, w: 3.0, y: -0.88, z: -0.05,
+               mat: { roughness: 0.62, metalness: 0.02, clearcoat: 0.25, envMapIntensity: 0.45 } },
+      whale: { rotY: -0.93, h: 1.6, w: 3.4, y: 0.12, centerY: true, z: -0.05, // 頭朝左前、尾朝右後
+               mat: { roughness: 0.38, metalness: 0.55, clearcoat: 0.3, envMapIntensity: 0.7 } },
+    };
+    const bossGlbHolders = {}; // kind -> holder（掛在 bossHolder 下）
+    const bossGlbState = {};   // kind -> "loading" | "done" | "fail"
+    async function ensureBossGlb(kind) {
+      if (!three || !BOSS_GLB[kind] || bossGlbState[kind]) return;
+      bossGlbState[kind] = "loading";
+      const THREE = three.THREE, conf = BOSS_GLB[kind];
+      try {
+        if (typeof DecompressionStream === "undefined") throw new Error("no DecompressionStream");
+        const [{ GLB_MODELS }, { GLTFLoader }] = await Promise.all([
+          import("./models.js"),
+          import("https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"),
+        ]);
+        if (!GLB_MODELS[kind]) throw new Error("no model " + kind);
+        const bin = atob(GLB_MODELS[kind]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        const buf = await new Response(new Blob([bytes]).stream()
+          .pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+        const gltf = await new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej));
+        const model = gltf.scene;
+        model.updateMatrixWorld(true);
+        const box = new THREE.Box3().setFromObject(model);
+        const size = box.getSize(new THREE.Vector3());
+        const center = box.getCenter(new THREE.Vector3());
+        if (!(size.y > 0)) throw new Error("empty GLB bounds");
+        const effW = size.x * Math.abs(Math.cos(conf.rotY)) + size.z * Math.abs(Math.sin(conf.rotY));
+        const sc = Math.min(conf.h / size.y, conf.w / Math.max(effW, 0.001));
+        const inner = new THREE.Group();
+        inner.scale.setScalar(sc);
+        inner.position.set(-center.x * sc,
+          conf.centerY ? conf.y - center.y * sc : conf.y - box.min.y * sc,
+          -center.z * sc + (conf.z || 0));
+        inner.add(model);
+        let clipPlane = null;
+        const anyGrp = three.characters3d.trex;
+        if (anyGrp) anyGrp.traverse((o) => { if (!clipPlane && o.material && o.material.clippingPlanes)
+          clipPlane = o.material.clippingPlanes[0]; });
+        model.traverse((o) => {
+          o.renderOrder = 10;
+          if (!o.isMesh) return;
+          o.castShadow = true;
+          const skin = new THREE.MeshPhysicalMaterial({ vertexColors: true, ...conf.mat });
+          if (clipPlane) skin.clippingPlanes = [clipPlane]; // 不遮滾輪數字
+          o.material = skin;
+        });
+        const holder = new THREE.Group();
+        holder.rotation.y = conf.rotY;
+        holder.userData.baseRotY = conf.rotY;
+        holder.visible = false;
+        holder.add(inner);
+        if (!bossHolder) { bossHolder = new THREE.Group(); bossHolder.visible = false; three.scene.add(bossHolder); }
+        bossHolder.add(holder);
+        bossGlbHolders[kind] = holder;
+        bossGlbState[kind] = "done";
+      } catch (e) {
+        bossGlbState[kind] = "fail"; // 維持立繪平面
+        console.warn(`魔王 GLB ${kind} 載入失敗，維持立繪`, e);
+      }
     }
     async function loadGlbCharacters(THREE, characters3d) {
       const CONF = {
@@ -5497,10 +5801,41 @@ export default {
         } catch (e) { /* 無 Bloom 也能玩 */ }
         loadGlbCharacters(THREE, characters3d); // 背景換上 GLB 角色，失敗保留程序化模型
         if (me && me.charStyle === "2d") ensureSprites(); // 存檔為 2D 風格時載入 sprite
+        if (boss && boss.stage >= 11) ensureBossSprites(); // 已在 11+ 關：補建魔王立繪平面
+        if (boss && BOSS_GLB[boss.def.sprite]) ensureBossGlb(boss.def.sprite); // 11/12 關補載 GLB
         if (me && me.bgStyle === "2d") ensureBgs(); // 存檔為 2D 背景時載入背景圖
       } catch (e) {
         three = null; // 退回 2D
       }
+    }
+    function ensureAtkFx(grp, kind, THREE) { // 攻擊專用平面/小泡圖層（GLB 無骨骼、2D sprite 無爪臂時補上）
+      const ud = grp.userData;
+      if (ud.atkFx) return ud.atkFx;
+      const layer = new THREE.Group(); layer.visible = false; grp.add(layer);
+      const mat = (color, op = 0.95) => new THREE.MeshBasicMaterial({ color, transparent: true, opacity: op, depthTest: false, side: THREE.DoubleSide });
+      const add = (parent, geo, m, x, y, z) => { const mesh = new THREE.Mesh(geo, m); mesh.position.set(x, y, z); mesh.renderOrder = 11; parent.add(mesh); return mesh; };
+      const fx = { layer };
+      if (kind === "cat") { // 爪子平面：手臂+粉紅肉球，肩部為軸揮擊
+        const paw = new THREE.Group(); paw.position.set(0.55, -0.30, 0.55); layer.add(paw);
+        add(paw, new THREE.PlaneGeometry(0.20, 0.72), mat(0xfff3d6), 0, 0.36, 0);
+        add(paw, new THREE.CircleGeometry(0.20, 24), mat(0xff9ec4), 0, 0.78, 0.01);
+        for (let i = -1; i <= 1; i++) add(paw, new THREE.CircleGeometry(0.075, 16), mat(0xff9ec4), i * 0.15, 0.97, 0.01);
+        fx.pawPlane = paw;
+      } else if (kind === "robot") { // 手臂平面：金屬臂+青色拳，肩部為軸擺動
+        const arm = new THREE.Group(); arm.position.set(-0.58, -0.25, 0.50); layer.add(arm);
+        add(arm, new THREE.PlaneGeometry(0.18, 0.66), mat(0xb0bec5), 0, -0.33, 0);
+        add(arm, new THREE.CircleGeometry(0.16, 24), mat(0x18c8f0), 0, -0.72, 0.01);
+        fx.armPlane = arm;
+      } else if (kind === "bubble") { // 分裂小泡：命中時彈出、收招縮回
+        fx.miniBubbles = [];
+        for (let i = 0; i < 7; i++) {
+          const m = add(layer, new THREE.SphereGeometry(0.09 + (i % 3) * 0.045, 18, 14),
+            new THREE.MeshPhysicalMaterial({ color: 0xaee6ff, transparent: true, opacity: 0.45, roughness: 0.1, metalness: 0, depthTest: false }), 0, 0.1, 0.45);
+          fx.miniBubbles.push({ m, a: i / 7 * Math.PI * 2 });
+        }
+      }
+      ud.atkFx = fx;
+      return fx;
     }
     function renderThree(now) {
       const t = three;
@@ -5616,7 +5951,42 @@ export default {
               child.visible = !is2d;
             }
         }
-        const jawTarget = roaring ? 0.72 + Math.sin(now / 85) * 0.26
+        { // 11-20 關魔王：取代角色 holder（視差搖擺+攻擊曲線共用）；
+          // 11/12 關 3D 風格顯示 GLB、2D 風格（或 GLB 未載入/失敗）顯示立繪平面
+          const bossKey = boss && boss.stage >= 11 ? boss.def.sprite : null;
+          if (bossKey && !is2d && BOSS_GLB[bossKey]) ensureBossGlb(bossKey);
+          const bossGlb = bossKey && !is2d ? bossGlbHolders[bossKey] : null;
+          const bossPlane = bossKey && !bossGlb ? bossPlanes[bossKey] : null;
+          if (bossHolder) bossHolder.visible = !!(bossPlane || bossGlb);
+          for (const [k2, h2] of Object.entries(bossGlbHolders)) h2.visible = h2 === bossGlb;
+          if (bossGlb) { // GLB 待機律動：貓頭鷹點頭傾身 / 鯨魚游動搖擺（攻擊曲線在 bossHolder 層共用）
+            bossGlb.rotation.y = bossGlb.userData.baseRotY + Math.sin(now / 1600) * 0.10;
+            bossGlb.rotation.z = bossKey === "whale" ? Math.sin(now / 900) * 0.05 : Math.sin(now / 1100) * 0.03;
+            bossGlb.rotation.x = bossKey === "whale" ? Math.sin(now / 1250) * 0.04 : Math.sin(now / 800) * 0.03;
+            bossGlb.position.y = Math.sin(now / (bossKey === "whale" ? 1000 : 700)) * 0.04;
+          }
+          if (bossPlane || bossGlb) {
+            for (const g2 of Object.values(t.characters3d)) g2.visible = false;
+            for (const pl of Object.values(bossPlanes)) pl.visible = pl === bossPlane;
+            const [, by] = to3D(W / 2, LCD.y + 50);
+            const atkB = charAtkPose(now); // triggerCharAttack 同一曲線（蓄力後縮→前衝→收招）
+            const L = atkB ? atkB.lunge * (0.7 + atkB.power * 0.3) : 0;
+            bossHolder.position.set(
+              Math.sin(now / 1700) * 0.09 + (atkB ? atkB.strike * 0.10 : 0), // 視差左右漂移
+              by + Math.sin(now / 420) * 0.045 + (atkB ? atkB.wind * 0.05 - atkB.strike * 0.07 : 0),
+              0.42 + L * 0.38);
+            bossHolder.rotation.y = Math.sin(now / 1500) * 0.13 + (atkB ? -atkB.wind * 0.18 + atkB.strike * 0.22 : 0);
+            bossHolder.rotation.z = Math.sin(now / 1900) * 0.035 + (atkB ? -atkB.wind * 0.08 + atkB.strike * 0.11 : 0);
+            const yLvlB = (!me || me.yakumono !== false) ? expLevel() : 0;
+            const sq = atkB ? atkB.squash : 0;
+            const sc = (1 + yLvlB * 0.05) * (1 + Math.sin(now / 620) * 0.015);
+            bossHolder.scale.set(sc * (1 + sq), sc * (1 - sq), 1);
+          }
+        }
+        const atk = charAtkPose(now);
+        const atkOn = atk && atk.kind === kind ? atk : null;
+        const atkBoost = atkOn ? atkOn.strike * atkOn.power : 0; // 命中階段特效增幅
+        const jawTarget = (roaring || atkBoost > 0.35) ? 0.72 + Math.sin(now / 85) * 0.26
           : 0.06 + Math.sin(now / 620) * 0.035;
         t.jawOpen += (jawTarget - t.jawOpen) * 0.35;
         grp.userData.jaw.rotation.x = t.jawOpen;
@@ -5698,8 +6068,54 @@ export default {
               h.position.z = fxLvl >= 2 ? 0.10 : 0;
             }
           }
-          if (ud2.paw) // 招財手：級別越高揮越快越大
-            ud2.paw.rotation.z = -0.15 + Math.sin(now / [340, 260, 165, 110][fxLvl]) * (0.34 + fxLvl * 0.17);
+          if (atkOn && bodyHolder) { // 攻擊招式 holder 變形：蓄力後縮 → 命中前衝 → 收招（3D GLB / 2D sprite 共用）
+            const h = bodyHolder, L = atkOn.lunge * (0.7 + atkOn.power * 0.3);
+            if (kind === "dragon") { // 頭部前伸噴火：前衝+低頭
+              h.position.z += L * 0.36; h.rotation.x += -atkOn.wind * 0.18 + atkOn.strike * 0.32;
+              h.position.y += atkOn.wind * 0.06 - atkOn.strike * 0.05;
+            } else if (kind === "trex") { // 前衝咆哮
+              h.position.z += L * 0.44; h.rotation.x += atkOn.strike * 0.36 - atkOn.wind * 0.12;
+              h.position.y += atkOn.strike * 0.05;
+            } else if (kind === "cat") { // 側身揮爪
+              h.rotation.z += -atkOn.wind * 0.20 + atkOn.strike * 0.28;
+              h.position.x += atkOn.strike * 0.15 - atkOn.wind * 0.06; h.position.z += L * 0.14;
+            } else if (kind === "robot") { // 扭身蓄力 → 回正雷射
+              h.rotation.y += -atkOn.wind * 0.52 + atkOn.strike * 0.58; h.position.z += L * 0.20;
+            } else if (kind === "bubble") { // 壓扁蓄力 → 彈起分裂
+              h.position.y += atkOn.strike * 0.16 - atkOn.wind * 0.07; h.position.z += L * 0.16;
+            }
+            if (kind !== "bubble") { const sq = atkOn.squash; // 蓄力壓扁/命中拉長（bubble 已有呼吸縮放，改乘）
+              h.scale.set(1 + sq, 1 - sq, 1); }
+            else h.scale.multiplyScalar(1 + atkOn.strike * 0.12 - atkOn.wind * 0.08);
+          }
+          if (!atkOn && bodyHolder) { // 收招後復位，避免切換角色時殘留變形
+            if (kind !== "bubble") bodyHolder.scale.set(1, 1, 1);
+            if (kind === "cat") bodyHolder.position.x = 0;
+          }
+          { // 攻擊特效圖層：爪子平面/手臂平面/分裂小泡（僅出招時顯示）
+            const afx = ensureAtkFx(grp, kind, t.THREE);
+            afx.layer.visible = !!atkOn;
+            if (atkOn) {
+              if (afx.pawPlane) { // 蓄力舉爪後拉 → 命中向下揮擊（程序化 paw 存在時平面仍疊加強調）
+                afx.pawPlane.rotation.z = atkOn.wind * 0.85 - atkOn.strike * 1.55;
+                afx.pawPlane.position.z = 0.55 + atkOn.strike * 0.30;
+                const ps = 0.7 + atkOn.strike * 0.55; afx.pawPlane.scale.set(ps, ps, 1);
+              }
+              if (afx.armPlane) {
+                afx.armPlane.rotation.z = -atkOn.wind * 0.9 + atkOn.strike * 1.7;
+                afx.armPlane.position.z = 0.50 + atkOn.strike * 0.28;
+              }
+              for (const b of afx.miniBubbles || []) { // 小泡彈出+彈跳，收招縮回本體
+                const rr = 0.30 + atkOn.strike * 0.62;
+                b.m.position.x = Math.cos(b.a) * rr;
+                b.m.position.y = 0.10 + Math.sin(b.a) * rr * 0.82 + Math.abs(Math.sin(atkOn.p * 9 + b.a * 3)) * 0.16 * atkOn.strike;
+                const bs = Math.max(0.01, atkOn.strike); b.m.scale.set(bs, bs, bs);
+              }
+            }
+          }
+          if (ud2.paw) // 招財手：級別越高揮越快越大；出招時改走揮擊曲線
+            ud2.paw.rotation.z = atkOn ? -0.15 + atkOn.wind * 0.75 - atkOn.strike * 1.35
+              : -0.15 + Math.sin(now / [340, 260, 165, 110][fxLvl]) * (0.34 + fxLvl * 0.17);
           if (ud2.orbit) { ud2.orbit.rotation.y = now / (3000 - fxLvl * 550); ud2.orbit.position.y = Math.sin(now / 700) * 0.05; }
           if (ud2.star) { ud2.star.rotation.y = now / (560 - fxLvl * 110); ud2.star.position.y = -0.52 + Math.sin(now / 600) * 0.04; }
           if (ud2.fairy) ud2.fairy.position.y = -0.48 + Math.sin(now / 480 + 2) * 0.06;
@@ -5717,7 +6133,8 @@ export default {
           }
           // 共通部件動畫：小手臂擺動 / 分段尾巴波浪
           for (const a of fx.arms || [])
-            a.g.rotation.z = a.side * Math.sin(now / (420 - fxLvl * 70) + (a.side > 0 ? 0 : 2.4)) * 0.16 * fxAmp;
+            a.g.rotation.z = a.side * Math.sin(now / (420 - fxLvl * 70) + (a.side > 0 ? 0 : 2.4)) * 0.16 * fxAmp
+              + (atkOn ? a.side * (-atkOn.wind * 0.55 + atkOn.strike * 1.05) : 0); // 機器人手臂揮擊
           for (const t of fx.tail || []) {
             const sway = Math.sin(now / (560 - fxLvl * 90) - t.i * 0.75) * 0.045 * fxAmp * (0.4 + t.i / 7);
             t.m.position.x = t.x + sway;
@@ -5726,13 +6143,13 @@ export default {
           if (fx.rings) { // 暴龍咆哮聲波環：咆哮時擴散，Fever 三環全開+震動
             fx.rings.forEach((ring, i) => {
               const life = ((now / (760 - fxLvl * 110)) + i / 3) % 1;
-              const on = roaring && fxLvl >= i; // 待機只在週期咆哮出一環
+              const on = atkBoost > 0.2 || (roaring && fxLvl >= i); // 攻擊命中三環全開；待機只在週期咆哮出一環
               ring.visible = on;
               if (!on) return;
               const sc = 0.55 + life * (1.5 + fxLvl * 0.55);
               ring.scale.set(sc, sc * 0.82, 1);
               ring.position.z = (ring.userData.baseZ ?? 1.18) + life * 0.85;
-              ring.material.opacity = (1 - life) * (0.30 + fxLvl * 0.20);
+              ring.material.opacity = Math.min(1, (1 - life) * (0.30 + fxLvl * 0.20 + atkBoost * 0.30));
               ring.material.color.setHSL(0.09 - fxLvl * 0.012, 1, 0.68);
             });
             if (roaring && fxLvl >= 2) grp.position.x += Math.sin(now / 42) * 0.011 * fxLvl; // 咆哮震動
@@ -5756,7 +6173,7 @@ export default {
             }
             const stream = (f, spread, speed) => { // 噴火粒子錐（drawRange 上限）
               const off = fx.fireOff || { x: 0, y: 0, z: 0 }; // GLB 龍口位置偏移
-              f.points.geometry.setDrawRange(0, Math.floor(f.n * [0.12, 0.4, 0.75, 1][fxLvl]));
+              f.points.geometry.setDrawRange(0, Math.floor(f.n * Math.min(1, [0.12, 0.4, 0.75, 1][fxLvl] + atkBoost * 0.65))); // 噴火命中全開
               for (let i = 0; i < f.n; i++) {
                 const life = (now / speed + f.seed[i]) % 1;
                 const ang = f.seed[i] * 39.7, rr = life * spread * (0.4 + (f.seed[i] * 7) % 0.6);
@@ -5765,14 +6182,14 @@ export default {
                 f.pos[i*3+2] = off.z + 1.02 + life * (1.05 + fxLvl * 0.28);
               }
               f.points.geometry.attributes.position.needsUpdate = true;
-              f.points.material.opacity = [0.25, 0.55, 0.85, 1][fxLvl];
+              f.points.material.opacity = Math.min(1, [0.25, 0.55, 0.85, 1][fxLvl] + atkBoost * 0.5);
             };
             stream(fx.fire, 0.34, 620);
             stream(fx.fireCore, 0.16, 480);
           }
           if (fx.coins) { // 招財貓金幣雨 + 閃爍 + 鈴鐺擺動
             const c = fx.coins;
-            c.points.geometry.setDrawRange(0, [8, 26, 48, 70][fxLvl]);
+            c.points.geometry.setDrawRange(0, Math.min(c.n, [8, 26, 48, 70][fxLvl] + Math.floor(atkBoost * 42))); // 揮爪金幣爆發
             for (let i = 0; i < c.n; i++) {
               const life = (now / (1900 - fxLvl * 320) + c.seed[i]) % 1;
               c.pos[i*3] = ((c.seed[i] * 13.7) % 1 - 0.5) * 1.9 + Math.sin(now / 300 + i) * 0.04;
@@ -5794,10 +6211,10 @@ export default {
             if (fx.koban) fx.koban.position.y = (fx.koban.userData.baseY ?? -0.94) + Math.sin(now / 480) * 0.018 * fxAmp;
           }
           if (fx.beams) { // 機器人雷射眼（聽牌起）+ 胸燈閃爍變色 + 儀表指針
-            const beamOn = fxLvl >= 2; // 雷射眼僅聽牌起，Fever 加強但不過曝
+            const beamOn = fxLvl >= 2 || atkBoost > 0.3; // 雷射眼：聽牌起常開，攻擊命中瞬間也射
             for (const b of fx.beams) {
               b.visible = beamOn;
-              if (beamOn) { const bs = fxLvl >= 3 ? 1.18 : 0.85; b.scale.set(bs, bs, 1 + Math.sin(now / 60) * 0.06); }
+              if (beamOn) { const bs = (fxLvl >= 3 ? 1.18 : 0.85) + atkBoost * 0.35; b.scale.set(bs, bs, 1 + Math.sin(now / 60) * 0.06); }
             }
             for (const ge of fx.glowEyes || [])
               ge.material.emissiveIntensity = [0.85, 1.0, 1.25, 1.55][fxLvl];
@@ -5832,7 +6249,7 @@ export default {
               if (fxLvl >= 3) ring.material.color.setHSL((now / 1600 + i / 3) % 1, 1, 0.68);
             });
             for (const sat of fx.satList || []) { // 衛星泡簇：級別越高散得越開（分裂感）
-              const spread = 1 + fxLvl * 0.13 + Math.sin(now / 500 + sat.ph) * 0.05 * fxAmp;
+              const spread = 1 + fxLvl * 0.13 + atkBoost * 0.38 + Math.sin(now / 500 + sat.ph) * 0.05 * fxAmp; // 分裂散開
               sat.m.position.x = sat.x * spread;
               sat.m.position.y = 0.18 + (sat.y - 0.18) * spread + Math.sin(now / 620 + sat.ph) * 0.035;
             }
@@ -5842,7 +6259,7 @@ export default {
             });
             if (fx.sparkles) fx.sparkles.rotation.y = now / (2600 - fxLvl * 480);
             const bp = fx.split;
-            bp.points.geometry.setDrawRange(0, [6, 18, 34, 50][fxLvl]);
+            bp.points.geometry.setDrawRange(0, Math.min(bp.n, [6, 18, 34, 50][fxLvl] + Math.floor(atkBoost * 32)));
             for (let i = 0; i < bp.n; i++) {
               const life = (now / (2100 - fxLvl * 330) + bp.seed[i]) % 1;
               const ang = bp.seed[i] * 6.28 + life * 2.2;
@@ -5910,7 +6327,8 @@ export default {
       const dt = Math.min(0.033, (now - last) / 1000);
       last = now;
       const effRate = mode === "fever" ? Math.max(fireRate, 1.6) : fireRate; // Fever 期間不停發射
-      maybeOpenUpgrade();
+      maybeOpenUpgrade(); // 主迴圈強制檢查：佇列不漏
+      charAtkTick(now);
       const firing = effRate > 0.01 && !upgradeOpen && $("pk-auth").hidden && $("pk-rank").hidden && $("pk-signin").hidden && $("pk-gameover").hidden && $("pk-stage-modal").hidden && $("pk-mode-pick").hidden;
       if (firing && now - lastFire > 1000 / effRate) fire(); // 全自動，速度由左滾輪控制
       for (const k in skillCd) if (skillCd[k] > 0) skillCd[k] = Math.max(0, skillCd[k] - dt);

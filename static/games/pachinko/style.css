@@ -448,10 +448,7 @@
 .pk-daily-row { display: flex; justify-content: space-between; gap: 8px; padding: 3px 0; }
 .pk-daily-row.done { opacity: .55; }
 .pk-daily-row em { color: #76ff03; font-style: normal; font-weight: 700; }
-.pk-gameover-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; text-align: center; }
-.pk-gameover-stats div { background: rgba(255,255,255,.07); border-radius: 12px; padding: 10px 4px; }
-.pk-gameover-stats small { display: block; color: #a9c6de; font-size: .72rem; margin-bottom: 4px; }
-.pk-gameover-stats b { color: #ffe74c; font-size: 1.25rem; }
+.pk-daily-guest { padding: 3px 0; opacity: .75; }
 #pk-refill:disabled { opacity: .45; cursor: not-allowed; }
 
 /* 雙模式切換 + 魔王血條 + 選關 */
@@ -463,7 +460,8 @@
 .pk-boss-track { height: 12px; background: rgba(255,255,255,.18); border-radius: 6px; overflow: hidden; }
 .pk-boss-track i { display: block; height: 100%; background: linear-gradient(90deg,#e53935,#ff7043); transition: width .25s; }
 .pk-boss small { color: #fff; opacity: .85; }
-.pk-stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 60vh; overflow: auto; }
+.pk-stage-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; -webkit-overflow-scrolling: touch; padding-right: 4px; scrollbar-width: thin; }
+.pk-boss-weak-fake { opacity: .45; font-weight: 400; } /* 假弱點：淡色，與真弱點亮色分辨 */
 .pk-stage-btn { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 8px 10px; border-radius: 10px; text-align: left; }
 .pk-stage-btn:disabled { opacity: .45; }
 
@@ -547,7 +545,7 @@
 .pk-boss small { color: #ffffff; opacity: 1; font-weight: 700; }
 .pk-box .hint, .pk-close, .pk-tabs button, #pk-guest { color: #d6ecff; }
 .pk-rank-name em { color: #d6ecff; }
-.pk-signin-day small, .pk-gameover-stats small, .pk-upgrade-card small { color: #d6ecff; }
+.pk-signin-day small, .pk-upgrade-card small { color: #d6ecff; }
 @media (max-width: 640px) {
   .pk-mode-card { padding: 16px 12px; }
   .pk-mode-card b { font-size: 1.25rem; }
