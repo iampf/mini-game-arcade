@@ -474,12 +474,15 @@
   .pk-boss-head { font-size: 11px; flex: none; gap: 6px; }
   .pk-boss-track { height: 8px; flex: 1; }
   .pk-boss small { font-size: 10px; flex: none; }
-  /* 無限模式：HUD 多模式列約 +25px，扣除 340→365 */
-  .pk-machine { width: min(98vw, calc((100dvh - 365px) * 0.6667 + 16px)); }
-  /* 闖關模式：再加單列血條約 +30px，扣除 365→395 */
+  /* 無限模式：HUD 多模式列約 +25px，扣除 340→395（含每日任務高度） */
+  .pk-machine { width: min(98vw, calc((100dvh - 395px) * 0.6667 + 16px)); }
+  /* 闖關模式：再加單列血條約 +30px，扣除 395→425 */
   .pk-machine:has(.pk-boss:not([hidden])) {
-    width: min(98vw, calc((100dvh - 395px) * 0.6667 + 16px));
+    width: min(98vw, calc((100dvh - 425px) * 0.6667 + 16px));
   }
+  /* 每日任務（會員）手機壓縮：標題與三列縮小，避免把雙滾輪推到首屏外 */
+  .pk-daily { margin-top: 4px; font-size: .68rem; line-height: 1.25; }
+  .pk-daily-row { padding: 1px 0; }
 }
 
 /* 模式選擇畫面：進場先選闖關/無限，大按鈕附說明 */

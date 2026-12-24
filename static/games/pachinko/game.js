@@ -524,11 +524,13 @@ export default {
     let dailySig = "";
     function renderDaily() {
       const el = $("pk-daily-list"); if (!el || !me) return;
-      if (!isMember()) { // 訪客：不顯示任務列表，只顯示登入提示
-        if (dailySig !== "guest") { dailySig = "guest";
-          el.innerHTML = `<div class="pk-daily-guest">${t("dailyGuestHint")}</div>`; }
+      const box = el.parentElement; // .pk-daily 容器
+      if (!isMember()) { // 訪客：整個每日任務區塊隱藏（不佔手機一屏高度）
+        if (box) box.style.display = "none";
+        dailySig = "guest";
         return;
       }
+      if (box) box.style.display = "";
       ensureDaily(me);
       const sig = DAILY_TASKS.map((task) => me.daily[task.key] + (me.daily.claimed[task.key] ? "c" : "")).join("|");
       if (sig === dailySig) return; dailySig = sig;
@@ -572,7 +574,7 @@ export default {
         balls: me.balls, best: me.best, feverMax: me.feverMax,
         refillsLeft: me.refillsLeft, runStats: me.runStats,
         pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
-        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, playMode: me.playMode, campaign: me.campaign, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
+        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, playMode: me.playMode, campaign: me.campaign, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, pendingUpgrades, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
     }
     function guestLoad() {
       try { return JSON.parse(localStorage.getItem(GUEST_KEY)) || {}; } catch (e) { return {}; }
@@ -585,7 +587,7 @@ export default {
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
         dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d", bgStyle: me.bgStyle || "classic", playMode: me.playMode, campaign: me.campaign,
         difficulty: me.difficulty || "normal", refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats, pity: me.pity | 0, energy: me.energy | 0,
-        lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic", shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades || {}, runShots: me.runShots | 0, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx };
+        lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic", shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades || {}, runShots: me.runShots | 0, pendingUpgrades: pendingUpgrades | 0, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx };
       DB.save(db);
     }
     const diff = () => DIFFICULTIES[(me && me.difficulty) || "normal"] || DIFFICULTIES.normal;
@@ -632,6 +634,7 @@ export default {
         character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, playMode: u.playMode, campaign: u.campaign, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
+      pendingUpgrades = Math.max(0, u.pendingUpgrades | 0); upgradeOpen = false; $("pk-upgrade").hidden = true;
       sessionScore = 0;
       applyMe();
     }
@@ -644,6 +647,7 @@ export default {
         theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle, bgStyle: saved.bgStyle, playMode: saved.playMode, campaign: saved.campaign,
         pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
         signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
+      pendingUpgrades = Math.max(0, saved.pendingUpgrades | 0); upgradeOpen = false; $("pk-upgrade").hidden = true;
       applyMe();
     }
 
@@ -1503,7 +1507,9 @@ export default {
     }
     function maybeOpenUpgrade() { // 每滿 200 發立即跳三選一（射出當下 + 主迴圈每幀強制檢查）
       if (!me) return;
-      while ((me.runShots | 0) >= 200) { me.runShots -= 200; pendingUpgrades++; } // 超出部分進佇列不丟棄（Fever 連射/舊存檔）
+      let converted = false;
+      while ((me.runShots | 0) >= 200) { me.runShots -= 200; pendingUpgrades++; converted = true; } // 超出部分進佇列不丟棄（Fever 連射/舊存檔）
+      if (converted) saveMe(); // 佇列已持久化：面板開著時重整/切頁不遺失升級
       if (upgradeOpen && $("pk-upgrade").hidden) upgradeOpen = false; // 旗標自癒：modal 已關但旗標卡住時重置
       if (!pendingUpgrades || upgradeOpen) return;
       // Fever 中也立即跳（modal 開啟期間發射暫停）；僅登入/簽到/排行榜/結算/選模式等彈窗擋住時留在佇列
@@ -3205,8 +3211,9 @@ export default {
       if (!three || bossPlanesDone) return; // 無 WebGL：drawCharacter 直接畫圖；Three 就緒後再呼叫補建平面
       bossPlanesDone = true;
       const THREE = three.THREE;
-      bossHolder = new THREE.Group();
-      bossHolder.visible = false;
+      // 重用既有 bossHolder：11/12 關 GLB 可能先載入並掛上 holder，
+      // 若在此新建覆蓋，GLB holder 會被孤立、魔王整隻消失（競態）
+      if (!bossHolder) { bossHolder = new THREE.Group(); bossHolder.visible = false; three.scene.add(bossHolder); }
       let clipPlane = null;
       const anyGrp = three.characters3d.trex;
       if (anyGrp) anyGrp.traverse((o) => { if (!clipPlane && o.material && o.material.clippingPlanes)
@@ -3232,7 +3239,6 @@ export default {
         bossHolder.add(mesh);
         bossPlanes[kind] = mesh;
       }
-      three.scene.add(bossHolder);
     }
     /* ---------- 11-12 關魔王 GLB（owl/whale）----------
        models.js 內嵌 Hunyuan 白模（減面/量化/頂點色），進 11/12 關且
