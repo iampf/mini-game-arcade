@@ -217,7 +217,7 @@ const LCDFXS = { dance: "lcdDance", volcano: "lcdVolcano", fireworks: "lcdFirewo
 const BGM_TRACKS = { electro: "bgmElectro", enka: "bgmEnka", jazz: "bgmJazz", space: "bgmSpace", off: "bgmOff" };
 /* 闖關模式 20 關（設計見 CAMPAIGN-DESIGN.md）：1-10 關魔王=現有角色變體+色調；
    11-20 關=新 10 魔王立繪 sprite（bosses.js 懶載入，char 僅作特效/無圖後備），場景=主題/佈局。
-   11-15 關（owl/whale/mushroom/qilin/octopus）另有 Hunyuan GLB（models.js）：3D 風格顯示 GLB、2D 風格顯示立繪。 */
+   11-18 關（owl/whale/mushroom/qilin/octopus/snowman/turtle/fox）另有 Hunyuan GLB（models.js）：3D 風格顯示 GLB、2D 風格顯示立繪。 */
 const CAMPAIGN = [
   { name: "泡泡小卒・噗噗", char: "bubble", tint: "#4fc3f7", theme: "custom", layout: "classic", hp: 300, weak: "pocket", counter: "steal", counterN: 5, every: 25, reward: 300 },
   { name: "招財見習・小判丸", char: "cat", tint: "#ffd700", theme: "showa", layout: "retro", hp: 500, weak: "tulip", counter: "steal", counterN: 10, every: 24, reward: 400 },
@@ -1365,7 +1365,7 @@ export default {
                nextCounter: def.every, enraged: false, weakIdx: 0, weakT: 0,
                fakeWeak: null, rebirthsLeft: def.rebirth || 0, counterIdx: 0 };
       if (stage >= 11) ensureBossSprites(); // 進 11+ 關才懶載入 bosses.js（約 976KB）
-      if (BOSS_GLB[def.sprite]) ensureBossGlb(def.sprite); // 11-15 關 GLB（Three 未就緒時 renderThree 補觸發）
+      if (BOSS_GLB[def.sprite]) ensureBossGlb(def.sprite); // 11-18 關 GLB（Three 未就緒時 renderThree 補觸發）
       if (def.fakeWeak) setFakeWeak(); // 18/20 關開局即有假弱點（淡色）
       setLayout(def.layout); applyMe(); saveMe(); syncBossUI();
       flash(`⚔️ ${t("stageN", stage)} ${bossName(def)}` + (fromModeSwitch ? " · " + t("skillsReset") : ""));
@@ -3195,7 +3195,7 @@ export default {
        bosses.js 內嵌 10 隻去背透明 webp（約 976KB），進 11+ 關才懶載入。
        立繪平面掛獨立 bossHolder 取代角色 holder 顯示，視差搖擺 +
        triggerCharAttack 攻擊曲線在 renderThree 套用（GLB/立繪共用）。
-       11-15 關另有 GLB（ensureBossGlb）：3D 風格顯示 GLB、2D 風格顯示立繪。 */
+       11-18 關另有 GLB（ensureBossGlb）：3D 風格顯示 GLB、2D 風格顯示立繪。 */
     const bossImgs = {}; // 無 WebGL fallback 用
     let bossSpritesData = null, bossPlanesDone = false;
     const bossPlanes = {};
@@ -3211,7 +3211,7 @@ export default {
       if (!three || bossPlanesDone) return; // 無 WebGL：drawCharacter 直接畫圖；Three 就緒後再呼叫補建平面
       bossPlanesDone = true;
       const THREE = three.THREE;
-      // 重用既有 bossHolder：11-15 關 GLB 可能先載入並掛上 holder，
+      // 重用既有 bossHolder：11-18 關 GLB 可能先載入並掛上 holder，
       // 若在此新建覆蓋，GLB holder 會被孤立、魔王整隻消失（競態）
       if (!bossHolder) { bossHolder = new THREE.Group(); bossHolder.visible = false; three.scene.add(bossHolder); }
       let clipPlane = null;
@@ -3240,8 +3240,8 @@ export default {
         bossPlanes[kind] = mesh;
       }
     }
-    /* ---------- 11-15 關魔王 GLB（owl/whale/mushroom/qilin/octopus）----------
-       models.js 內嵌 Hunyuan 白模（減面/量化/頂點色），進 11-15 關且
+    /* ---------- 11-18 關魔王 GLB（owl/whale/mushroom/qilin/octopus/snowman/turtle/fox）----------
+       models.js 內嵌 Hunyuan 白模（減面/量化/頂點色），進 11-18 關且
        3D 風格時懶載入；holder 掛 bossHolder，攻擊曲線/搖擺與立繪共用。
        載入失敗或 2D 風格時維持立繪平面。 */
     const BOSS_GLB = { // rotY/h/w/y：同 loadGlbCharacters 正規化約定（模型面朝 +Z）
@@ -3255,6 +3255,12 @@ export default {
                mat: { roughness: 0.42, metalness: 0.08, clearcoat: 0.5, envMapIntensity: 0.6 } },
       octopus: { rotY: 0.10, h: 1.85, w: 3.4, y: -0.88, z: -0.05, // 觸手寬幅、濕亮表皮
                mat: { roughness: 0.32, metalness: 0.02, clearcoat: 0.65, envMapIntensity: 0.65 } },
+      snowman: { rotY: 0.12, h: 2.15, w: 3.0, y: -0.88, z: -0.05, // 草笠+紅圍巾+斜持武士刀
+               mat: { roughness: 0.55, metalness: 0.05, clearcoat: 0.3, envMapIntensity: 0.55 } },
+      turtle: { rotY: -0.65, h: 1.75, w: 3.4, y: -0.88, z: -0.05, // 長身側面 3/4、熔岩裂紋+發光爪
+               mat: { roughness: 0.5, metalness: 0.05, clearcoat: 0.2, envMapIntensity: 0.7 } },
+      fox:   { rotY: 0.15, h: 2.15, w: 3.4, y: -0.88, z: -0.05, // 九尾扇面正對鏡頭、星塵尾光
+               mat: { roughness: 0.5, metalness: 0.02, clearcoat: 0.4, envMapIntensity: 0.6 } },
     };
     const bossGlbHolders = {}; // kind -> holder（掛在 bossHolder 下）
     const bossGlbState = {};   // kind -> "loading" | "done" | "fail"
@@ -5814,7 +5820,7 @@ export default {
         loadGlbCharacters(THREE, characters3d); // 背景換上 GLB 角色，失敗保留程序化模型
         if (me && me.charStyle === "2d") ensureSprites(); // 存檔為 2D 風格時載入 sprite
         if (boss && boss.stage >= 11) ensureBossSprites(); // 已在 11+ 關：補建魔王立繪平面
-        if (boss && BOSS_GLB[boss.def.sprite]) ensureBossGlb(boss.def.sprite); // 11-15 關補載 GLB
+        if (boss && BOSS_GLB[boss.def.sprite]) ensureBossGlb(boss.def.sprite); // 11-18 關補載 GLB
         if (me && me.bgStyle === "2d") ensureBgs(); // 存檔為 2D 背景時載入背景圖
       } catch (e) {
         three = null; // 退回 2D
@@ -5964,7 +5970,7 @@ export default {
             }
         }
         { // 11-20 關魔王：取代角色 holder（視差搖擺+攻擊曲線共用）；
-          // 11-15 關 3D 風格顯示 GLB、2D 風格（或 GLB 未載入/失敗）顯示立繪平面
+          // 11-18 關 3D 風格顯示 GLB、2D 風格（或 GLB 未載入/失敗）顯示立繪平面
           const bossKey = boss && boss.stage >= 11 ? boss.def.sprite : null;
           if (bossKey && !is2d && BOSS_GLB[bossKey]) ensureBossGlb(bossKey);
           const bossGlb = bossKey && !is2d ? bossGlbHolders[bossKey] : null;
@@ -5973,7 +5979,8 @@ export default {
           for (const [k2, h2] of Object.entries(bossGlbHolders)) h2.visible = h2 === bossGlb;
           if (bossGlb) { // GLB 待機律動（攻擊曲線在 bossHolder 層共用）：依魔王性格分速度/幅度
             const IDLE = { owl: [1100, 800, 700], whale: [900, 1250, 1000], mushroom: [1400, 1100, 900],
-                           qilin: [950, 700, 550], octopus: [1200, 900, 800] }[bossKey] || [1100, 800, 700];
+                           qilin: [950, 700, 550], octopus: [1200, 900, 800], snowman: [1500, 1200, 1000],
+                           turtle: [1700, 1400, 1200], fox: [1000, 800, 650] }[bossKey] || [1100, 800, 700];
             bossGlb.rotation.y = bossGlb.userData.baseRotY + Math.sin(now / 1600) * 0.10;
             bossGlb.rotation.z = Math.sin(now / IDLE[0]) * (bossKey === "whale" ? 0.05 : 0.03);
             bossGlb.rotation.x = Math.sin(now / IDLE[1]) * (bossKey === "whale" ? 0.04 : 0.03);
