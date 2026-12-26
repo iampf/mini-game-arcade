@@ -754,12 +754,16 @@ export default {
     }
     $("pk-character").addEventListener("change", (e) => {
       if (me) { me.character = e.target.value; saveMe(); }
+      if (three && (!me || me.charStyle !== "2d")) {
+        loadGlbCharacters(three.THREE, three.characters3d, e.target.value);
+      }
     });
     $("pk-charstyle").addEventListener("change", (e) => {
       if (!me) return;
       me.charStyle = e.target.value === "2d" ? "2d" : "3d"; // 即時生效：renderThree 每幀依此切換顯示
       saveMe();
       if (me.charStyle === "2d") ensureSprites();
+      else if (three) loadGlbCharacters(three.THREE, three.characters3d, me.character || "trex");
     });
     $("pk-bgstyle").addEventListener("change", (e) => {
       if (!me) return;
@@ -3262,6 +3266,31 @@ export default {
       fox:   { rotY: 0.15, h: 2.15, w: 3.4, y: -0.88, z: -0.05, // 九尾扇面正對鏡頭、星塵尾光
                mat: { roughness: 0.5, metalness: 0.02, clearcoat: 0.4, envMapIntensity: 0.6 } },
     };
+    const MODEL_ASSET_BASE = "https://snackgames-assets.iampf510.workers.dev/models/v1";
+    let embeddedModelsPromise = null;
+    async function fetchGlbBuffer(kind) {
+      try {
+        if (!MODEL_ASSET_BASE) throw new Error("Cloudflare asset URL not configured yet");
+        const response = await fetch(`${MODEL_ASSET_BASE}/${kind}.glb`, { mode: "cors" });
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        const buffer = await response.arrayBuffer();
+        const magic = new TextDecoder().decode(buffer.slice(0, 4));
+        if (magic !== "glTF") throw new Error("not a GLB");
+        return buffer;
+      } catch (cloudflareError) {
+        // Pages 尚未部署或暫時不可用時，退回站內 models.js，遊戲不中斷。
+        console.warn(`Cloudflare GLB ${kind} 載入失敗，改用站內模型包`, cloudflareError);
+        if (typeof DecompressionStream === "undefined") throw cloudflareError;
+        embeddedModelsPromise ||= import("./models.js").then((module) => module.GLB_MODELS);
+        const models = await embeddedModelsPromise;
+        if (!models[kind]) throw new Error("no model " + kind);
+        const bin = atob(models[kind]);
+        const bytes = new Uint8Array(bin.length);
+        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        return new Response(new Blob([bytes]).stream()
+          .pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
+      }
+    }
     const bossGlbHolders = {}; // kind -> holder（掛在 bossHolder 下）
     const bossGlbState = {};   // kind -> "loading" | "done" | "fail"
     async function ensureBossGlb(kind) {
@@ -3269,17 +3298,10 @@ export default {
       bossGlbState[kind] = "loading";
       const THREE = three.THREE, conf = BOSS_GLB[kind];
       try {
-        if (typeof DecompressionStream === "undefined") throw new Error("no DecompressionStream");
-        const [{ GLB_MODELS }, { GLTFLoader }] = await Promise.all([
-          import("./models.js"),
+        const [buf, { GLTFLoader }] = await Promise.all([
+          fetchGlbBuffer(kind),
           import("https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"),
         ]);
-        if (!GLB_MODELS[kind]) throw new Error("no model " + kind);
-        const bin = atob(GLB_MODELS[kind]);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        const buf = await new Response(new Blob([bytes]).stream()
-          .pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
         const gltf = await new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej));
         const model = gltf.scene;
         model.updateMatrixWorld(true);
@@ -3321,7 +3343,8 @@ export default {
         console.warn(`魔王 GLB ${kind} 載入失敗，維持立繪`, e);
       }
     }
-    async function loadGlbCharacters(THREE, characters3d) {
+    const glbCharacterState = {}; // kind -> "loading" | "done" | "fail"
+    async function loadGlbCharacters(THREE, characters3d, onlyKind = (me && me.character) || "trex") {
       const CONF = {
         // rotY：模型皆面朝 +Z；暴龍長身轉側面 3/4 視角（頭朝右前、尾朝左後）
         // h/w：正規化後在角色群組本地座標的目標高/寬上限；y：底部（龍為中心）對齊位置
@@ -3337,16 +3360,20 @@ export default {
         bubble: { rotY: 0, h: 1.55, w: 2.6, y: 0.15, centerY: true, z: -0.05,
                   anim: {}, speed: {} },
       };
-      let GLB_MODELS, GLTFLoader;
+      if (!CONF[onlyKind] || glbCharacterState[onlyKind] === "loading" ||
+          glbCharacterState[onlyKind] === "done") return;
+      glbCharacterState[onlyKind] = "loading";
+      let GLTFLoader;
       try {
-        if (typeof DecompressionStream === "undefined") return; // 舊瀏覽器：保留程序化模型
-        [{ GLB_MODELS }, { GLTFLoader }] = await Promise.all([
-          import("./models.js"),
-          // examples/jsm 內含裸 specifier "three"，jsdelivr 直連會失敗；
-          // 沿用本檔 RoomEnvironment/後製的 esm.sh 路徑（同為 r160）。
-          import("https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"),
-        ]);
-      } catch (e) { console.warn("GLB 角色載入失敗，保留程序化模型", e); return; }
+        // examples/jsm 內含裸 specifier "three"，jsdelivr 直連會失敗；
+        // 沿用本檔 RoomEnvironment/後製的 esm.sh 路徑（同為 r160）。
+        ({ GLTFLoader } = await import(
+          "https://esm.sh/three@0.160.0/examples/jsm/loaders/GLTFLoader.js"));
+      } catch (e) {
+        glbCharacterState[onlyKind] = "fail";
+        console.warn("GLB 角色載入失敗，保留程序化模型", e);
+        return;
+      }
       // 暴龍白模無紋理：程序鱗皮 canvas（斑駁+鱗片弧線）作 map/bump，頂點色已烘焙底色
       const trexSkinTex = (() => {
         const N = 512, c = document.createElement("canvas"); c.width = c.height = N;
@@ -3392,20 +3419,13 @@ export default {
         return tex;
       })();
       const loader = new GLTFLoader();
-      const gunzip = async (b64) => {
-        const bin = atob(b64);
-        const bytes = new Uint8Array(bin.length);
-        for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        return new Response(new Blob([bytes]).stream()
-          .pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
-      };
-      await Promise.all(Object.entries(CONF).map(async ([kind, conf]) => {
+      await Promise.all([[onlyKind, CONF[onlyKind]]].map(async ([kind, conf]) => {
         const grp = characters3d[kind];
-        if (!grp || !GLB_MODELS[kind]) return;
+        if (!grp) { glbCharacterState[kind] = "fail"; return; }
         const ud = grp.userData, fx = ud.fx || {};
         let swapped = false;
         try {
-          const buf = await gunzip(GLB_MODELS[kind]);
+          const buf = await fetchGlbBuffer(kind);
           const gltf = await new Promise((res, rej) => loader.parse(buf, "", res, rej));
           const model = gltf.scene;
           // 內建動畫：以尾綴比對（Armature|TRex_Idle、CharacterArmature|Dance、Idle…）
@@ -3491,6 +3511,7 @@ export default {
           holder.visible = !(me && me.charStyle === "2d");
           grp.add(holder);
           ud.glbHolder = holder;
+          glbCharacterState[kind] = "done";
           swapped = true;
           // 特效位置對齊 GLB 頭部/身體
           if (kind === "trex") for (const ring of fx.rings || []) {
@@ -3499,6 +3520,7 @@ export default {
           if (kind === "robot") (fx.beams || []).forEach((b, i) =>
             b.position.set(i === 0 ? -0.18 : 0.18, 0.74, 0.30)); // 雷射眼對齊 GLB 眼位
         } catch (e) {
+          glbCharacterState[kind] = "fail";
           console.warn(`GLB 角色 ${kind} 載入失敗，保留程序化模型`, e);
           if (!swapped) { // 還原程序化身體（雷射眼維持關閉，待動畫段分級開啟）
             ud.glbMixer = null; ud.glbActions = null; ud.glbCurrent = null;
