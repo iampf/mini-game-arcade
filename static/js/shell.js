@@ -12,6 +12,82 @@ const titleEl = document.getElementById("site-title");
 const taglineEl = document.getElementById("tagline");
 const soundBtn = document.getElementById("sound-toggle");
 const authBtn = document.getElementById("auth-btn");
+const shareBtn = document.getElementById("share-btn");
+
+/* ---------- UTM 擷取 + 輕量第一方分析（失敗不影響遊戲） ---------- */
+const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign"];
+function captureUtm() {
+  try {
+    const params = new URLSearchParams(location.search);
+    const found = {};
+    for (const key of UTM_KEYS) {
+      const value = params.get(key);
+      if (value) found[key] = value.slice(0, 64);
+    }
+    if (Object.keys(found).length) {
+      sessionStorage.setItem("arcade:utm", JSON.stringify(found));
+      localStorage.setItem("arcade:utm", JSON.stringify(found));
+      return found;
+    }
+    return JSON.parse(sessionStorage.getItem("arcade:utm") ||
+                      localStorage.getItem("arcade:utm") || "{}");
+  } catch (e) { return {}; }
+}
+const utm = captureUtm();
+let sessionId = "";
+try {
+  sessionId = sessionStorage.getItem("arcade:session") || "";
+  if (!sessionId) {
+    sessionId = (crypto.randomUUID ? crypto.randomUUID()
+                 : String(Date.now()) + Math.random().toString(36).slice(2));
+    sessionStorage.setItem("arcade:session", sessionId);
+  }
+} catch (e) { /* ignore */ }
+
+function track(event, path) {
+  try {
+    const payload = JSON.stringify({
+      event, path: path || location.pathname,
+      utm_source: utm.utm_source || "",
+      utm_medium: utm.utm_medium || "",
+      utm_campaign: utm.utm_campaign || "",
+      session_id: sessionId,
+    });
+    if (navigator.sendBeacon &&
+        navigator.sendBeacon("/api/track",
+                             new Blob([payload], { type: "application/json" }))) {
+      return;
+    }
+    fetch("/api/track", { method: "POST", keepalive: true,
+      headers: { "Content-Type": "application/json" }, body: payload })
+      .catch(() => {});
+  } catch (e) { /* 分析失敗不影響遊戲 */ }
+}
+
+/* ---------- 分享（navigator.share，fallback 複製連結） ---------- */
+shareBtn.textContent = t("site.share");
+shareBtn.addEventListener("click", async () => {
+  const url = new URL(location.pathname, location.origin);
+  url.searchParams.set("utm_source", "share");
+  url.searchParams.set("utm_medium", "web");
+  url.searchParams.set("utm_campaign", "site_share");
+  const shareData = { title: document.title, text: t("site.shareText"),
+                      url: url.toString() };
+  track("share");
+  try {
+    if (navigator.share) { await navigator.share(shareData); return; }
+    throw new Error("no web share");
+  } catch (e) {
+    if (e && e.name === "AbortError") return; // 使用者取消分享
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      shareBtn.textContent = t("site.shareCopied");
+      setTimeout(() => { shareBtn.textContent = t("site.share"); }, 2000);
+    } catch (e2) {
+      window.prompt(t("site.share"), shareData.url);
+    }
+  }
+});
 
 let currentUser = null; // { username, scores } | null
 
@@ -197,6 +273,7 @@ async function route() {
   unmountCurrent();
 
   if (!game) {
+    track("pageview", "/");
     homeEl.hidden = false;
     rootEl.hidden = true;
     backBtn.hidden = true;
@@ -210,6 +287,8 @@ async function route() {
     return;
   }
 
+  track("pageview", "/play/" + game.id);
+  track("game_start", "/play/" + game.id);
   homeEl.hidden = true;
   rootEl.hidden = false;
   backBtn.hidden = false;

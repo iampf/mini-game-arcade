@@ -43,6 +43,16 @@ def _db():
         " score REAL NOT NULL, updated_at INTEGER NOT NULL,"
         " PRIMARY KEY (user_id, game_id))"
     )
+    # 第一方輕量分析：只存事件/path/UTM/匿名 session，不存 IP 或個資。
+    conn.execute(
+        "CREATE TABLE IF NOT EXISTS events ("
+        " id INTEGER PRIMARY KEY, event TEXT NOT NULL, path TEXT NOT NULL,"
+        " utm_source TEXT NOT NULL DEFAULT '',"
+        " utm_medium TEXT NOT NULL DEFAULT '',"
+        " utm_campaign TEXT NOT NULL DEFAULT '',"
+        " session_id TEXT NOT NULL DEFAULT '',"
+        " created_at INTEGER NOT NULL)"
+    )
     return conn
 
 
@@ -282,6 +292,49 @@ def handle(environ, start_response):
             resp = _pk_handle(environ, start_response, conn, path, method)
             if resp is not None:
                 return resp
+        if path == "/api/track" and method == "POST":
+            data = _read_json(environ)
+            event = str(data.get("event", ""))
+            if event not in ("pageview", "game_start", "share"):
+                return _json(start_response, "400 Bad Request",
+                             {"error": "unknown event"})
+            def clean(key, limit=120):
+                return re.sub(r"[^\w\-./ ]", "",
+                              str(data.get(key, "")))[:limit]
+            session_id = re.sub(r"[^A-Za-z0-9-]", "",
+                                str(data.get("session_id", "")))[:64]
+            conn.execute(
+                "INSERT INTO events (event, path, utm_source, utm_medium,"
+                " utm_campaign, session_id, created_at)"
+                " VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (event, clean("path") or "/", clean("utm_source", 64),
+                 clean("utm_medium", 64), clean("utm_campaign", 64),
+                 session_id, int(time.time())),
+            )
+            conn.commit()
+            return _json(start_response, "200 OK", {"ok": True})
+
+        if path == "/api/stats" and method == "GET":
+            if _current_user(environ, conn) is None:
+                return _json(start_response, "401 Unauthorized",
+                             {"error": "請先登入"})
+            since = int(time.time()) - 30 * 86400
+            def counts(column):
+                return {r["k"]: r["c"] for r in conn.execute(
+                    f"SELECT {column} AS k, COUNT(*) AS c FROM events"
+                    " WHERE created_at >= ? GROUP BY k ORDER BY c DESC"
+                    " LIMIT 50", (since,))}
+            return _json(start_response, "200 OK", {
+                "days": 30,
+                "by_event": counts("event"),
+                "by_path": counts("path"),
+                "by_utm_source": counts("utm_source"),
+                "sessions": conn.execute(
+                    "SELECT COUNT(DISTINCT session_id) AS c FROM events"
+                    " WHERE created_at >= ? AND session_id != ''",
+                    (since,)).fetchone()["c"],
+            })
+
         if path == "/api/register" and method == "POST":
             data = _read_json(environ)
             username = str(data.get("username", "")).strip()

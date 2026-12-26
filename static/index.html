@@ -3,18 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>啵啵小遊戲所｜免費線上小遊戲集合，捏泡泡紙、打地鼠、反應速度</title>
-<meta name="description" content="免費線上小遊戲集合，不用下載、不用登入就能玩：捏泡泡紙、矽膠推泡泡、機械鍵盤、開關板、反應速度、打地鼠、點擊速度、記憶翻牌、幸運轉盤。註冊會員可跨裝置保存最佳紀錄。">
-<meta name="keywords" content="小遊戲,線上遊戲,捏泡泡紙,打地鼠,反應速度,記憶翻牌,舒壓遊戲,免費遊戲">
+<title>啵啵小遊戲所｜免費線上小遊戲集合，柏青哥、捏泡泡紙、打地鼠</title>
+<meta name="description" content="免費線上小遊戲集合，不用下載、不用登入就能玩：柏青哥闖關 20 關與無限排行榜、捏泡泡紙、矽膠推泡泡、機械鍵盤、開關板、反應速度、打地鼠、點擊速度、記憶翻牌、幸運轉盤。註冊會員可跨裝置保存最佳紀錄。">
+<meta name="keywords" content="小遊戲,線上遊戲,柏青哥,Pachinko,捏泡泡紙,打地鼠,反應速度,記憶翻牌,舒壓遊戲,免費遊戲">
 <link rel="canonical" href="https://snackgames.pythonanywhere.com/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="啵啵小遊戲所">
 <meta property="og:title" content="啵啵小遊戲所｜免費線上小遊戲集合">
-<meta property="og:description" content="捏泡泡紙、打地鼠、反應速度、記憶翻牌……不用下載不用登入，點開就玩。">
+<meta property="og:description" content="柏青哥闖關 20 關、無限排行榜、3D 角色，還有捏泡泡紙、打地鼠、反應速度……不用下載不用登入，點開就玩。">
 <meta property="og:url" content="https://snackgames.pythonanywhere.com/">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://snackgames.pythonanywhere.com/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="啵啵小遊戲所：柏青哥闖關 20 關、無限排行榜、免費線上小遊戲">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="啵啵小遊戲所｜免費線上小遊戲集合">
+<meta name="twitter:description" content="柏青哥闖關 20 關、無限排行榜、3D 角色，還有捏泡泡紙、打地鼠、反應速度……不用下載不用登入，點開就玩。">
+<meta name="twitter:image" content="https://snackgames.pythonanywhere.com/og-image.png">
+<meta name="theme-color" content="#4aa8c7">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/icon-512.png">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebSite","name":"啵啵小遊戲所","url":"https://snackgames.pythonanywhere.com/","inLanguage":"zh-Hant","description":"免費線上小遊戲集合：捏泡泡紙、打地鼠、反應速度、記憶翻牌、幸運轉盤等，不用下載不用登入就能玩。"}
+{"@context":"https://schema.org","@type":"WebSite","name":"啵啵小遊戲所","url":"https://snackgames.pythonanywhere.com/","inLanguage":"zh-Hant","description":"免費線上小遊戲集合：柏青哥闖關 20 關與無限排行榜、捏泡泡紙、打地鼠、反應速度、記憶翻牌、幸運轉盤等，不用下載不用登入就能玩。","image":"https://snackgames.pythonanywhere.com/og-image.png","hasPart":[{"@type":"VideoGame","name":"柏青哥 Pachinko","url":"https://snackgames.pythonanywhere.com/play/pachinko","description":"線上柏青哥：闖關 20 關挑戰 3D 魔王、無限模式排行榜、Fever 大獎與 Roguelike 升級。"},{"@type":"VideoGame","name":"捏泡泡紙","url":"https://snackgames.pythonanywhere.com/play/bubble"},{"@type":"VideoGame","name":"打地鼠","url":"https://snackgames.pythonanywhere.com/play/whack"},{"@type":"VideoGame","name":"反應速度","url":"https://snackgames.pythonanywhere.com/play/reaction"},{"@type":"VideoGame","name":"記憶翻牌","url":"https://snackgames.pythonanywhere.com/play/memory"}]}
 </script>
 <link rel="stylesheet" href="/css/base.css">
 </head>
@@ -28,6 +39,7 @@
       <option value="ja">日本語</option>
       <option value="en">English</option>
     </select>
+    <button id="share-btn" type="button">分享</button>
     <button id="auth-btn">登入</button>
     <button id="sound-toggle" aria-pressed="true">🔊</button>
   </span>

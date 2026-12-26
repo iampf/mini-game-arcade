@@ -17,11 +17,12 @@ body {
 header {
   width: 100%; max-width: 760px;
   display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  flex-wrap: wrap;
 }
 h1 { margin: 8px 0 2px; font-size: 1.8rem; letter-spacing: .06em; text-align: center; flex: 1; }
 .tagline { margin: 4px 0 18px; color: #7a8a96; text-align: center; }
 
-#back, #sound-toggle {
+#back, #sound-toggle, #share-btn {
   border: 2px solid #cfe0e8; background: #fff; color: #33414e;
   border-radius: 999px; padding: 7px 14px; font-size: .95rem; cursor: pointer;
   min-width: 52px;

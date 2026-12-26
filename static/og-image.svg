@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdf6ec"/><stop offset="1" stop-color="#cde8f2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <g fill-opacity="0.35" stroke-width="3">
+    <circle cx="90" cy="90" r="46" fill="#ffb84d" stroke="#ffb84d"/>
+    <circle cx="1110" cy="110" r="54" fill="#ff8aab" stroke="#ff8aab"/>
+    <circle cx="1050" cy="540" r="40" fill="#8cdebe" stroke="#8cdebe"/>
+    <circle cx="130" cy="545" r="36" fill="#4aa8c7" stroke="#4aa8c7"/>
+  </g>
+  <rect x="110" y="105" width="980" height="420" rx="42" fill="#ffffff" fill-opacity="0.92" stroke="#4aa8c7" stroke-width="5"/>
+  <text x="600" y="255" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="118" font-weight="700" fill="#33414e">啵啵小遊戲所</text>
+  <text x="600" y="355" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="52" font-weight="700" fill="#e07b39">柏青哥闖關 20 關・無限排行榜・3D 角色</text>
+  <text x="600" y="430" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="44" fill="#66788a">捏泡泡紙・打地鼠・反應速度・記憶翻牌</text>
+  <text x="600" y="492" text-anchor="middle" font-family="'Noto Sans TC','PingFang TC','Microsoft JhengHei',sans-serif" font-size="38" fill="#4aa8c7">免費線上玩，不用下載、不用登入</text>
+</svg>

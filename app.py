@@ -13,6 +13,7 @@ import os
 import re
 
 import auth
+import base64
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 STATIC_DIR = os.path.realpath(os.path.join(BASE_DIR, "static"))
@@ -29,7 +30,7 @@ GAME_META = {
     "clickspeed": ("點擊速度", "點擊速度測試，10 秒狂點，看你的 CPS 有多高。"),
     "memory": ("記憶翻牌", "記憶翻牌遊戲，找出 8 對相同圖案，步數越少越好。"),
     "wheel": ("幸運轉盤", "幸運轉盤，不知道吃什麼就交給轉盤決定。"),
-    "pachinko": ("柏青哥 Pachinko", "線上柏青哥，蓄力發射鋼珠、進大獎口觸發轉輪與 Fever 大獎模式，附帳號存檔與排行榜，四種主題背景可切換。"),
+    "pachinko": ("柏青哥 Pachinko", "線上柏青哥：闖關 20 關挑戰 3D 魔王、無限模式排行榜、蓄力發射鋼珠觸發轉輪與 Fever 大獎，3D 角色與 Roguelike 升級，不用下載不用登入就能玩。"),
 }
 
 
@@ -48,16 +49,30 @@ def _index_with_meta(game_id=None):
         page = f.read()
     if game_id and game_id in GAME_META:
         title, desc = GAME_META[game_id]
+        full_title = f"{title}｜啵啵小遊戲所"
+        url = f"{SITE}/play/{game_id}"
         page = re.sub(r"<title>.*?</title>",
-                      f"<title>{html.escape(title)}｜啵啵小遊戲所</title>",
+                      f"<title>{html.escape(full_title)}</title>",
                       page, count=1)
-        page = re.sub(r'<meta name="description" content="[^"]*">',
-                      f'<meta name="description" content="{html.escape(desc)}">',
-                      page, count=1)
-        page = page.replace(f'href="{SITE}/"',
-                            f'href="{SITE}/play/{game_id}"')
-        page = page.replace(f'content="{SITE}/"',
-                            f'content="{SITE}/play/{game_id}"')
+        # 逐一替換每個 meta，避免只換到第一個 content=。
+        replacements = [
+            (r'<meta name="description" content="[^"]*">',
+             f'<meta name="description" content="{html.escape(desc)}">'),
+            (r'<link rel="canonical" href="[^"]*">',
+             f'<link rel="canonical" href="{url}">'),
+            (r'<meta property="og:title" content="[^"]*">',
+             f'<meta property="og:title" content="{html.escape(full_title)}">'),
+            (r'<meta property="og:description" content="[^"]*">',
+             f'<meta property="og:description" content="{html.escape(desc)}">'),
+            (r'<meta property="og:url" content="[^"]*">',
+             f'<meta property="og:url" content="{url}">'),
+            (r'<meta name="twitter:title" content="[^"]*">',
+             f'<meta name="twitter:title" content="{html.escape(full_title)}">'),
+            (r'<meta name="twitter:description" content="[^"]*">',
+             f'<meta name="twitter:description" content="{html.escape(desc)}">'),
+        ]
+        for pattern, repl in replacements:
+            page = re.sub(pattern, lambda _m, r=repl: r, page, count=1)
     return page.encode("utf-8")
 
 
@@ -71,6 +86,24 @@ def application(environ, start_response):
     if path == "/healthz":
         return _respond(start_response, "200 OK", b"ok",
                         "text/plain; charset=utf-8")
+
+    # 分享圖/圖示：PNG 以 base64 文字檔存在 static/（snapshot push 只支援
+    # UTF-8，二進位 PNG 無法批次推送），在此解碼供應；本機 static/ 另有
+    # 原始 PNG 供預覽。解碼失敗就落回一般靜態檔流程。
+    if path in ("/og-image.png", "/icon-512.png"):
+        b64_path = os.path.join(STATIC_DIR, path.lstrip("/") + ".b64")
+        try:
+            with open(b64_path, encoding="ascii") as f:
+                body = base64.b64decode(f.read())
+        except (OSError, ValueError):
+            body = None
+        if body:
+            start_response("200 OK", [
+                ("Content-Type", "image/png"),
+                ("Content-Length", str(len(body))),
+                ("Cache-Control", "public, max-age=604800"),
+            ])
+            return [body]
 
     if path in ("/", ""):
         return _respond(start_response, "200 OK", _index_with_meta(),
@@ -102,6 +135,8 @@ def application(environ, start_response):
     content_type = mimetypes.guess_type(filepath)[0] or "application/octet-stream"
     if filepath.endswith(".js"):
         content_type = "text/javascript"
+    if filepath.endswith(".webmanifest"):
+        content_type = "application/manifest+json"
     if content_type.startswith("text/") or content_type == "application/xml":
         content_type += "; charset=utf-8"
 
