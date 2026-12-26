@@ -3270,7 +3270,6 @@ export default {
     let embeddedModelsPromise = null;
     async function fetchGlbBuffer(kind) {
       try {
-        if (!MODEL_ASSET_BASE) throw new Error("Cloudflare asset URL not configured yet");
         const response = await fetch(`${MODEL_ASSET_BASE}/${kind}.glb`, { mode: "cors" });
         if (!response.ok) throw new Error(`HTTP ${response.status}`);
         const buffer = await response.arrayBuffer();
@@ -3278,7 +3277,7 @@ export default {
         if (magic !== "glTF") throw new Error("not a GLB");
         return buffer;
       } catch (cloudflareError) {
-        // Pages 尚未部署或暫時不可用時，退回站內 models.js，遊戲不中斷。
+        // Cloudflare 暫時不可用時，退回站內 models.js，遊戲不中斷。
         console.warn(`Cloudflare GLB ${kind} 載入失敗，改用站內模型包`, cloudflareError);
         if (typeof DecompressionStream === "undefined") throw cloudflareError;
         embeddedModelsPromise ||= import("./models.js").then((module) => module.GLB_MODELS);
