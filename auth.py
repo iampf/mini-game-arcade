@@ -148,7 +148,10 @@ def _pk_tables(conn):
         " score INTEGER NOT NULL DEFAULT 0, balls INTEGER NOT NULL DEFAULT 0,"
         " jackpots INTEGER NOT NULL DEFAULT 0, fever INTEGER NOT NULL DEFAULT 0,"
         " chain TEXT NOT NULL DEFAULT '', status TEXT NOT NULL DEFAULT 'open',"
-        " ip TEXT NOT NULL DEFAULT '')")
+        " ip TEXT NOT NULL DEFAULT '', wshots INTEGER NOT NULL DEFAULT 0)")
+    cols = [r[1] for r in conn.execute("PRAGMA table_info(pk_runs)")]
+    if "wshots" not in cols:  # 倍率珠：加權發射數（舊 DB 遷移）
+        conn.execute("ALTER TABLE pk_runs ADD COLUMN wshots INTEGER NOT NULL DEFAULT 0")
     conn.execute(
         "CREATE TABLE IF NOT EXISTS pk_scores ("
         " name TEXT PRIMARY KEY, guest INTEGER NOT NULL, balls INTEGER NOT NULL,"
@@ -238,6 +241,7 @@ def _pk_handle(environ, start_response, conn, path, method):
                          {"error": "flagged", "reason": reason})
         try:
             seq = int(data["seq"]); shots = int(data["shots"]); score = int(data["score"])
+            wshots = int(data.get("wshots", shots))  # 倍率加權發射數（舊客戶端缺省=shots）
             balls = int(data["balls"]); jackpots = int(data["jackpots"]); fever = int(data["fever"])
         except (KeyError, TypeError, ValueError):
             return flag("bad fields")
@@ -248,26 +252,31 @@ def _pk_handle(environ, start_response, conn, path, method):
             return flag("seq")
         if not hmac.compare_digest(chain, str(data.get("chain", ""))):
             return flag("chain")
-        if min(shots, score, balls, jackpots, fever) < 0:
+        if min(shots, wshots, score, balls, jackpots, fever) < 0:
             return flag("negative")
         d_shots, d_score = shots - run["shots"], score - run["score"]
+        d_wshots = wshots - run["wshots"]
         d_jack = jackpots - run["jackpots"]
-        if d_shots < 0 or d_score < 0 or d_jack < 0 or fever < run["fever"]:
+        if d_shots < 0 or d_wshots < 0 or d_score < 0 or d_jack < 0 or fever < run["fever"]:
             return flag("not monotonic")
         elapsed = now - run["started_at"]
-        if shots > elapsed * 5 + 30:  # 機台發射上限 4/秒
+        if shots > elapsed * 5 + 30:  # 機台發射上限 4/秒（倍率不改變發射顆數）
             return flag("shot rate")
-        if d_score > d_shots * 90 + d_jack * 3000 + 500:
+        if wshots > shots * 30 or wshots > elapsed * 5 * 30 + 900:  # 最高 30 倍
+            return flag("wshot rate")
+        # 得分上限同步乘倍率：以加權發射數計（30 倍時每發上限同乘 30）
+        if d_score > d_wshots * 90 + d_jack * 3000 * 30 + 500:
             return flag("score delta")
-        if balls > 1000 + 1000 + 1000 + 70 + score + 500:
+        # 餘額上限：開局/補充/任務/簽到 + 闖關獎勵累積（約 13 萬）+ 本局得分
+        if balls > 200000 + score:
             return flag("balls bound")
         if jackpots > shots // 20 + 5 or fever > jackpots + 1:
             return flag("jackpot bound")
         finish = path.endswith("finish")
         conn.execute(
-            "UPDATE pk_runs SET seq=?,shots=?,score=?,balls=?,jackpots=?,fever=?,"
+            "UPDATE pk_runs SET seq=?,shots=?,wshots=?,score=?,balls=?,jackpots=?,fever=?,"
             "chain=?,last_at=?,status=? WHERE sid=?",
-            (seq, shots, score, balls, jackpots, fever, chain, now,
+            (seq, shots, wshots, score, balls, jackpots, fever, chain, now,
              "finished" if finish else "open", run["sid"]))
         conn.execute(
             "INSERT INTO pk_scores (name,guest,balls,best,fever,updated_at)"

@@ -89,7 +89,7 @@ const I18N = {
     lcdFx: "液晶背景動畫", lcdDance: "💃 角色跳舞", lcdVolcano: "🌋 火山爆發", lcdFireworks: "🎆 煙火", lcdAurora: "🌌 極光", lcdNone: "無",
     bgm: "背景音樂", bgmElectro: "🎹 輕快電子", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 爵士", bgmSpace: "🪐 太空氛圍", bgmOff: "關閉", bgmVol: "音樂音量", muteBgm: "背景音樂靜音", muteSfx: "音效靜音",
     refillBtn: "補充 +500（剩 {0} 次）", dailyTitle: "📋 每日任務（合計 +1000）", dailyShots: "發射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大當 {0}/{1}（+{2}）", dailyDone: "✓ 已領", dailyGuestHint: "🔒 登入後開啟每日任務", dailyClaimed: "📋 每日任務完成 +{0} 顆！", gameOverTitle: "🎮 遊戲結束", gameOverScore: "本局最高分", gameOverJackpots: "大當次數", gameOverShots: "發射數", restart: "🔄 重來（1000 顆）",
-    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", pickModeTitle: "🎮 選擇模式", pickInfiniteDesc: "一直射鋼珠累積分數，挑戰排行榜最高分", pickCampaignDesc: "20 關魔王等你挑戰，打倒魔王晉級下一關", skillsReset: "🔄 技能已重置", stageRefill: "🎁 過關補充 +{0} 顆鋼珠！", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", bossRebirth: "🔥 涅槃！魔王復活並狂暴！", bossFakeHit: "假弱點！沒有傷害加倍…", bossShieldBreak: "💥 Fever 大招破盾！", bossFakeWeak: "？{0}", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
+    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", pickModeTitle: "🎮 選擇模式", pickInfiniteDesc: "一直射鋼珠累積分數，挑戰排行榜最高分", pickCampaignDesc: "20 關魔王等你挑戰，打倒魔王晉級下一關", skillsReset: "🔄 技能已重置", stageRefill: "🎁 過關補充 +{0} 顆鋼珠！", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", bossRebirth: "🔥 涅槃！魔王復活並狂暴！", bossFakeHit: "假弱點！沒有傷害加倍…", bossShieldBreak: "💥 Fever 大招破盾！", bossFakeWeak: "？{0}", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", ballMult: "倍率", multChanged: "倍率 ×{0}：每發扣 {0} 顆、派彩與傷害同步 ×{0}", multDown: "鋼珠不足，自動降為 ×{0}", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -127,7 +127,7 @@ const I18N = {
     lcdFx: "液晶背景アニメ", lcdDance: "💃 キャラダンス", lcdVolcano: "🌋 火山噴火", lcdFireworks: "🎆 花火", lcdAurora: "🌌 オーロラ", lcdNone: "なし",
     bgm: "BGM", bgmElectro: "🎹 軽快エレクトロ", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 ジャズ", bgmSpace: "🪐 宇宙アンビエント", bgmOff: "オフ", bgmVol: "音楽音量", muteBgm: "BGMミュート", muteSfx: "効果音ミュート",
     refillBtn: "補充 +500（残り{0}回）", dailyTitle: "📋 デイリー任務（合計+1000）", dailyShots: "発射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大当たり {0}/{1}（+{2}）", dailyDone: "✓ 受取済", dailyGuestHint: "🔒 ログイン後にデイリー任務が開きます", dailyClaimed: "📋 デイリー任務達成 +{0}個！", gameOverTitle: "🎮 ゲームオーバー", gameOverScore: "今回の最高得点", gameOverJackpots: "大当たり回数", gameOverShots: "発射数", restart: "🔄 リスタート（1000個）",
-    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", pickModeTitle: "🎮 モード選択", pickInfiniteDesc: "玉を打ち続けてスコアを稼ぎ、ランキング上位を目指そう", pickCampaignDesc: "全20ステージのボスを倒して次へ進もう", skillsReset: "🔄 スキルをリセット", stageRefill: "🎁 クリア補充 +{0}個！", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", bossRebirth: "🔥 涅槃！ボスが復活し激怒！", bossFakeHit: "偽の弱点！ダメージ倍増なし…", bossShieldBreak: "💥 Fever大技でシールド破壊！", bossFakeWeak: "？{0}", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
+    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", pickModeTitle: "🎮 モード選択", pickInfiniteDesc: "玉を打ち続けてスコアを稼ぎ、ランキング上位を目指そう", pickCampaignDesc: "全20ステージのボスを倒して次へ進もう", skillsReset: "🔄 スキルをリセット", stageRefill: "🎁 クリア補充 +{0}個！", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", bossRebirth: "🔥 涅槃！ボスが復活し激怒！", bossFakeHit: "偽の弱点！ダメージ倍増なし…", bossShieldBreak: "💥 Fever大技でシールド破壊！", bossFakeWeak: "？{0}", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", ballMult: "倍率", multChanged: "倍率 ×{0}：1発 {0}個消費、払い出しとダメージも ×{0}", multDown: "玉不足のため ×{0} に自動変更", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -165,7 +165,7 @@ const I18N = {
     lcdFx: "LCD background animation", lcdDance: "💃 Character dance", lcdVolcano: "🌋 Volcano", lcdFireworks: "🎆 Fireworks", lcdAurora: "🌌 Aurora", lcdNone: "None",
     bgm: "Background music", bgmElectro: "🎹 Upbeat Electro", bgmEnka: "🎤 Showa Enka", bgmJazz: "🎷 Jazz", bgmSpace: "🪐 Space Ambient", bgmOff: "Off", bgmVol: "Music volume", muteBgm: "Mute music", muteSfx: "Mute sound FX",
     refillBtn: "Refill +500 ({0} left)", dailyTitle: "📋 Daily tasks (+1000 total)", dailyShots: "Shots {0}/{1} (+{2})", dailyAwards: "Prizes {0}/{1} (+{2})", dailyJackpot: "Jackpots {0}/{1} (+{2})", dailyDone: "✓ Claimed", dailyGuestHint: "🔒 Log in to unlock daily tasks", dailyClaimed: "📋 Daily task done +{0} balls!", gameOverTitle: "🎮 Game Over", gameOverScore: "Best score this run", gameOverJackpots: "Jackpots", gameOverShots: "Shots fired", restart: "🔄 Restart (1000 balls)",
-    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", pickModeTitle: "🎮 Choose Mode", pickInfiniteDesc: "Keep firing balls to build your score and climb the leaderboard", pickCampaignDesc: "Battle bosses across 20 stages — defeat each to advance", skillsReset: "🔄 Skills reset", stageRefill: "🎁 Stage clear refill +{0} balls!", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", bossRebirth: "🔥 Nirvana! The boss revived enraged!", bossFakeHit: "Fake weakness — no bonus damage…", bossShieldBreak: "💥 Fever smashed the shield!", bossFakeWeak: "?{0}", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", serverRank: "Server-verified board", localRank: "Local board (unverified)",
+    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", pickModeTitle: "🎮 Choose Mode", pickInfiniteDesc: "Keep firing balls to build your score and climb the leaderboard", pickCampaignDesc: "Battle bosses across 20 stages — defeat each to advance", skillsReset: "🔄 Skills reset", stageRefill: "🎁 Stage clear refill +{0} balls!", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", bossRebirth: "🔥 Nirvana! The boss revived enraged!", bossFakeHit: "Fake weakness — no bonus damage…", bossShieldBreak: "💥 Fever smashed the shield!", bossFakeWeak: "?{0}", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", ballMult: "Multiplier", multChanged: "Multiplier ×{0}: each shot costs {0}, payouts & damage ×{0}", multDown: "Not enough balls — dropped to ×{0}", serverRank: "Server-verified board", localRank: "Local board (unverified)",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -215,41 +215,94 @@ const UPGRADES = ["heso","pay","odds","pity","energy","gold","tulip","cd","magne
 const UP_MAX = 5;
 const LCDFXS = { dance: "lcdDance", volcano: "lcdVolcano", fireworks: "lcdFireworks", aurora: "lcdAurora", none: "lcdNone" };
 const BGM_TRACKS = { electro: "bgmElectro", enka: "bgmEnka", jazz: "bgmJazz", space: "bgmSpace", off: "bgmOff" };
-/* 闖關模式 20 關（設計見 CAMPAIGN-DESIGN.md）：1-10 關魔王=現有角色變體+色調；
-   11-20 關=新 10 魔王立繪 sprite（bosses.js 懶載入，char 僅作特效/無圖後備），場景=主題/佈局。
-   11-20 關（owl/whale/mushroom/qilin/octopus/snowman/turtle/fox/spider/phoenix）另有 Hunyuan GLB（models2.js）：3D 風格顯示 GLB、2D 風格顯示立繪。 */
+/* 闖關模式 20 關（設計見 CAMPAIGN-DESIGN.md）：魔王依「看起來強弱」弱→強重排（v2），
+   HP/獎勵/反擊間隔用關卡階梯重算、反擊招式保留魔王身分並依新關卡縮放強度。
+   每隻魔王專屬場景：layout 基礎佈局 + motif 釘陣紋樣（buildLayout 參數化）、
+   pal 色盤 [bg0,bg1,bg2,neon,neon2,pin,accent]（2D/3D/經典背景都套）、amb 氛圍粒子種類、
+   bgm [曲目, bpm倍率, 移調半音, 波形, 旋律位移, 鼓型]（程序化引擎參數化，進關自動套、離開恢復）。
+   sprite 魔王（mushroom/snowman/owl/whale/octopus/fox/qilin/turtle/spider/phoenix）有立繪+GLB，
+   不再以關卡號判定，改依 def.sprite。舊存檔進度以 OLD_CAMPAIGN_ORDER 映射（normalizeMe）。 */
 const CAMPAIGN = [
-  { name: "泡泡小卒・噗噗", char: "bubble", tint: "#4fc3f7", theme: "custom", layout: "classic", hp: 300, weak: "pocket", counter: "steal", counterN: 5, every: 25, reward: 300 },
-  { name: "招財見習・小判丸", char: "cat", tint: "#ffd700", theme: "showa", layout: "retro", hp: 500, weak: "tulip", counter: "steal", counterN: 10, every: 24, reward: 400 },
-  { name: "鐵皮守衛・嗶嗶兵", char: "robot", tint: "#b0bec5", theme: "cyber", layout: "fortress", hp: 800, weak: "heso", counter: "drain", counterN: 30, every: 23, reward: 500 },
-  { name: "沼澤暴龍・泥牙", char: "trex", tint: "#558b2f", theme: "custom", layout: "waterfall", hp: 1200, weak: "pocket", counter: "seal", counterN: 6, every: 22, reward: 650 },
-  { name: "熔岩火龍・燼翼", char: "dragon", tint: "#ff5722", theme: "cyber", layout: "storm", hp: 1800, weak: "tulip", counter: "steal", counterN: 20, every: 21, reward: 800 },
-  { name: "幻影招財・夜小判", char: "cat", tint: "#ab47bc", theme: "cosmic", layout: "biglcd", hp: 2600, weak: "heso", counter: "shield", counterN: 5, every: 20, reward: 1000 },
-  { name: "要塞機甲・鐵壁號", char: "robot", tint: "#42a5f5", theme: "cyber", layout: "fortress", hp: 3600, weak: "attacker", counter: "seal", counterN: 8, every: 19, reward: 1250 },
-  { name: "深海泡泡王・渦潮", char: "bubble", tint: "#1565c0", theme: "custom", layout: "ocean", hp: 5000, weak: "tulip", counter: "drain", counterN: 50, every: 18, reward: 1500 },
-  { name: "隕星暴龍・星骸", char: "trex", tint: "#7e57c2", theme: "cosmic", layout: "storm", hp: 7000, weak: "heso", counter: "enrage", counterN: 0, every: 16, reward: 2000 },
-  { name: "終焉火龍・燼皇", char: "dragon", tint: "#212121", theme: "cosmic", layout: "hane", hp: 10000, weak: "rotate", counter: "rotate", counterN: 0, every: 14, reward: 3000 },
-  // 11-20 關：傷害加成 ×(1+(關-10)×0.35)、Fever 大招 800+(關-10)×400（見 bossDamage/finishSpin）；
-  // 反擊間隔 14s→8s；actions=複合反擊（依序施放），seal 可指定洞型（雙重/三重封洞）。
-  { name: "忍者貓頭鷹・夜羽", names: { zh: "忍者貓頭鷹・夜羽", ja: "忍者フクロウ・夜羽", en: "Ninja Owl Yoruha" }, sprite: "owl", char: "cat", tint: "#2e7d32", theme: "custom", layout: "classic", hp: 13000, weak: "heso", counter: "combo", every: 14, reward: 4000,
-    actions: [{ kind: "seal", types: ["tulip"], dur: 6 }, { kind: "steal", n: 15 }] }, // 竹林夜月：煙霧封鬱金香+偷珠
-  { name: "蒸汽鯨魚・鍋爐丸", names: { zh: "蒸汽鯨魚・鍋爐丸", ja: "蒸気クジラ・ボイラー丸", en: "Steam Whale Boilermaru" }, sprite: "whale", char: "bubble", tint: "#8d6e63", theme: "showa", layout: "waterfall", hp: 17000, weak: "attacker", counter: "combo", every: 13.3, reward: 5000,
-    actions: [{ kind: "seal", types: ["pocket"], dur: 8 }, { kind: "drain", n: 40 }] }, // 蒸汽港灣：蒸汽封一般口+吸能量
-  { name: "蘑菇騎士・傘盾", names: { zh: "蘑菇騎士・傘盾", ja: "キノコ騎士・傘盾", en: "Mushroom Knight Umbrellashield" }, sprite: "mushroom", char: "bubble", tint: "#c62828", theme: "custom", layout: "retro", hp: 22000, weak: "pocket", counter: "combo", every: 12.7, reward: 6000,
-    actions: [{ kind: "shield", dur: 7 }] }, // 森林城堡：盾牆護盾（Fever 大招可破盾）
-  { name: "雷電麒麟・霆角", names: { zh: "雷電麒麟・霆角", ja: "雷電麒麟・霆角", en: "Lightning Qilin Thunderhorn" }, sprite: "qilin", char: "dragon", tint: "#fdd835", theme: "cyber", layout: "storm", hp: 29000, weak: "tulip", counter: "combo", every: 12, reward: 7500,
-    actions: [{ kind: "sealRandom", dur: 6 }, { kind: "enrage" }] }, // 雷雲高原：連鎖閃電封隨機洞+狂暴
-  { name: "深海章魚・墨腕", names: { zh: "深海章魚・墨腕", ja: "深海タコ・墨腕", en: "Abyss Octopus Inkarm" }, sprite: "octopus", char: "bubble", tint: "#6a1b9a", theme: "custom", layout: "ocean", hp: 38000, weak: "rotate", weakEvery: 30, counter: "combo", every: 11.3, reward: 9000,
+  { id: "bubble1", name: "泡泡小卒・噗噗", char: "bubble", tint: "#4fc3f7", theme: "custom", layout: "ocean", motif: "rings", amb: "bubbles",
+    pal: ["#06283d", "#0b4a6e", "#041a2a", "#4fc3f7", "#81d4fa", "#cfeeff", "#fff59d"], bgm: ["electro", 0.92, 0, "sine", 0, "soft"],
+    hp: 300, weak: "pocket", counter: "steal", counterN: 5, every: 25, reward: 300 },
+  { id: "mushroom", name: "蘑菇騎士・傘盾", names: { zh: "蘑菇騎士・傘盾", ja: "キノコ騎士・傘盾", en: "Mushroom Knight Umbrellashield" }, sprite: "mushroom", char: "bubble", tint: "#c62828", theme: "custom", layout: "retro", motif: "spores", amb: "spores",
+    pal: ["#14260f", "#274d1a", "#0b1808", "#aed581", "#ef5350", "#f1f8e9", "#ffd54f"], bgm: ["enka", 0.95, 2, "triangle", 3, "soft"],
+    hp: 500, weak: "pocket", counter: "combo", every: 24, reward: 400,
+    actions: [{ kind: "shield", dur: 4 }] }, // 森林城堡：小盾牆（Fever 大招可破盾）
+  { id: "cat1", name: "招財見習・小判丸", char: "cat", tint: "#ffd700", theme: "showa", layout: "classic", motif: "coins", amb: "coins",
+    pal: ["#2b1408", "#5a2d0c", "#1d0d05", "#ffb347", "#ff5a3c", "#ffd9a0", "#ffd700"], bgm: ["enka", 1.05, 4, "triangle", 5, "soft"],
+    hp: 800, weak: "tulip", counter: "steal", counterN: 8, every: 23, reward: 500 },
+  { id: "snowman", name: "雪人武士・霜刀", names: { zh: "雪人武士・霜刀", ja: "雪だるま武士・霜刀", en: "Snowman Samurai Frostblade" }, sprite: "snowman", char: "robot", tint: "#b3e5fc", theme: "cosmic", layout: "fortress", motif: "diamond", amb: "snow",
+    pal: ["#0a1e33", "#163d5e", "#06121f", "#81d4fa", "#e1f5fe", "#ffffff", "#ff8a65"], bgm: ["space", 1.1, 7, "sine", 4, "none"],
+    hp: 1200, weak: "heso", counter: "combo", every: 22, reward: 650,
+    actions: [{ kind: "seal", types: ["heso"], dur: 6 }, { kind: "steal", n: 10 }] }, // 雪原道場：凍結封啟動口+偷珠
+  { id: "robot1", name: "鐵皮守衛・嗶嗶兵", char: "robot", tint: "#b0bec5", theme: "cyber", layout: "fortress", motif: "rivets", amb: "sparks",
+    pal: ["#101820", "#22303d", "#0a0f14", "#90caf9", "#ffca28", "#eceff1", "#4fc3f7"], bgm: ["electro", 1.0, -2, "square", 7, "four"],
+    hp: 1800, weak: "heso", counter: "drain", counterN: 30, every: 21, reward: 800 },
+  { id: "owl", name: "忍者貓頭鷹・夜羽", names: { zh: "忍者貓頭鷹・夜羽", ja: "忍者フクロウ・夜羽", en: "Ninja Owl Yoruha" }, sprite: "owl", char: "cat", tint: "#2e7d32", theme: "custom", layout: "classic", motif: "feathers", amb: "leaves",
+    pal: ["#0b1a12", "#173d28", "#06100a", "#69f0ae", "#ffd54f", "#dcedc8", "#a5d6a7"], bgm: ["jazz", 0.9, -4, "triangle", 6, "soft"],
+    hp: 2600, weak: "heso", counter: "combo", every: 20, reward: 1000,
+    actions: [{ kind: "seal", types: ["tulip"], dur: 6 }, { kind: "steal", n: 12 }] }, // 竹林夜月：煙霧封鬱金香+偷珠
+  { id: "whale", name: "蒸汽鯨魚・鍋爐丸", names: { zh: "蒸汽鯨魚・鍋爐丸", ja: "蒸気クジラ・ボイラー丸", en: "Steam Whale Boilermaru" }, sprite: "whale", char: "bubble", tint: "#8d6e63", theme: "showa", layout: "waterfall", motif: "waves", amb: "steam",
+    pal: ["#1c1410", "#3d2a1a", "#120c08", "#ffab40", "#4db6ac", "#ffe0b2", "#ffcc80"], bgm: ["jazz", 0.85, -7, "sine", 9, "swing"],
+    hp: 3600, weak: "attacker", counter: "combo", every: 19, reward: 1250,
+    actions: [{ kind: "seal", types: ["pocket"], dur: 7 }, { kind: "drain", n: 35 }] }, // 蒸汽港灣：蒸汽封一般口+吸能量
+  { id: "trex1", name: "沼澤暴龍・泥牙", char: "trex", tint: "#558b2f", theme: "custom", layout: "waterfall", motif: "teeth", amb: "spores",
+    pal: ["#16210c", "#2e4218", "#0d1507", "#9ccc65", "#c0ca33", "#e8f5d0", "#ffecb3"], bgm: ["electro", 0.9, -5, "sawtooth", 4, "four"],
+    hp: 5000, weak: "pocket", counter: "combo", every: 18, reward: 1500,
+    actions: [{ kind: "seal", types: ["pocket", "tulip"], dur: 6 }] }, // 沼澤：泥沼封洞
+  { id: "bubble2", name: "深海泡泡王・渦潮", char: "bubble", tint: "#1565c0", theme: "custom", layout: "ocean", motif: "abyss", amb: "bubbles",
+    pal: ["#020d24", "#07305e", "#010714", "#29b6f6", "#7e57c2", "#b3e5fc", "#80deea"], bgm: ["space", 0.9, -3, "sine", 7, "none"],
+    hp: 7000, weak: "tulip", counter: "combo", every: 16, reward: 2000,
+    actions: [{ kind: "drain", n: 40 }, { kind: "steal", n: 15 }] }, // 深海渦潮：吸能量+偷珠
+  { id: "cat2", name: "幻影招財・夜小判", char: "cat", tint: "#ab47bc", theme: "cosmic", layout: "biglcd", motif: "coins2", amb: "stars",
+    pal: ["#160a2e", "#2d1454", "#0d061c", "#ba68c8", "#ffd700", "#f3e5f5", "#ff80ab"], bgm: ["jazz", 1.1, 3, "triangle", 11, "swing"],
+    hp: 10000, weak: "heso", counter: "shield", counterN: 5, every: 14, reward: 3000 },
+  { id: "robot2", name: "要塞機甲・鐵壁號", char: "robot", tint: "#42a5f5", theme: "cyber", layout: "fortress", motif: "grid", amb: "sparks",
+    pal: ["#081222", "#12294d", "#050b16", "#42a5f5", "#ff5252", "#dbeafe", "#90caf9"], bgm: ["electro", 1.08, 2, "square", 10, "four"],
+    hp: 13000, weak: "attacker", counter: "combo", every: 14, reward: 4000,
+    actions: [{ kind: "seal", types: ["pocket", "tulip"], dur: 8 }] }, // 要塞：鐵壁封洞
+  { id: "octopus", name: "深海章魚・墨腕", names: { zh: "深海章魚・墨腕", ja: "深海タコ・墨腕", en: "Abyss Octopus Inkarm" }, sprite: "octopus", char: "bubble", tint: "#6a1b9a", theme: "custom", layout: "ocean", motif: "tentacles", amb: "bubbles",
+    pal: ["#12042b", "#2a0a52", "#0a0218", "#ab47bc", "#26c6da", "#e1bee7", "#ffd700"], bgm: ["space", 0.95, -5, "sine", 10, "none"],
+    hp: 17000, weak: "rotate", weakEvery: 30, counter: "combo", every: 13.3, reward: 5000,
     actions: [{ kind: "seal", types: ["pocket", "tulip"], dur: 8 }] }, // 深海神殿：墨汁雙重封洞
-  { name: "雪人武士・霜刀", names: { zh: "雪人武士・霜刀", ja: "雪だるま武士・霜刀", en: "Snowman Samurai Frostblade" }, sprite: "snowman", char: "robot", tint: "#b3e5fc", theme: "cosmic", layout: "fortress", hp: 50000, weak: "heso", counter: "combo", every: 10.7, reward: 11000,
-    actions: [{ kind: "seal", types: ["heso"], dur: 10 }, { kind: "steal", n: 25 }] }, // 雪原道場：凍結封啟動口+偷珠
-  { name: "熔岩烏龜・熔殼", names: { zh: "熔岩烏龜・熔殼", ja: "溶岩ガメ・溶殻", en: "Lava Turtle Meltedshell" }, sprite: "turtle", char: "trex", tint: "#e64a19", theme: "cyber", layout: "biglcd", hp: 65000, weak: "attacker", counter: "combo", every: 10, reward: 13000,
-    actions: [{ kind: "shield", dur: 6 }, { kind: "steal", n: 30, doubleIfShield: true }] }, // 熔岩洞窟：熔殼護盾+偷珠（護盾期間偷珠加倍）
-  { name: "星塵狐狸・星尾", names: { zh: "星塵狐狸・星尾", ja: "星屑キツネ・星尾", en: "Stardust Fox Startail" }, sprite: "fox", char: "cat", tint: "#ff8f00", theme: "cosmic", layout: "storm", hp: 85000, weak: "rotate", weakEvery: 20, fakeWeak: true, counter: "combo", every: 9.3, reward: 16000,
-    actions: [{ kind: "fake" }, { kind: "drain", n: 40 }, { kind: "steal", n: 20 }] }, // 星空神社：幻影假弱點+吸能量+偷珠
-  { name: "機械蜘蛛・鋼絲", names: { zh: "機械蜘蛛・鋼絲", ja: "機械グモ・鋼糸", en: "Mech Spider Steelwire" }, sprite: "spider", char: "robot", tint: "#546e7a", theme: "cyber", layout: "fortress", hp: 110000, weak: "tulip", counter: "combo", every: 8.7, reward: 20000,
-    actions: [{ kind: "seal", types: ["pocket", "tulip", "heso"], dur: 8 }, { kind: "enrage" }] }, // 機械巢穴：蛛網三重封洞+狂暴
-  { name: "翡翠鳳凰・翠焰", names: { zh: "翡翠鳳凰・翠焰", ja: "翡翠鳳凰・翠炎", en: "Jade Phoenix Jadeflame" }, sprite: "phoenix", char: "dragon", tint: "#00c853", theme: "cosmic", layout: "hane", hp: 150000, weak: "rotate", weakEvery: 15, fakeWeak: true, rebirth: 1, counter: "combo", every: 8, reward: 30000,
+  { id: "dragon1", name: "熔岩火龍・燼翼", char: "dragon", tint: "#ff5722", theme: "cyber", layout: "storm", motif: "flames", amb: "embers",
+    pal: ["#260a04", "#4d1608", "#180603", "#ff7043", "#ffc107", "#ffe0b2", "#ff5252"], bgm: ["electro", 1.12, 5, "sawtooth", 13, "four"],
+    hp: 22000, weak: "tulip", counter: "steal", counterN: 25, every: 12.7, reward: 6000 },
+  { id: "fox", name: "星塵狐狸・星尾", names: { zh: "星塵狐狸・星尾", ja: "星屑キツネ・星尾", en: "Stardust Fox Startail" }, sprite: "fox", char: "cat", tint: "#ff8f00", theme: "cosmic", layout: "storm", motif: "tails", amb: "stars",
+    pal: ["#0d1030", "#1d2158", "#080a20", "#7986cb", "#ff8f00", "#e8eaf6", "#ffd54f"], bgm: ["space", 1.15, 7, "triangle", 13, "soft"],
+    hp: 29000, weak: "rotate", weakEvery: 20, counter: "combo", every: 12, reward: 7500,
+    actions: [{ kind: "drain", n: 40 }, { kind: "steal", n: 20 }] }, // 星空神社：幻影吸能量+偷珠
+  { id: "trex2", name: "隕星暴龍・星骸", char: "trex", tint: "#7e57c2", theme: "cosmic", layout: "biglcd", motif: "craters", amb: "meteors",
+    pal: ["#140b2e", "#2a1858", "#0b0620", "#9575cd", "#4dd0e1", "#ede7f6", "#ffb74d"], bgm: ["electro", 1.05, -3, "sawtooth", 6, "four"],
+    hp: 38000, weak: "heso", counter: "combo", every: 11.3, reward: 9000,
+    actions: [{ kind: "enrage" }, { kind: "steal", n: 25 }] }, // 隕星：狂暴+偷珠
+  { id: "qilin", name: "雷電麒麟・霆角", names: { zh: "雷電麒麟・霆角", ja: "雷電麒麟・霆角", en: "Lightning Qilin Thunderhorn" }, sprite: "qilin", char: "dragon", tint: "#fdd835", theme: "cyber", layout: "storm", motif: "lightning", amb: "sparks",
+    pal: ["#0a1026", "#182450", "#060a18", "#fdd835", "#42a5f5", "#fffde7", "#ffee58"], bgm: ["electro", 1.2, 7, "square", 14, "four"],
+    hp: 50000, weak: "tulip", counter: "combo", every: 10.7, reward: 11000,
+    actions: [{ kind: "sealRandom", dur: 6 }, { kind: "enrage" }] }, // 雷雲高原：連鎖閃電封隨機洞+狂暴
+  { id: "turtle", name: "熔岩烏龜・熔殼", names: { zh: "熔岩烏龜・熔殼", ja: "溶岩ガメ・溶殻", en: "Lava Turtle Meltedshell" }, sprite: "turtle", char: "trex", tint: "#e64a19", theme: "cyber", layout: "biglcd", motif: "hex", amb: "embers",
+    pal: ["#1a0505", "#3d0d06", "#100303", "#ff5722", "#ff9800", "#ffccbc", "#ffd54f"], bgm: ["enka", 0.8, -7, "sawtooth", 8, "four"],
+    hp: 65000, weak: "attacker", weakEvery: 20, fakeWeak: true, counter: "combo", every: 10, reward: 13000,
+    actions: [{ kind: "shield", dur: 6 }, { kind: "steal", n: 30, doubleIfShield: true }] }, // 熔岩洞窟：熔殼護盾+偷珠（護盾期間偷珠加倍）+假弱點
+  { id: "spider", name: "機械蜘蛛・鋼絲", names: { zh: "機械蜘蛛・鋼絲", ja: "機械グモ・鋼糸", en: "Mech Spider Steelwire" }, sprite: "spider", char: "robot", tint: "#546e7a", theme: "cyber", layout: "fortress", motif: "web", amb: "sparks",
+    pal: ["#0c1014", "#1d262e", "#070a0d", "#90a4ae", "#ff1744", "#eceff1", "#ffd740"], bgm: ["jazz", 1.15, -2, "square", 4, "swing"],
+    hp: 85000, weak: "tulip", weakEvery: 20, fakeWeak: true, counter: "combo", every: 9.3, reward: 16000,
+    actions: [{ kind: "seal", types: ["pocket", "tulip", "heso"], dur: 8 }, { kind: "enrage" }] }, // 機械巢穴：蛛網三重封洞+狂暴+假弱點
+  { id: "dragon2", name: "終焉火龍・燼皇", char: "dragon", tint: "#212121", theme: "cosmic", layout: "hane", motif: "flames2", amb: "embers",
+    pal: ["#0d0503", "#2b0f06", "#070302", "#ff9100", "#d50000", "#ffe0b2", "#ffd700"], bgm: ["electro", 1.18, -4, "sawtooth", 2, "four"],
+    hp: 110000, weak: "rotate", weakEvery: 15, fakeWeak: true, counter: "combo", every: 8.7, reward: 20000,
+    actionSets: [ // 終焉：全招式輪替+假弱點
+      [{ kind: "steal", n: 35 }],
+      [{ kind: "seal", types: ["pocket", "tulip"], dur: 8 }],
+      [{ kind: "drain", n: 50 }],
+      [{ kind: "shield", dur: 6 }],
+      [{ kind: "fake" }, { kind: "steal", n: 20 }],
+    ] },
+  { id: "phoenix", name: "翡翠鳳凰・翠焰", names: { zh: "翡翠鳳凰・翠焰", ja: "翡翠鳳凰・翠炎", en: "Jade Phoenix Jadeflame" }, sprite: "phoenix", char: "dragon", tint: "#00c853", theme: "cosmic", layout: "hane", motif: "fan", amb: "feathers",
+    pal: ["#03251a", "#0a4d33", "#02170f", "#00e676", "#ffd700", "#e0f2e9", "#69f0ae"], bgm: ["space", 1.05, 9, "sine", 5, "soft"],
+    hp: 150000, weak: "rotate", weakEvery: 15, fakeWeak: true, rebirth: 1, counter: "combo", every: 8, reward: 30000,
     actionSets: [ // 翡翠天宮：全招式輪替 + 涅槃復活一次（30% HP）
       [{ kind: "steal", n: 35 }],
       [{ kind: "seal", types: ["pocket", "tulip"], dur: 8 }],
@@ -258,6 +311,10 @@ const CAMPAIGN = [
       [{ kind: "fake" }, { kind: "steal", n: 20 }],
     ] },
 ];
+/* v1 舊順序（重排前）魔王 id，舊存檔進度映射用 */
+const OLD_CAMPAIGN_ORDER = ["bubble1","cat1","robot1","trex1","dragon1","cat2","robot2","bubble2","trex2","dragon2",
+  "owl","whale","mushroom","qilin","octopus","snowman","turtle","fox","spider","phoenix"];
+const BALL_MULTS = [1, 5, 10, 30]; // 倍率：射一發扣相對倍數珠，派彩/傷害/得分同倍
 const HOLD_COLORS = { white: "#f5f7fa", blue: "#29b6f6", green: "#66bb6a", red: "#ef5350", gold: "#ffd700" };
 
 export default {
@@ -272,6 +329,7 @@ export default {
         <span class="pk-stat">${t("best")} <b id="pk-best">0</b></span>
         <span class="pk-stat" id="pk-fever-state">${t("modeNormal")}</span>
         <span class="pk-stat pk-pity" id="pk-pity"></span>
+        <span class="pk-mult" title="${t("ballMult")}"><em>${t("ballMult")}</em>${[1,5,10,30].map((m) => `<button data-mult="${m}">×${m}</button>`).join("")}</span>
         <span class="pk-mode-toggle">
           <button id="pk-mode-infinite">${t("modeInfinite")}</button>
           <button id="pk-mode-campaign">${t("modeCampaign")}</button>
@@ -494,10 +552,27 @@ export default {
       if (!["3d", "2d", "classic"].includes(m.bgStyle)) m.bgStyle = "classic";
       if (m.playMode !== "campaign") m.playMode = "infinite";
       if (!m.campaign || typeof m.campaign !== "object") m.campaign = {};
-      m.campaign.unlocked = Math.max(1, Math.min(CAMPAIGN.length, m.campaign.unlocked | 0 || 1));
       if (!Array.isArray(m.campaign.cleared)) m.campaign.cleared = [];
       m.campaign.cleared = m.campaign.cleared.filter((n) => n >= 1 && n <= CAMPAIGN.length);
+      if (m.campaign.ver !== 2) { // 魔王重排 v2：舊進度依魔王身分映射到新關卡，不遺失
+        const newStageOf = (oldStage) => {
+          const id = OLD_CAMPAIGN_ORDER[oldStage - 1];
+          const i = CAMPAIGN.findIndex((d) => d.id === id);
+          return i >= 0 ? i + 1 : oldStage;
+        };
+        const hadProgress = (m.campaign.unlocked | 0) > 1 || m.campaign.cleared.length > 0;
+        if (hadProgress) {
+          m.campaign.cleared = [...new Set(m.campaign.cleared.map(newStageOf))].sort((a, b) => a - b);
+          const maxCleared = m.campaign.cleared.length ? Math.max(...m.campaign.cleared) : 0;
+          m.campaign.unlocked = Math.max(m.campaign.unlocked | 0 || 1,
+            Math.min(CAMPAIGN.length, maxCleared + 1)); // 已通關的下一關必解鎖，且不低於舊解鎖數
+          m.campaign.stage = newStageOf(Math.max(1, Math.min(CAMPAIGN.length, m.campaign.stage | 0 || 1)));
+        }
+        m.campaign.ver = 2;
+      }
+      m.campaign.unlocked = Math.max(1, Math.min(CAMPAIGN.length, m.campaign.unlocked | 0 || 1));
       m.campaign.stage = Math.max(1, Math.min(CAMPAIGN.length, m.campaign.stage | 0 || 1));
+      if (!BALL_MULTS.includes(m.ballMult)) m.ballMult = 1;
       if (!m.runUpgrades || typeof m.runUpgrades !== "object") m.runUpgrades = {};
       for (const k of Object.keys(m.runUpgrades)) if (!UPGRADES.includes(k)) delete m.runUpgrades[k];
       m.runShots = Math.max(0, m.runShots | 0);
@@ -509,7 +584,8 @@ export default {
         : Math.max(0, Math.min(REFILL_MAX, m.refillsLeft | 0));
       if (!m.runStats || typeof m.runStats !== "object") m.runStats = {};
       m.runStats = { score: Math.max(0, m.runStats.score | 0),
-        jackpots: Math.max(0, m.runStats.jackpots | 0), shots: Math.max(0, m.runStats.shots | 0) };
+        jackpots: Math.max(0, m.runStats.jackpots | 0), shots: Math.max(0, m.runStats.shots | 0),
+        wshots: Math.max(0, m.runStats.wshots | 0) }; // wshots=倍率加權發射數（防刷分上限同步乘倍率）
       ensureDaily(m);
       return m;
     }
@@ -574,7 +650,7 @@ export default {
         balls: me.balls, best: me.best, feverMax: me.feverMax,
         refillsLeft: me.refillsLeft, runStats: me.runStats,
         pity: me.pity, energy: me.energy, lastSignin: me.lastSignin,
-        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, playMode: me.playMode, campaign: me.campaign, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, pendingUpgrades, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
+        signinDay: me.signinDay, character: me.character, charStyle: me.charStyle, bgStyle: me.bgStyle, ballMult: me.ballMult, playMode: me.playMode, campaign: me.campaign, layout: me.layout, difficulty: me.difficulty, shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades, runShots: me.runShots, pendingUpgrades, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx })); } catch (e) { /* ignore */ }
     }
     function guestLoad() {
       try { return JSON.parse(localStorage.getItem(GUEST_KEY)) || {}; } catch (e) { return {}; }
@@ -585,7 +661,7 @@ export default {
       if (me.guest) { guestSave(); return; }
       db.users[me.name] = { ...db.users[me.name], balls: me.balls, best: me.best,
         feverMax: me.feverMax, theme: me.theme, customBg: me.customBg || null,
-        dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d", bgStyle: me.bgStyle || "classic", playMode: me.playMode, campaign: me.campaign,
+        dark: me.dark, blur: me.blur, character: me.character || "trex", charStyle: me.charStyle || "3d", bgStyle: me.bgStyle || "classic", ballMult: me.ballMult || 1, playMode: me.playMode, campaign: me.campaign,
         difficulty: me.difficulty || "normal", refillsLeft: me.refillsLeft, daily: me.daily, runStats: me.runStats, pity: me.pity | 0, energy: me.energy | 0,
         lastSignin: me.lastSignin || "", signinDay: me.signinDay | 0, layout: me.layout || "classic", shape: me.shape, topper: me.topper, fxFreq: me.fxFreq, fullFx: me.fullFx, yakumono: me.yakumono, holdColorOn: me.holdColorOn, runUpgrades: me.runUpgrades || {}, runShots: me.runShots | 0, pendingUpgrades: pendingUpgrades | 0, lcdFx: me.lcdFx, bgmTrack: me.bgmTrack, bgmVol: me.bgmVol, muteBgm: me.muteBgm, muteSfx: me.muteSfx };
       DB.save(db);
@@ -610,7 +686,7 @@ export default {
       $("pk-bgm-vol").value = me ? me.bgmVol : 60;
       $("pk-mute-bgm").checked = !!(me && me.muteBgm);
       $("pk-mute").checked = !!(me && me.muteSfx);
-      renderUpgrades(); updateRefillBtn(); renderDaily();
+      renderUpgrades(); updateRefillBtn(); renderDaily(); if (typeof renderMult === "function") renderMult();
       $("pk-yakumono").checked = !me || me.yakumono !== false;
       $("pk-holdcolor").checked = !me || me.holdColorOn !== false;
       if (typeof updateLayoutDesc === "function") updateLayoutDesc();
@@ -631,7 +707,7 @@ export default {
       const u = db.users[name];
       me = normalizeMe({ name, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, playMode: u.playMode, campaign: u.campaign, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, ballMult: u.ballMult, playMode: u.playMode, campaign: u.campaign, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       try { localStorage.setItem(SESSION_KEY, name); } catch (e) { /* ignore */ }
       pendingUpgrades = Math.max(0, u.pendingUpgrades | 0); upgradeOpen = false; $("pk-upgrade").hidden = true;
@@ -644,7 +720,7 @@ export default {
       try { const v = localStorage.getItem(GUEST_DIFF_KEY); if (DIFFICULTIES[v]) diff = v; } catch (e) { /* ignore */ }
       if (DIFFICULTIES[saved.difficulty]) diff = saved.difficulty;
       me = normalizeMe({ name: t("guest"), guest: true, balls: saved.balls ?? START_BALLS, best: saved.best | 0, feverMax: saved.feverMax | 0,
-        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle, bgStyle: saved.bgStyle, playMode: saved.playMode, campaign: saved.campaign,
+        theme: "cyber", customBg: null, dark: 55, blur: 2, difficulty: diff, character: saved.character, charStyle: saved.charStyle, bgStyle: saved.bgStyle, ballMult: saved.ballMult, playMode: saved.playMode, campaign: saved.campaign,
         pity: saved.pity, energy: saved.energy, lastSignin: saved.lastSignin,
         signinDay: saved.signinDay, layout: saved.layout, shape: saved.shape, topper: saved.topper, fxFreq: saved.fxFreq, fullFx: saved.fullFx, yakumono: saved.yakumono, holdColorOn: saved.holdColorOn, runUpgrades: saved.runUpgrades, runShots: saved.runShots, refillsLeft: saved.refillsLeft, runStats: saved.runStats, lcdFx: saved.lcdFx, bgmTrack: saved.bgmTrack, bgmVol: saved.bgmVol, muteBgm: saved.muteBgm, muteSfx: saved.muteSfx });
       pendingUpgrades = Math.max(0, saved.pendingUpgrades | 0); upgradeOpen = false; $("pk-upgrade").hidden = true;
@@ -678,7 +754,7 @@ export default {
       if (!me) return;
       me.balls = START_BALLS; me.refillsLeft = REFILL_MAX;
       me.runUpgrades = {}; me.runShots = 0; pendingUpgrades = 0;
-      me.runStats = { score: 0, jackpots: 0, shots: 0 };
+      me.runStats = { score: 0, jackpots: 0, shots: 0, wshots: 0 };
       sessionScore = 0; gameOverShown = false;
       mode = "normal"; chain = 0; spin = null; holds.length = 0; balls = [];
       $("pk-gameover").hidden = true;
@@ -691,7 +767,7 @@ export default {
       const u = db.users[lastUser];
       me = normalizeMe({ name: lastUser, balls: u.balls, best: u.best, feverMax: u.feverMax,
         theme: u.theme || "cyber", customBg: u.customBg, dark: u.dark ?? 55, blur: u.blur ?? 2,
-        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, playMode: u.playMode, campaign: u.campaign, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
+        character: u.character || "trex", charStyle: u.charStyle, bgStyle: u.bgStyle, ballMult: u.ballMult, playMode: u.playMode, campaign: u.campaign, difficulty: DIFFICULTIES[u.difficulty] ? u.difficulty : "normal",
         pity: u.pity, energy: u.energy, lastSignin: u.lastSignin, signinDay: u.signinDay, layout: u.layout, shape: u.shape, topper: u.topper, fxFreq: u.fxFreq, fullFx: u.fullFx, yakumono: u.yakumono, holdColorOn: u.holdColorOn, runUpgrades: u.runUpgrades, runShots: u.runShots, refillsLeft: u.refillsLeft, daily: u.daily, runStats: u.runStats, lcdFx: u.lcdFx, bgmTrack: u.bgmTrack, bgmVol: u.bgmVol, muteBgm: u.muteBgm, muteSfx: u.muteSfx });
       applyMe();
     } else {
@@ -884,9 +960,20 @@ export default {
         src.start(at);
       } catch (e) { /* ignore */ }
     }
+    function bossBgmDef() { // 魔王專屬 BGM：曲目/bpm/移調/波形/旋律位移/鼓型依魔王屬性（尊重玩家靜音與關閉）
+      if (!boss || !boss.def.bgm) return null;
+      if (boss._bgmDef) return boss._bgmDef;
+      const [track, bpmMul, transpose, wave, melShift, drum] = boss.def.bgm;
+      const base = BGM_DEFS[track] || BGM_DEFS.electro;
+      const mel = base.mel.map((_, i) => base.mel[(i + (melShift || 0)) % base.mel.length]);
+      boss._bgmDef = { ...base, bpm: Math.round(base.bpm * (bpmMul || 1)), transpose: transpose || 0,
+        wave: wave || base.wave, mel, drum: drum || base.drum, track };
+      return boss._bgmDef;
+    }
     function musicTick() {
       if (!me || me.muteBgm || me.bgmTrack === "off" || !BGM_DEFS[me.bgmTrack]) return;
-      const def = BGM_DEFS[me.bgmTrack];
+      const def = bossBgmDef() || BGM_DEFS[me.bgmTrack]; // 闖關自動套魔王曲，離開恢復玩家選曲
+      const effTrack = def.track || me.bgmTrack;
       const fever = mode === "fever" || mode === "rush";
       const bpm = def.bpm * (fever ? 1.35 : 1);
       const stepDur = 60 / bpm / 2; // 八分音符
@@ -895,18 +982,18 @@ export default {
       while (musicNextT < actx.currentTime + 0.18) {
         const at = Math.max(musicNextT, actx.currentTime + 0.01);
         const bar = Math.floor(musicStep / 16) % 4, st = musicStep % 16;
-        const root = def.roots[bar] + (fever ? 2 : 0);
+        const root = def.roots[bar] + (def.transpose || 0) + (fever ? 2 : 0);
         const semi = (n) => def.base * Math.pow(2, n / 12);
         const swing = def.drum === "swing" && st % 2 === 1 ? stepDur * 0.32 : 0;
         const deg = def.mel[st];
         if (deg) toneAt(semi(root + def.scale[deg - 1] + 12), at + swing, stepDur * 1.7,
-          def.wave, 0.055 * vol * 2, me.bgmTrack === "enka" ? 6 : 0);
+          def.wave, 0.055 * vol * 2, effTrack === "enka" ? 6 : 0);
         if (st % 2 === 0 && def.bass[st / 2]) // 低音（jazz 走路低音逐拍變化）
           toneAt(semi(root + (def.drum === "swing" ? [0, 4, 7, 11][(st / 2) % 4] : 0)),
             at, stepDur * 1.8, "triangle", 0.085 * vol * 2);
         if (st === 0) for (const iv of [0, 4, 7]) // 小節和弦墊
-          toneAt(semi(root + iv + 12), at, stepDur * (me.bgmTrack === "space" ? 15 : 7),
-            "sine", (me.bgmTrack === "space" ? 0.045 : 0.02) * vol * 2);
+          toneAt(semi(root + iv + 12), at, stepDur * (effTrack === "space" ? 15 : 7),
+            "sine", (effTrack === "space" ? 0.045 : 0.02) * vol * 2);
         if (def.drum !== "none" || fever) { // 鼓
           if (st % 4 === 0 || (fever && st % 2 === 0)) toneAt(120, at, 0.12, "sine", 0.11 * vol * 2, -70);
           if (st % 8 === 4) noiseAt(at, 0.09, 0.05 * vol * 2, 1800);
@@ -953,7 +1040,7 @@ export default {
        物理/2D 繪圖/3D 釘子風車共用同一份座標，切換時同步重建。 */
     let warpGate = null;
     let wingMode = false; // 真羽根：中央羽根開合 + V 入賞 // ワープ入口（液晶旁）→ 舞台（液晶下方）→ 啟動口，實機近道
-    function buildLayout(name) {
+    function buildLayout(name, motif = "") {
       pins.length = 0; windmills.length = 0; tulips.length = 0; generalPockets.length = 0;
       warpGate = null; wingMode = false;
       const seen = new Set();
@@ -1061,6 +1148,55 @@ export default {
         generalPockets.push({ x: 418, y: 612, w: 40, pay: 2 }, { x: 330, y: 628, w: 44, pay: 2 },
                             { x: 240, y: 628, w: 44, pay: 3 }, { x: 162, y: 612, w: 40, pay: 2 });
       }
+      /* 魔王專屬釘陣紋樣（motif）：基礎佈局之上疊加與魔王屬性相關的釘陣，
+         add() 已避開液晶/左通道/舞台，每隻魔王盤面配置皆不同。 */
+      if (motif) {
+        const ring = (cx, cy, r, n) => { for (let i = 0; i < n; i++) { const a = i / n * Math.PI * 2;
+          add(cx + Math.cos(a) * r, cy + Math.sin(a) * r); } };
+        const zig = (x0, y0, dx, dy, n, amp) => { for (let i = 0; i <= n; i++)
+          add(x0 + dx * i + (i % 2 ? amp : -amp), y0 + dy * i); };
+        if (motif === "rings") { ring(104, 300, 30, 8); ring(376, 300, 30, 8); ring(104, 470, 24, 7); ring(376, 470, 24, 7); }
+        else if (motif === "abyss") { ring(100, 290, 44, 10); ring(380, 290, 44, 10); ring(240, 540, 52, 9); }
+        else if (motif === "craters") { ring(92, 240, 26, 7); ring(388, 240, 26, 7); ring(120, 500, 34, 8); ring(360, 500, 34, 8); }
+        else if (motif === "spores") { for (const [cx, cy] of [[96,280],[384,280],[140,470],[340,470],[240,540]])
+          { add(cx, cy); ring(cx, cy, 20, 6); } }
+        else if (motif === "coins" || motif === "coins2") {
+          for (let r = 0; r < 3; r++) for (let i = 0; i < 5; i++) {
+            const a = Math.PI * (0.15 + i * 0.175);
+            add(110 + Math.cos(a) * (46 + r * 22), 470 - Math.sin(a) * (46 + r * 22));
+            add(370 - Math.cos(a) * (46 + r * 22), 470 - Math.sin(a) * (46 + r * 22)); } }
+        else if (motif === "diamond") { for (let y = 400; y <= 580; y += 30)
+          for (let x = 84; x <= 396; x += 30) if (((x + y) / 30) % 2 === 0) add(x, y); }
+        else if (motif === "rivets") { for (let y = 360; y <= 560; y += 28) { add(62, y); add(418, y); }
+          row(430, 96, 384, 36); row(520, 96, 384, 36); }
+        else if (motif === "grid") { for (let y = 380; y <= 560; y += 30) row(y, 76, 404, 30);
+          for (let x = 76; x <= 404; x += 30) for (let y = 380; y <= 560; y += 60) add(x, y + 15); }
+        else if (motif === "feathers") { for (let r = 0; r < 4; r++) {
+          path(70, 400 + r * 44, 190, 440 + r * 44, 5); path(410, 400 + r * 44, 290, 440 + r * 44, 5); } }
+        else if (motif === "waves") { for (let y = 410; y <= 570; y += 40) row(y, 80, 400, 32, 12); }
+        else if (motif === "teeth") { zig(90, 420, 30, 0, 10, 0); for (let i = 0; i <= 10; i++) add(90 + i * 30, 420 + (i % 2 ? 26 : 0));
+          for (let i = 0; i <= 10; i++) add(90 + i * 30, 520 + (i % 2 ? 0 : 26)); }
+        else if (motif === "tentacles") { for (let y = 380; y <= 580; y += 24) {
+          add(96 + Math.sin(y / 42) * 26, y); add(384 - Math.sin(y / 42) * 26, y);
+          add(160 + Math.cos(y / 50) * 20, y + 12); add(320 - Math.cos(y / 50) * 20, y + 12); } }
+        else if (motif === "flames" || motif === "flames2") {
+          const big = motif === "flames2" ? 1.35 : 1;
+          for (let i = 0; i < 16; i++) { const a = i * 0.62, r = (20 + i * 6.5) * big;
+            add(96 + Math.cos(a) * r * 0.6, 440 + Math.sin(a) * r);
+            add(384 - Math.cos(a) * r * 0.6, 440 + Math.sin(a) * r); } }
+        else if (motif === "tails") { for (let k = -3; k <= 3; k++)
+          for (let i = 1; i <= 5; i++) add(240 + k * i * 17, 590 - i * 34 - Math.abs(k) * i * 4); }
+        else if (motif === "lightning") { zig(104, 380, 4, 26, 8, 22); zig(376, 380, -4, 26, 8, 22); zig(240, 470, 0, 22, 5, 18); }
+        else if (motif === "hex") { for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++)
+          add(96 + c * 48 + (r % 2) * 24, 420 + r * 36); }
+        else if (motif === "web") { for (const [cx, cy] of [[56, 120], [424, 120]]) {
+          for (let k = 0; k < 5; k++) { const a = (cx < 240 ? 0.25 : Math.PI - 0.25) + (cx < 240 ? 1 : -1) * k * 0.32;
+            for (let r = 44; r <= 150; r += 35) add(cx + Math.cos(a) * r, cy + Math.sin(a) * r * 1.25); } }
+          ring(110, 480, 40, 9); ring(370, 480, 40, 9); }
+        else if (motif === "fan") { for (const r of [70, 110, 150]) for (let i = 0; i <= 8; i++) {
+          const a = Math.PI * (0.12 + i * 0.095);
+          add(240 + Math.cos(a) * r * 1.25, 600 - Math.sin(a) * r); } }
+      }
       // 命釘（啟動口正上方一對，開口決定回轉率）+ ジャンプ釘（兩側跳入）
       pins.push({ x: HESO.x - 19, y: 424 }, { x: HESO.x + 19, y: 424 },
                 { x: HESO.x - 52, y: 436 }, { x: HESO.x + 52, y: 436 });
@@ -1082,12 +1218,13 @@ export default {
         if (wm) { const [x, y] = to3D(wm.x, wm.y); grp.position.set(x, y, 0.16); }
       });
     }
-    function setLayout(name) {
+    let currentMotif = "";
+    function setLayout(name, motif = "") {
       if (!LAYOUTS[name]) name = "classic";
-      if (name === currentLayout) return;
-      currentLayout = name;
+      if (name === currentLayout && motif === currentMotif) return;
+      currentLayout = name; currentMotif = motif;
       LCD = name === "biglcd" ? { x: 84, y: 122, w: 312, h: 282 } : { x: 124, y: 138, w: 232, h: 212 };
-      buildLayout(name);
+      buildLayout(name, motif);
       rebuildThreeLayout();
     }
 
@@ -1261,6 +1398,47 @@ export default {
           t: -i * 0.09, dur: fxKind === "beam" ? 0.22 : 0.42, dmg: i === 0 ? dmg : 0, weak });
       if (bossFx.length > 40) bossFx.splice(0, bossFx.length - 40);
     }
+    function themeOf() { // 闖關中套魔王專屬色盤（2D/3D/經典背景皆然），離開自動恢復玩家主題
+      const base = THEMES[me ? me.theme : "cyber"];
+      if (!boss || !boss.def.pal) return base;
+      const p = boss.def.pal;
+      return { ...base, bg: [p[0], p[1], p[2]], neon: p[3], neon2: p[4], pin: p[5], accent: p[6] };
+    }
+    function drawBossAmbience(now) { // 魔王氛圍粒子（雪/餘燼/泡泡/星塵/落葉/金幣…），三種背景風格都畫
+      if (!boss) return;
+      const kind = boss.def.amb, th = themeOf();
+      g.save(); shapePath(g); g.clip();
+      const fall = ["snow", "leaves", "coins", "feathers", "meteors", "spores"].includes(kind);
+      for (let i = 0; i < 42; i++) {
+        const seed = i * 137.5, sp = 0.014 + (i % 5) * 0.006;
+        const x = 24 + ((seed + Math.sin(now / 900 + i) * 18) % (W - 48) + W - 48) % (W - 48);
+        const rawY = fall ? (i * 89.3 + now * sp) : (i * 89.3 - now * sp * 1.4);
+        const y = 80 + ((rawY % (H - 130)) + H - 130) % (H - 130);
+        const r = kind === "steam" ? 7 + (i % 4) * 3 : 2 + (i % 4);
+        g.globalAlpha = 0.16 + 0.3 * Math.abs(Math.sin(now / 700 + i * 1.9));
+        g.fillStyle = i % 3 ? th.accent : th.neon;
+        g.strokeStyle = g.fillStyle;
+        if (kind === "snow") { g.lineWidth = 1.4; g.beginPath();
+          for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3 + now / 1600;
+            g.moveTo(x - Math.cos(a) * r * 1.7, y - Math.sin(a) * r * 1.7);
+            g.lineTo(x + Math.cos(a) * r * 1.7, y + Math.sin(a) * r * 1.7); } g.stroke(); }
+        else if (kind === "coins") { g.beginPath(); g.arc(x, y, r + 2.5, 0, Math.PI * 2); g.fill();
+          g.globalAlpha *= 0.7; g.fillStyle = "#8a5a00"; g.beginPath(); g.arc(x, y, r * 0.55, 0, Math.PI * 2); g.fill(); }
+        else if (kind === "leaves" || kind === "feathers") { g.save(); g.translate(x, y);
+          g.rotate(Math.sin(now / 800 + i) * 0.9); g.beginPath();
+          g.ellipse(0, 0, r * 2.1, r * 0.85, 0, 0, Math.PI * 2); g.fill(); g.restore(); }
+        else if (kind === "stars" || kind === "meteors") { g.beginPath();
+          g.moveTo(x, y - r * 2.2); g.lineTo(x + r * 0.7, y); g.lineTo(x, y + r * 2.2); g.lineTo(x - r * 0.7, y);
+          g.closePath(); g.fill();
+          if (kind === "meteors") { g.lineWidth = 1.6; g.beginPath();
+            g.moveTo(x, y); g.lineTo(x + 16, y - 22); g.stroke(); } }
+        else if (kind === "bubbles" || kind === "steam") { g.lineWidth = 1.5; g.beginPath();
+          g.arc(x, y, r + 2, 0, Math.PI * 2); g.stroke();
+          g.globalAlpha *= 0.8; g.beginPath(); g.arc(x - r * 0.35, y - r * 0.35, r * 0.3, 0, Math.PI * 2); g.fill(); }
+        else { g.beginPath(); g.arc(x, y, r, 0, Math.PI * 2); g.fill(); } // embers/sparks/spores
+      }
+      g.globalAlpha = 1; g.restore();
+    }
     function bossDamage(amount, kind) {
       if (!boss || amount <= 0) return;
       const now = performance.now();
@@ -1368,10 +1546,10 @@ export default {
       boss = { stage, def, hp: def.hp, maxHp: def.hp, sealed: {}, shieldUntil: 0,
                nextCounter: def.every, enraged: false, weakIdx: 0, weakT: 0,
                fakeWeak: null, rebirthsLeft: def.rebirth || 0, counterIdx: 0 };
-      if (stage >= 11) ensureBossSprites(); // 進 11+ 關才懶載入 bosses.js（約 976KB）
-      if (BOSS_GLB[def.sprite]) ensureBossGlb(def.sprite); // 11-20 關 GLB（Three 未就緒時 renderThree 補觸發）
+      if (def.sprite) ensureBossSprites(); // sprite 魔王才懶載入 bosses.js（約 976KB）
+      if (BOSS_GLB[def.sprite]) ensureBossGlb(def.sprite); // sprite 魔王 GLB（Three 未就緒時 renderThree 補觸發）
       if (def.fakeWeak) setFakeWeak(); // 18/20 關開局即有假弱點（淡色）
-      setLayout(def.layout); applyMe(); saveMe(); syncBossUI();
+      setLayout(def.layout, def.motif); applyMe(); saveMe(); syncBossUI(); // 專屬佈局+釘陣紋樣
       flash(`⚔️ ${t("stageN", stage)} ${bossName(def)}` + (fromModeSwitch ? " · " + t("skillsReset") : ""));
     }
     function exitCampaign() {
@@ -1413,6 +1591,17 @@ export default {
       renderStages(); $("pk-stage-modal").hidden = false;
       checkSignin();
     }
+    function renderMult() { // 倍率選擇器即時狀態
+      root.querySelectorAll(".pk-mult button").forEach((btn) =>
+        btn.classList.toggle("active", !!me && +btn.dataset.mult === me.ballMult));
+    }
+    root.querySelectorAll(".pk-mult button").forEach((btn) =>
+      btn.addEventListener("click", () => {
+        if (!me || !BALL_MULTS.includes(+btn.dataset.mult)) return;
+        me.ballMult = +btn.dataset.mult;
+        renderMult(); saveMe(); flash(t("multChanged", me.ballMult));
+        acDigestInput("m" + me.ballMult); startMusic();
+      }));
     $("pk-pick-infinite").addEventListener("click", pickInfinite);
     $("pk-pick-campaign").addEventListener("click", pickCampaign);
     $("pk-mode-infinite").addEventListener("click", () => { if (boss || (me && me.playMode === "campaign")) exitCampaign(); });
@@ -1442,7 +1631,7 @@ export default {
         const data = await r.json();
         if (acRun && acRun.timer) clearInterval(acRun.timer);
         acRun = { token: data.token, chain: data.seed, seq: 0, digestN: 0,
-          baseShots: me.runStats.shots, baseScore: me.runStats.score,
+          baseShots: me.runStats.shots, baseWshots: me.runStats.wshots | 0, baseScore: me.runStats.score,
           baseJackpots: me.runStats.jackpots, timer: null };
         acRun.timer = setInterval(() => acCheckpoint(false), 15000);
       } catch (e) { /* 離線：本機榜後備 */ }
@@ -1458,6 +1647,7 @@ export default {
         const r = await fetch(finish ? "/api/pk/run/finish" : "/api/pk/run/checkpoint", {
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ token: acRun.token, seq, shots, score,
+            wshots: (me.runStats.wshots | 0) - (acRun.baseWshots | 0), // 倍率加權發射數，伺服器上限同步乘倍率
             balls: me.balls, jackpots: me.runStats.jackpots - acRun.baseJackpots,
             fever: me.feverMax | 0, digest, chain }) });
         if (r.ok) { acRun.seq = seq; acRun.chain = chain; }
@@ -1710,19 +1900,28 @@ export default {
         if (lastFire - (fire._warn || 0) > 3000) { flash(t("noBalls")); fire._warn = lastFire; }
         return;
       }
-      if (Math.random() >= 0.04 * upLv("free")) me.balls--; // 免費發射升級
+      // 倍率：射一發扣相對倍數珠；餘額不足自動降到可負擔的最高倍率
+      let mult = BALL_MULTS.includes(me.ballMult) ? me.ballMult : 1;
+      if (me.balls < mult) {
+        mult = [...BALL_MULTS].reverse().find((m) => me.balls >= m) || 1;
+        me.ballMult = mult; renderMult();
+        flash(t("multDown", mult));
+      }
+      if (Math.random() >= 0.04 * upLv("free")) me.balls -= mult; // 免費發射升級（整發免費）
       me.runShots = (me.runShots | 0) + 1;
-      me.runStats.shots++; dailyAdd("shots");
+      me.runStats.shots++; me.runStats.wshots = (me.runStats.wshots | 0) + mult;
+      dailyAdd("shots");
       saveMe(); applyMe();
       const effPower = mode === "fever" ? Math.max(power, 0.95) : power; // Fever 自動全力，不用轉滾輪
       balls.push({
         x: RAIL.x, y: RAIL.startY, vx: 0, vy: 0, power: effPower,
         rail: true, railS: 0, railV: 760 + effPower * 1050,
         exitX: 342 - effPower * 235, // 通常≈243（中間偏右）、全力≈107（左通道）
-        trail: [], slowTime: 0, done: false, gold: mode === "normal" && Math.random() < 0.01 + 0.007 * upLv("gold"),
+        trail: [], slowTime: 0, done: false, mult, // 倍率隨球走：切換倍率不影響已射出的球
+        gold: mode === "normal" && Math.random() < 0.01 + 0.007 * upLv("gold"),
       });
       if (balls[balls.length - 1].gold) flash(t("goldBall"));
-      acDigestInput("f" + Math.round(effPower * 100) + ":" + Math.round(fireRate * 10));
+      acDigestInput("f" + Math.round(effPower * 100) + ":" + Math.round(fireRate * 10) + "x" + mult);
       sfx.launch();
       lastFire = performance.now();
       maybeOpenUpgrade(); // 第 200 顆射出當下立即跳三選一，不等下一幀/事件
@@ -1736,7 +1935,7 @@ export default {
         b.railS -= 320 * dt;
         const pos = railPos(Math.max(0, b.railS));
         b.x = pos.x; b.y = pos.y;
-        if (b.railS <= 0) { b.done = true; b.y = H + 40; me.balls++; saveMe(); applyMe(); }
+        if (b.railS <= 0) { b.done = true; b.y = H + 40; me.balls += b.mult || 1; saveMe(); applyMe(); } // 滾回退珠退整發倍率
         return;
       }
       const pos = railPos(b.railS);
@@ -1748,9 +1947,9 @@ export default {
         b.vy = 26;
       }
     }
-    function award(n, label, fx, fy, mult = 1, kind = "pocket") {
+    function award(n, label, fx, fy, mult = 1, kind = "pocket", ballMult = 1) {
       if (isSealed(kind)) { flash(t("sealed")); return 0; } // 封洞（含雙重/三重）：該洞型無派彩無傷害
-      n = Math.max(1, Math.round(n * diff().pay * (1 + 0.08 * upLv("pay")) * mult * (skillOn.double > 0 ? 2 : 1))); // 難度倍率 x 金珠x3 x 雙倍技能
+      n = Math.max(1, Math.round(n * diff().pay * (1 + 0.08 * upLv("pay")) * mult * ballMult * (skillOn.double > 0 ? 2 : 1))); // 難度 x 金珠x3 x 倍率珠 x 雙倍技能；傷害/得分同步乘倍
       gainEnergy(1);
       const nowMs = performance.now();
       awardStreak = nowMs - lastAwardAt < 8000 ? awardStreak + 1 : 1;
@@ -1819,10 +2018,11 @@ export default {
         setModeLabel();
       }
     }
-    function onHeso(mult = 1) {
+    function onHeso(mult = 1, ballMult = 1) {
       if (isSealed("heso")) { flash(t("sealed")); return; } // 凍結/蛛網封啟動口：不抽選
-      award(2, null, HESO.x, HESO.y - 8, mult, "heso");
+      award(2, null, HESO.x, HESO.y - 8, mult, "heso", ballMult);
       const result = drawLottery();
+      result.mult = ballMult; // Fever 大招傷害乘觸發球倍率（保留玉亦然）
       const dispC = dispHoldColor(result.holdColor);
       if (["green", "red", "gold"].includes(dispC)) { // 先読み告知（依演出カスタム）
         lightFlash = Math.max(lightFlash, dispC === "gold" ? 1.2 : 0.85);
@@ -1839,7 +2039,7 @@ export default {
       } else startSpin(result);
     }
     function finishSpin() {
-      const wasHit = spin.hit, digit = spin.digits[0];
+      const wasHit = spin.hit, digit = spin.digits[0], spinMult = spin.mult || 1;
       const chanceWeakFail = spin.reach && !spin.chanceRolled && !wasHit;
       spin = null;
       if (chanceWeakFail) chanceFx(false, true);
@@ -1859,7 +2059,7 @@ export default {
             rot: Math.random() * 6.28, vr: (Math.random() - 0.5) * 14, life: 1.4 + Math.random(),
             color: ["#ffd700","#ff4081","#00e5ff","#76ff03","#ff9100"][i % 5] });
         }
-        bossDamage(boss && boss.stage > 10 ? 800 + (boss.stage - 10) * 400 : 120 + (boss ? boss.stage * 60 : 0), "jackpot"); // Fever 大招：11-20 關 800+(關-10)×400
+        bossDamage((boss && boss.stage > 10 ? 800 + (boss.stage - 10) * 400 : 120 + (boss ? boss.stage * 60 : 0)) * spinMult, "jackpot"); // Fever 大招 ×觸發球倍率；11-20 關 800+(關-10)×400
         lcdFace = "🎉"; lcdMsg = t("jackpotMsg", digit);
         flash(t("jackpotFlash", digit));
         saveMe(); applyMe();
@@ -1994,7 +2194,7 @@ export default {
           }
           if (Math.abs(b.x - W / 2) < 24 && b.y > 548 && b.y < 580) {
             b.done = true; b.y = H + 40;
-            award(60, t("vWin"), W / 2, 540, b.gold ? 3 : 1, "v");
+            award(60, t("vWin"), W / 2, 540, b.gold ? 3 : 1, "v", b.mult || 1);
             if (mode === "normal") { // V 入賞即大當 Fever
               me.runStats.jackpots++; dailyAdd("jackpots"); saveMe();
               mode = "fever"; feverRounds = feverTotalRounds = 3;
@@ -2006,11 +2206,11 @@ export default {
         // 入賞判定
         if (!b.done) {
           if (Math.abs(b.x - HESO.x) < (HESO.w * diff().hesoScale * (1 + 0.10 * upLv("heso"))) / 2 && b.y > HESO.y && b.y < HESO.y + 26) {
-            b.done = true; b.y = H + 40; onHeso(b.gold ? 3 : 1);
+            b.done = true; b.y = H + 40; onHeso(b.gold ? 3 : 1, b.mult || 1);
           } else if (mode === "fever" && Math.abs(b.x - ATTACKER.x) < ATTACKER.w * (1 + 0.08 * upLv("attacker")) / 2 &&
                      b.y > ATTACKER.y - 8 && b.y < ATTACKER.y + 30) {
             b.done = true; b.y = H + 40;
-            feverTotal += award(8, null, ATTACKER.x, ATTACKER.y - 10, b.gold ? 3 : 1, "attacker");
+            feverTotal += award(8, null, ATTACKER.x, ATTACKER.y - 10, b.gold ? 3 : 1, "attacker", b.mult || 1);
             if (++feverRoundBalls >= 10) {
               feverRoundBalls = 0; feverRoundT = 0;
               if (--feverRounds <= 0) endFever();
@@ -2024,13 +2224,13 @@ export default {
                       : tulipOpen ? diff().tulipW[1] : diff().tulipW[0];
               if (Math.abs(b.x - tu.x) < w / 2 && b.y > tu.y && b.y < tu.y + 24) {
                 b.done = true; b.y = H + 40;
-                if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16, b.gold ? 3 : 1, "tulip"); onHeso(); }
-                else award(2, t("tulip"), tu.x, tu.y - 16, b.gold ? 3 : 1, "tulip");
+                if (tu.x < W / 2 && (mode === "rush" || mode === "jitan")) { award(1, null, tu.x, tu.y - 16, b.gold ? 3 : 1, "tulip", b.mult || 1); onHeso(1, b.mult || 1); }
+                else award(2, t("tulip"), tu.x, tu.y - 16, b.gold ? 3 : 1, "tulip", b.mult || 1);
               }
             }
             for (const p of generalPockets) {
               if (!b.done && Math.abs(b.x - p.x) < p.w * diff().pocketScale / 2 && b.y > p.y && b.y < p.y + 24) {
-                b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8, b.gold ? 3 : 1, "pocket");
+                b.done = true; b.y = H + 40; award(p.pay, null, p.x, p.y - 8, b.gold ? 3 : 1, "pocket", b.mult || 1);
               }
             }
           }
@@ -2278,7 +2478,7 @@ export default {
         }
         g.globalAlpha = 1;
       }
-      const bossSpriteImg = boss && boss.stage >= 11 ? bossImgs[boss.def.sprite] : null;
+      const bossSpriteImg = boss && boss.def.sprite ? bossImgs[boss.def.sprite] : null;
       const bossSpriteShown = !!(bossSpriteImg && bossSpriteImg.complete && bossSpriteImg.naturalWidth);
       if (!three) { // Three 可用時改由 3D 模型/sprite 平面呈現，避免重疊
         const kind2 = (me && me.character) || "trex";
@@ -2404,7 +2604,7 @@ export default {
 
     /* ---------- 繪圖：機台外觀 ---------- */
     function draw(now) {
-      const theme = THEMES[me ? me.theme : "cyber"];
+      const theme = themeOf(); // 闖關套魔王色盤
       g.setTransform(1, 0, 0, 1, 0, 0); g.globalAlpha = 1; // 防上一幀出錯時 transform 洩漏累積成巢狀小機台
       g.save();
       if (shake > 0) {
@@ -2481,6 +2681,7 @@ export default {
         g.save(); shapePath(g); g.clip();
         g.globalAlpha = 0.14; g.fillStyle = boss.def.tint;
         g.fillRect(14, 76, W - 28, H - 110); g.globalAlpha = 1;
+        drawBossAmbience(now);
         if (performance.now() < boss.shieldUntil) {
           g.strokeStyle = "rgba(120,220,255,.8)"; g.lineWidth = 5;
           g.beginPath(); g.arc(W / 2, 250, 150, 0, Math.PI * 2); g.stroke();
@@ -3864,7 +4065,7 @@ export default {
           }
           for (const th of Object.values(themes)) { th.grp.visible = false; scene.add(th.grp); }
           let last = 0;
-          return { update(now, fever, theme) {
+          return { update(now, fever, theme, tint) {
             const dt = Math.min(0.05, Math.max(0, (now - (last || now)) / 1000)); last = now;
             for (const [k, th] of Object.entries(themes)) {
               const on = k === theme;
@@ -3873,8 +4074,11 @@ export default {
               th.grp.rotation.y = Math.sin(now / 9000) * 0.055;
               const pulse = fever ? 1 + Math.sin(now / 240) * 0.022 : 1;
               th.grp.scale.setScalar(pulse);
-              for (const m of th.pulse)
+              for (const m of th.pulse) {
+                if (m.userData.origEmissive === undefined) m.userData.origEmissive = m.emissive.getHex();
+                m.emissive.set(tint || m.userData.origEmissive); // 3D 場景發光件染魔王色，離開恢復
                 m.emissiveIntensity = (fever ? 1.7 : 0.95) + Math.sin(now / (fever ? 200 : 800)) * 0.3;
+              }
               th.anim(now, dt, fever);
             }
           } };
@@ -5852,8 +6056,8 @@ export default {
         } catch (e) { /* 無 Bloom 也能玩 */ }
         loadGlbCharacters(THREE, characters3d); // 背景換上 GLB 角色，失敗保留程序化模型
         if (me && me.charStyle === "2d") ensureSprites(); // 存檔為 2D 風格時載入 sprite
-        if (boss && boss.stage >= 11) ensureBossSprites(); // 已在 11+ 關：補建魔王立繪平面
-        if (boss && BOSS_GLB[boss.def.sprite]) ensureBossGlb(boss.def.sprite); // 11-20 關補載 GLB
+        if (boss && boss.def.sprite) ensureBossSprites(); // sprite 魔王：補建立繪平面
+        if (boss && BOSS_GLB[boss.def.sprite]) ensureBossGlb(boss.def.sprite); // sprite 魔王補載 GLB
         if (me && me.bgStyle === "2d") ensureBgs(); // 存檔為 2D 背景時載入背景圖
       } catch (e) {
         three = null; // 退回 2D
@@ -5901,7 +6105,7 @@ export default {
       const fever = mode === "fever" || mode === "rush";
       // 背景聲光：通常冷藍紫（主題色）、聽牌粉紅脈衝、Fever 彩虹爆發+光束加速
       {
-        const theme = THEMES[me ? me.theme : "cyber"];
+        const theme = themeOf(); // 闖關套魔王色盤（光束/光暈/星塵/場景底色）
         const reach = !!(spin && spin.reach);
         const bg = t.bgFx;
         const spinSpeed = fever ? 0.00042 : reach ? 0.0002 : 0.000065;
@@ -5972,10 +6176,11 @@ export default {
             const drift = fever ? 2.6 : 1;
             t.bgPlane.position.x = Math.sin(now / (5200 / drift)) * 0.17;
             t.bgPlane.position.y = Math.cos(now / (6800 / drift)) * 0.23;
-            t.bgPlane.material.color.setHSL(fever ? (now / 2600) % 1 : 0.6, fever ? 0.55 : 0.12, fever ? 0.72 : 0.78);
+            if (boss && !fever) t.bgPlane.material.color.set(boss.def.tint).lerp(new t.THREE.Color("#ffffff"), 0.55); // 2D 背景染魔王色
+            else t.bgPlane.material.color.setHSL(fever ? (now / 2600) % 1 : 0.6, fever ? 0.55 : 0.12, fever ? 0.72 : 0.78);
           }
         }
-        if (t.bg3d) t.bg3d.update(now, fever, bgStyle === "3d" ? me.theme : null);
+        if (t.bg3d) t.bg3d.update(now, fever, bgStyle === "3d" ? me.theme : null, boss ? boss.def.tint : null);
       }
       t.ledMat.emissive.setHSL(fever ? (now / 900) % 1 : 0.52, 1, 0.55);
       if (!fever && spin && spin.reach) t.ledMat.emissive.set("#ff2ea6");
@@ -6004,7 +6209,7 @@ export default {
         }
         { // 11-20 關魔王：取代角色 holder（視差搖擺+攻擊曲線共用）；
           // 11-20 關 3D 風格顯示 GLB、2D 風格（或 GLB 未載入/失敗）顯示立繪平面
-          const bossKey = boss && boss.stage >= 11 ? boss.def.sprite : null;
+          const bossKey = boss && boss.def.sprite ? boss.def.sprite : null;
           if (bossKey && !is2d && BOSS_GLB[bossKey]) ensureBossGlb(bossKey);
           const bossGlb = bossKey && !is2d ? bossGlbHolders[bossKey] : null;
           const bossPlane = bossKey && !bossGlb ? bossPlanes[bossKey] : null;
