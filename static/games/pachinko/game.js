@@ -518,6 +518,12 @@ export default {
     const canvas = $("pk-canvas");
     const g = canvas.getContext("2d");
     const W = 480, H = 720;
+    // 魔王扣血數字專用前置透明畫布：盤面貼圖在 z=0，魔王立繪 renderOrder 9 / GLB 10，
+    // 若數字畫在盤面上會被魔王身體遮住；改畫到 renderOrder 25 的前置平面（見 initThree）。
+    const dmgCanvas = document.createElement("canvas");
+    dmgCanvas.width = W * 2; dmgCanvas.height = H * 2;
+    const dmgCtx = dmgCanvas.getContext("2d");
+    dmgCtx.scale(2, 2);
 
     /* ---------- 帳號與存檔 ---------- */
     let db = DB.load();
@@ -2256,7 +2262,7 @@ export default {
                 : f.kind === "beam" ? ["#00e5ff", "#ffffff", "#69f0ae"][i % 3]
                 : ["#ffd700", "#ff4081", "#ffffff"][i % 3] });
           }
-          if (f.dmg > 0) floaters.push({ x: f.tx, y: f.ty - 30, text: "-" + f.dmg + (f.weak ? "!" : ""), life: 1.15, big: f.weak });
+          if (f.dmg > 0) floaters.push({ x: f.tx, y: f.ty - 30, text: "-" + f.dmg + (f.weak ? "!" : ""), life: 1.15, big: f.weak, bossDmg: true });
           shake = Math.max(shake, f.weak ? 7 : 4);
           return false;
         }
@@ -2600,6 +2606,24 @@ export default {
       }
       g.restore();
       g.textBaseline = "alphabetic";
+    }
+
+    // 前置 overlay 只畫魔王扣血數字（一般黃字 / 弱點紅色大字），樣式與盤面浮動字一致
+    function drawBossDmgOverlay() {
+      dmgCtx.clearRect(0, 0, W, H);
+      dmgCtx.textAlign = "center";
+      for (const f of floaters) {
+        if (!f.bossDmg) continue;
+        dmgCtx.font = f.big ? "900 30px sans-serif" : "bold 19px sans-serif";
+        dmgCtx.globalAlpha = Math.max(0, Math.min(1, f.life));
+        dmgCtx.lineWidth = 5; dmgCtx.strokeStyle = "rgba(20,8,0,.9)";
+        dmgCtx.strokeText(f.text, f.x, f.y);
+        dmgCtx.fillStyle = f.big ? "#ff5252" : "#ffe74c";
+        dmgCtx.shadowColor = "#ff9100"; dmgCtx.shadowBlur = 10;
+        dmgCtx.fillText(f.text, f.x, f.y);
+        dmgCtx.shadowBlur = 0;
+      }
+      dmgCtx.globalAlpha = 1;
     }
 
     /* ---------- 繪圖：機台外觀 ---------- */
@@ -3156,6 +3180,7 @@ export default {
       // 浮動得分文字（傷害數字加深色描邊保可讀）
       g.textAlign = "center";
       for (const f of floaters) {
+        if (f.bossDmg && three) continue; // 魔王扣血（含弱點大數字）改畫前置 overlay，不被立繪/GLB 遮住
         g.font = f.big ? "900 30px sans-serif" : "bold 19px sans-serif";
         g.globalAlpha = Math.max(0, Math.min(1, f.life));
         g.lineWidth = 5; g.strokeStyle = "rgba(20,8,0,.9)";
@@ -4094,6 +4119,19 @@ export default {
           new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, transparent: true })
         );
         scene.add(board);
+        // 魔王扣血數字前置平面：renderOrder 25 > 立繪 9 / GLB 與角色特效 10-11，
+        // depthTest 關閉確保不被魔王深度遮擋；仍在鋼珠（30）之後，球從數字前滾過。
+        const dmgTex = new THREE.CanvasTexture(dmgCanvas);
+        dmgTex.colorSpace = THREE.SRGBColorSpace;
+        dmgTex.anisotropy = 4;
+        const dmgPlane = new THREE.Mesh(
+          new THREE.PlaneGeometry(W * 0.01, H * 0.01),
+          new THREE.MeshBasicMaterial({ map: dmgTex, toneMapped: false, transparent: true,
+            depthTest: false, depthWrite: false })
+        );
+        dmgPlane.position.z = 0.65;
+        dmgPlane.renderOrder = 25;
+        scene.add(dmgPlane);
         // 機台立體外框
         const frameMat = new THREE.MeshStandardMaterial({ color: 0x9aa7ba, roughness: 0.28, metalness: 0.92 });
         const mkBar = (w, h, x, y) => {
@@ -6036,7 +6074,7 @@ export default {
                 o.material.envMapIntensity === 1) o.material.envMapIntensity = 0.15;
           });
         } catch (e) { /* 無 IBL 也能玩 */ }
-        three = { THREE, renderer, scene, camera, tex, ballPool, wmMeshes, pinMesh, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0, bgFx, bg3d, shapeLine, topperMeshes, _shape: "" };
+        three = { THREE, renderer, scene, camera, tex, dmgTex, ballPool, wmMeshes, pinMesh, ledMat, rim, rim2, ornMesh, confGeo, confPos, resize, characters3d, jawOpen: 0, bgFx, bg3d, shapeLine, topperMeshes, _shape: "" };
         try {
           const [{ EffectComposer }, { RenderPass }, { UnrealBloomPass }, { OutputPass }] = await Promise.all([
             import("https://esm.sh/three@0.160.0/examples/jsm/postprocessing/EffectComposer.js"),
@@ -6570,6 +6608,8 @@ export default {
       });
       for (let i = confetti.length; i < 160; i++) t.confPos[i * 3 + 1] = -99;
       t.confGeo.attributes.position.needsUpdate = true;
+      drawBossDmgOverlay(); // 扣血數字畫到前置 overlay（魔王立繪/GLB 之前）
+      t.dmgTex.needsUpdate = true;
       t.tex.needsUpdate = true;
       if (t.bloom) t.bloom.strength = (fever ? 0.8 : 0.45) + lightFlash * 0.55;
       if (t.composer) t.composer.render();
