@@ -89,7 +89,7 @@ const I18N = {
     lcdFx: "液晶背景動畫", lcdDance: "💃 角色跳舞", lcdVolcano: "🌋 火山爆發", lcdFireworks: "🎆 煙火", lcdAurora: "🌌 極光", lcdNone: "無",
     bgm: "背景音樂", bgmElectro: "🎹 輕快電子", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 爵士", bgmSpace: "🪐 太空氛圍", bgmOff: "關閉", bgmVol: "音樂音量", muteBgm: "背景音樂靜音", muteSfx: "音效靜音",
     refillBtn: "補充 +500（剩 {0} 次）", dailyTitle: "📋 每日任務（合計 +1000）", dailyShots: "發射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大當 {0}/{1}（+{2}）", dailyDone: "✓ 已領", dailyGuestHint: "🔒 登入後開啟每日任務", dailyClaimed: "📋 每日任務完成 +{0} 顆！", gameOverTitle: "🎮 遊戲結束", gameOverScore: "本局最高分", gameOverJackpots: "大當次數", gameOverShots: "發射數", restart: "🔄 重來（1000 顆）",
-    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", pickModeTitle: "🎮 選擇模式", pickInfiniteDesc: "一直射鋼珠累積分數，挑戰排行榜最高分", pickCampaignDesc: "20 關魔王等你挑戰，打倒魔王晉級下一關", skillsReset: "🔄 技能已重置", stageRefill: "🎁 過關補充 +{0} 顆鋼珠！", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", bossRebirth: "🔥 涅槃！魔王復活並狂暴！", bossFakeHit: "假弱點！沒有傷害加倍…", bossShieldBreak: "💥 Fever 大招破盾！", bossFakeWeak: "？{0}", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", ballMult: "倍率", multChanged: "倍率 ×{0}：每發扣 {0} 顆、派彩與傷害同步 ×{0}", multDown: "鋼珠不足，自動降為 ×{0}", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
+    modeInfinite: "♾️ 無限模式", modeCampaign: "⚔️ 闖關模式", pickModeTitle: "🎮 選擇模式", pickInfiniteDesc: "一直射鋼珠累積分數，挑戰排行榜最高分", pickCampaignDesc: "20 關魔王等你挑戰，打倒魔王晉級下一關", skillsReset: "🔄 技能已重置", stageRefill: "🎁 過關補充 +{0} 顆鋼珠！", stageTitle: "⚔️ 選擇關卡", stageN: "第 {0} 關", bossHp: "魔王 HP", weak: "弱點：{0}", weakPocket: "一般口", weakTulip: "鬱金香", weakHeso: "啟動口", weakAttacker: "大入賞口", bossDown: "🎉 擊敗 {0}！獎勵 +{1} 顆", bossHit: "造成 {0} 傷害", bossSteal: "魔王偷走 {0} 顆鋼珠！", bossSeal: "魔王封印洞口！", bossDrain: "魔王吸走技能能量！", bossShield: "魔王護盾中，免傷！", bossEnrage: "魔王狂暴，反擊加速！", bossRebirth: "🔥 涅槃！魔王復活並狂暴！", bossFakeHit: "假弱點！沒有傷害加倍…", bossShieldBreak: "💥 Fever 大招破盾！", bossFakeWeak: "？{0}", sealed: "洞口被封印…", locked: "🔒 未解鎖", cleared: "✓ 已通關", verified: "✓ 已驗證", ballMult: "倍率", close: "關閉", multPerShot: "每發 {0} 顆", multChanged: "倍率 ×{0}：每發扣 {0} 顆、派彩與傷害同步 ×{0}", multDown: "鋼珠不足，自動降為 ×{0}", serverRank: "伺服器驗證榜", localRank: "本機榜（未驗證）",
     botNames: ["鋼珠大師・阿哲", "霓虹小櫻", "昭和老爹", "星塵旅人", "新手小啵"],
   },
   ja: {
@@ -127,7 +127,7 @@ const I18N = {
     lcdFx: "液晶背景アニメ", lcdDance: "💃 キャラダンス", lcdVolcano: "🌋 火山噴火", lcdFireworks: "🎆 花火", lcdAurora: "🌌 オーロラ", lcdNone: "なし",
     bgm: "BGM", bgmElectro: "🎹 軽快エレクトロ", bgmEnka: "🎤 昭和演歌風", bgmJazz: "🎷 ジャズ", bgmSpace: "🪐 宇宙アンビエント", bgmOff: "オフ", bgmVol: "音楽音量", muteBgm: "BGMミュート", muteSfx: "効果音ミュート",
     refillBtn: "補充 +500（残り{0}回）", dailyTitle: "📋 デイリー任務（合計+1000）", dailyShots: "発射 {0}/{1}（+{2}）", dailyAwards: "入賞 {0}/{1}（+{2}）", dailyJackpot: "大当たり {0}/{1}（+{2}）", dailyDone: "✓ 受取済", dailyGuestHint: "🔒 ログイン後にデイリー任務が開きます", dailyClaimed: "📋 デイリー任務達成 +{0}個！", gameOverTitle: "🎮 ゲームオーバー", gameOverScore: "今回の最高得点", gameOverJackpots: "大当たり回数", gameOverShots: "発射数", restart: "🔄 リスタート（1000個）",
-    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", pickModeTitle: "🎮 モード選択", pickInfiniteDesc: "玉を打ち続けてスコアを稼ぎ、ランキング上位を目指そう", pickCampaignDesc: "全20ステージのボスを倒して次へ進もう", skillsReset: "🔄 スキルをリセット", stageRefill: "🎁 クリア補充 +{0}個！", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", bossRebirth: "🔥 涅槃！ボスが復活し激怒！", bossFakeHit: "偽の弱点！ダメージ倍増なし…", bossShieldBreak: "💥 Fever大技でシールド破壊！", bossFakeWeak: "？{0}", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", ballMult: "倍率", multChanged: "倍率 ×{0}：1発 {0}個消費、払い出しとダメージも ×{0}", multDown: "玉不足のため ×{0} に自動変更", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
+    modeInfinite: "♾️ 無限モード", modeCampaign: "⚔️ ステージモード", pickModeTitle: "🎮 モード選択", pickInfiniteDesc: "玉を打ち続けてスコアを稼ぎ、ランキング上位を目指そう", pickCampaignDesc: "全20ステージのボスを倒して次へ進もう", skillsReset: "🔄 スキルをリセット", stageRefill: "🎁 クリア補充 +{0}個！", stageTitle: "⚔️ ステージ選択", stageN: "ステージ {0}", bossHp: "ボス HP", weak: "弱点：{0}", weakPocket: "一般口", weakTulip: "チューリップ", weakHeso: "ヘソ", weakAttacker: "アタッカー", bossDown: "🎉 {0} を倒した！報酬 +{1}個", bossHit: "{0} ダメージ", bossSteal: "ボスが玉{0}個を盗んだ！", bossSeal: "ボスが入賞口を封印！", bossDrain: "ボスがエネルギーを吸収！", bossShield: "ボスシールド中、無効！", bossEnrage: "ボス激怒、反撃加速！", bossRebirth: "🔥 涅槃！ボスが復活し激怒！", bossFakeHit: "偽の弱点！ダメージ倍増なし…", bossShieldBreak: "💥 Fever大技でシールド破壊！", bossFakeWeak: "？{0}", sealed: "封印中…", locked: "🔒 未解放", cleared: "✓ クリア済", verified: "✓ 検証済", ballMult: "倍率", close: "閉じる", multPerShot: "1発 {0}個", multChanged: "倍率 ×{0}：1発 {0}個消費、払い出しとダメージも ×{0}", multDown: "玉不足のため ×{0} に自動変更", serverRank: "サーバー検証ランキング", localRank: "ローカル（未検証）",
     botNames: ["玉の達人・ア哲", "ネオン小桜", "昭和の親父", "星屑トラベラー", "新人ポポ"],
   },
   en: {
@@ -165,7 +165,7 @@ const I18N = {
     lcdFx: "LCD background animation", lcdDance: "💃 Character dance", lcdVolcano: "🌋 Volcano", lcdFireworks: "🎆 Fireworks", lcdAurora: "🌌 Aurora", lcdNone: "None",
     bgm: "Background music", bgmElectro: "🎹 Upbeat Electro", bgmEnka: "🎤 Showa Enka", bgmJazz: "🎷 Jazz", bgmSpace: "🪐 Space Ambient", bgmOff: "Off", bgmVol: "Music volume", muteBgm: "Mute music", muteSfx: "Mute sound FX",
     refillBtn: "Refill +500 ({0} left)", dailyTitle: "📋 Daily tasks (+1000 total)", dailyShots: "Shots {0}/{1} (+{2})", dailyAwards: "Prizes {0}/{1} (+{2})", dailyJackpot: "Jackpots {0}/{1} (+{2})", dailyDone: "✓ Claimed", dailyGuestHint: "🔒 Log in to unlock daily tasks", dailyClaimed: "📋 Daily task done +{0} balls!", gameOverTitle: "🎮 Game Over", gameOverScore: "Best score this run", gameOverJackpots: "Jackpots", gameOverShots: "Shots fired", restart: "🔄 Restart (1000 balls)",
-    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", pickModeTitle: "🎮 Choose Mode", pickInfiniteDesc: "Keep firing balls to build your score and climb the leaderboard", pickCampaignDesc: "Battle bosses across 20 stages — defeat each to advance", skillsReset: "🔄 Skills reset", stageRefill: "🎁 Stage clear refill +{0} balls!", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", bossRebirth: "🔥 Nirvana! The boss revived enraged!", bossFakeHit: "Fake weakness — no bonus damage…", bossShieldBreak: "💥 Fever smashed the shield!", bossFakeWeak: "?{0}", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", ballMult: "Multiplier", multChanged: "Multiplier ×{0}: each shot costs {0}, payouts & damage ×{0}", multDown: "Not enough balls — dropped to ×{0}", serverRank: "Server-verified board", localRank: "Local board (unverified)",
+    modeInfinite: "♾️ Endless", modeCampaign: "⚔️ Campaign", pickModeTitle: "🎮 Choose Mode", pickInfiniteDesc: "Keep firing balls to build your score and climb the leaderboard", pickCampaignDesc: "Battle bosses across 20 stages — defeat each to advance", skillsReset: "🔄 Skills reset", stageRefill: "🎁 Stage clear refill +{0} balls!", stageTitle: "⚔️ Select Stage", stageN: "Stage {0}", bossHp: "Boss HP", weak: "Weak: {0}", weakPocket: "Pockets", weakTulip: "Tulips", weakHeso: "Start pocket", weakAttacker: "Attacker", bossDown: "🎉 Defeated {0}! +{1} balls", bossHit: "{0} damage", bossSteal: "Boss stole {0} balls!", bossSeal: "Boss sealed the pockets!", bossDrain: "Boss drained skill energy!", bossShield: "Boss shielded — no damage!", bossEnrage: "Boss enraged — faster counters!", bossRebirth: "🔥 Nirvana! The boss revived enraged!", bossFakeHit: "Fake weakness — no bonus damage…", bossShieldBreak: "💥 Fever smashed the shield!", bossFakeWeak: "?{0}", sealed: "Sealed…", locked: "🔒 Locked", cleared: "✓ Cleared", verified: "✓ Verified", ballMult: "Multiplier", close: "Close", multPerShot: "{0} / shot", multChanged: "Multiplier ×{0}: each shot costs {0}, payouts & damage ×{0}", multDown: "Not enough balls — dropped to ×{0}", serverRank: "Server-verified board", localRank: "Local board (unverified)",
     botNames: ["Ball Master A-Zhe", "Neon Sakura", "Showa Old-timer", "Stardust Traveler", "Rookie Bobo"],
   },
 };
@@ -329,7 +329,6 @@ export default {
         <span class="pk-stat">${t("best")} <b id="pk-best">0</b></span>
         <span class="pk-stat" id="pk-fever-state">${t("modeNormal")}</span>
         <span class="pk-stat pk-pity" id="pk-pity"></span>
-        <span class="pk-mult" title="${t("ballMult")}"><em>${t("ballMult")}</em>${[1,5,10,30].map((m) => `<button data-mult="${m}">×${m}</button>`).join("")}</span>
         <span class="pk-mode-toggle">
           <button id="pk-mode-infinite">${t("modeInfinite")}</button>
           <button id="pk-mode-campaign">${t("modeCampaign")}</button>
@@ -363,8 +362,39 @@ export default {
             <div class="pk-upgrades"><span id="pk-up-progress"></span><span id="pk-up-icons"></span></div>
             <div class="pk-daily"><b>${t("dailyTitle")}</b><div id="pk-daily-list"></div></div>
           </div>
-          <button type="button" id="pk-settings-btn" aria-expanded="false">${t("settings")} ▾</button>
-          <div id="pk-settings-panel" hidden>
+          <button type="button" id="pk-settings-btn" aria-haspopup="dialog">${t("settings")}</button>
+          <div class="pk-dials">
+            <div class="pk-dial">
+              <div class="pk-knob" id="pk-speed-knob" title="${t("speedTitle")}">
+                <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
+              </div>
+              <div class="pk-dial-label">${t("speed")}</div>
+              <div class="pk-dial-value" id="pk-speed-value">${t("perSec", "1.6")}</div>
+            </div>
+            <div class="pk-mult-wrap">
+              <div class="pk-mult" role="group" aria-label="${t("ballMult")}" title="${t("ballMult")}">
+                ${[1,5,10,30].map((m) => `<button type="button" data-mult="${m}" aria-pressed="false">×${m}</button>`).join("")}
+              </div>
+              <div class="pk-dial-label">${t("ballMult")}</div>
+              <div class="pk-dial-value" id="pk-mult-value"></div>
+            </div>
+            <div class="pk-dial">
+              <div class="pk-knob" id="pk-power-knob" title="${t("powerTitle")}">
+                <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
+              </div>
+              <div class="pk-dial-label">${t("power")}</div>
+              <div class="pk-dial-value" id="pk-power-value">42%</div>
+            </div>
+          </div>
+        </aside>
+        </div>
+      </div>
+
+      <div class="pk-modal" id="pk-settings-modal" hidden role="dialog" aria-modal="true" aria-label="${t("settings")}">
+        <div class="pk-box pk-settings-box">
+          <button class="pk-close" id="pk-settings-close" aria-label="${t("close")}">✕</button>
+          <h3>${t("settings")}</h3>
+          <div id="pk-settings-panel">
           <label>${t("theme")}
             <select id="pk-theme">
               ${Object.entries(THEMES).map(([k, v]) => `<option value="${k}">${t(v.labelKey)}</option>`).join("")}
@@ -422,23 +452,6 @@ export default {
           <button type="button" id="pk-up-reset">${t("upReset")}</button>
           <div class="pk-dial-hint">${t("dialHint")}</div>
           </div>
-          <div class="pk-dials">
-            <div class="pk-dial">
-              <div class="pk-knob" id="pk-speed-knob" title="${t("speedTitle")}">
-                <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
-              </div>
-              <div class="pk-dial-label">${t("speed")}</div>
-              <div class="pk-dial-value" id="pk-speed-value">${t("perSec", "1.6")}</div>
-            </div>
-            <div class="pk-dial">
-              <div class="pk-knob" id="pk-power-knob" title="${t("powerTitle")}">
-                <div class="pk-knob-mark"></div><div class="pk-knob-cap"></div>
-              </div>
-              <div class="pk-dial-label">${t("power")}</div>
-              <div class="pk-dial-value" id="pk-power-value">42%</div>
-            </div>
-          </div>
-        </aside>
         </div>
       </div>
 
@@ -1597,9 +1610,16 @@ export default {
       renderStages(); $("pk-stage-modal").hidden = false;
       checkSignin();
     }
-    function renderMult() { // 倍率選擇器即時狀態
-      root.querySelectorAll(".pk-mult button").forEach((btn) =>
-        btn.classList.toggle("active", !!me && +btn.dataset.mult === me.ballMult));
+    function renderMult() { // 倍率選擇器即時狀態：目前倍率明顯、餘額不足的選項標示（點了射擊時仍會自動降倍）
+      root.querySelectorAll(".pk-mult button").forEach((btn) => {
+        const m = +btn.dataset.mult, on = !!me && m === me.ballMult;
+        btn.classList.toggle("active", on);
+        if (btn.setAttribute) btn.setAttribute("aria-pressed", String(on));
+        btn.classList.toggle("cant", !!me && me.balls < m);
+        btn.title = me && me.balls < m ? t("multDown", m) : t("multPerShot", m);
+      });
+      const v = $("pk-mult-value");
+      if (v) v.textContent = me ? t("multPerShot", me.ballMult || 1) : "";
     }
     root.querySelectorAll(".pk-mult button").forEach((btn) =>
       btn.addEventListener("click", () => {
@@ -1690,12 +1710,15 @@ export default {
       $(id).addEventListener("change", (e) => { if (me && valid[e.target.value]) { me[key] = e.target.value; saveMe(); } });
     $("pk-yakumono").addEventListener("change", (e) => { if (me) { me.yakumono = e.target.checked; saveMe(); } });
     $("pk-holdcolor").addEventListener("change", (e) => { if (me) { me.holdColorOn = e.target.checked; saveMe(); } });
-    $("pk-settings-btn").addEventListener("click", () => {
-      const panel = $("pk-settings-panel"), btn = $("pk-settings-btn");
-      panel.hidden = !panel.hidden;
-      btn.setAttribute("aria-expanded", String(!panel.hidden));
-      btn.textContent = t("settings") + (panel.hidden ? " ▾" : " ▴");
-    });
+    { // 設定獨立 dialog：置中 modal + 遮罩，不展開擠壓版面（避免機台縮放抖動）
+      const modal = $("pk-settings-modal");
+      const openSettings = () => { modal.hidden = false; $("pk-settings-close").focus(); };
+      const closeSettings = () => { modal.hidden = true; $("pk-settings-btn").focus(); };
+      $("pk-settings-btn").addEventListener("click", openSettings);
+      $("pk-settings-close").addEventListener("click", closeSettings);
+      modal.addEventListener("click", (e) => { if (e.target === modal) closeSettings(); }); // 點遮罩關閉
+      root.addEventListener("keydown", (e) => { if (e.key === "Escape" && !modal.hidden) closeSettings(); });
+    }
 
     /* ---------- Roguelike 升級：每 200 發三選一 ---------- */
     function renderUpgrades() {
@@ -1713,7 +1736,7 @@ export default {
       if (upgradeOpen && $("pk-upgrade").hidden) upgradeOpen = false; // 旗標自癒：modal 已關但旗標卡住時重置
       if (!pendingUpgrades || upgradeOpen) return;
       // Fever 中也立即跳（modal 開啟期間發射暫停）；僅登入/簽到/排行榜/結算/選模式等彈窗擋住時留在佇列
-      if (!$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden || !$("pk-gameover").hidden || !$("pk-mode-pick").hidden || !$("pk-stage-modal").hidden) return;
+      if (!$("pk-auth").hidden || !$("pk-signin").hidden || !$("pk-rank").hidden || !$("pk-gameover").hidden || !$("pk-mode-pick").hidden || !$("pk-stage-modal").hidden || !$("pk-settings-modal").hidden) return;
       const pool = UPGRADES.filter((id) => upLv(id) < UP_MAX);
       if (!pool.length) { pendingUpgrades = 0; saveMe(); renderUpgrades(); return; }
       const picks = [];
@@ -3782,8 +3805,11 @@ export default {
         renderer.domElement.style.cssText = "width:100%;height:auto;display:block;border-radius:18px;touch-action:none;cursor:pointer";
         canvas.parentElement.insertBefore(renderer.domElement, canvas);
         canvas.style.display = "none";
-        const resize = () => {
-          const w = machine.clientWidth || 480;
+        let lastRenderW = 0;
+        const resize = () => { // 寬度沒實質變化就不重設畫布，避免手機網址列/捲軸觸發反覆縮放
+          const w = Math.round(canvas.parentElement.clientWidth || machine.clientWidth || 480);
+          if (Math.abs(w - lastRenderW) < 2) return;
+          lastRenderW = w;
           renderer.setSize(w, w * H / W, false);
         };
         resize();
@@ -6134,11 +6160,11 @@ export default {
       const t = three;
       const dtGlb = Math.min(0.05, Math.max(0, (now - (t._glbNow ?? now)) / 1000));
       t._glbNow = now;
-      // 相機輕微擺動增加景深，Fever 時震動
-      const sway = Math.sin(now / 2600) * 0.14;
-      t.camera.position.x = sway + (shake > 0 ? (Math.random() - 0.5) * shake * 0.012 : 0);
-      t.camera.position.y = 0.15 + Math.cos(now / 3200) * 0.08 +
-        (shake > 0 ? (Math.random() - 0.5) * shake * 0.012 : 0);
+      // 相機固定不擺動：先前 sway 讓整個盤面持續漂移、看起來像放大縮小抖動；
+      // 只保留 Fever 等事件的小幅震動（上限封頂，避免突然跳動）
+      const sh = Math.min(shake, 6) * 0.006;
+      t.camera.position.x = sh > 0 ? (Math.random() - 0.5) * sh : 0;
+      t.camera.position.y = 0.15 + (sh > 0 ? (Math.random() - 0.5) * sh : 0);
       t.camera.lookAt(0, 0, 0);
       const fever = mode === "fever" || mode === "rush";
       // 背景聲光：通常冷藍紫（主題色）、聽牌粉紅脈衝、Fever 彩虹爆發+光束加速

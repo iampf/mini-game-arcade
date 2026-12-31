@@ -146,7 +146,7 @@
   .pk-hud::-webkit-scrollbar { display: none; }
   .pk-actions button { padding: 4px 9px; font-size: .8rem; }
   .pk-main { flex-direction: column; flex-wrap: nowrap; align-items: center; gap: 6px; }
-  .pk-machine { width: min(96vw, calc((100dvh - 315px) * 0.6667)); min-width: 250px; }
+  .pk-machine { width: min(96vw, calc((100svh - 315px) * 0.6667)); min-width: 250px; }
   .pk-side {
     width: 96vw; padding: 8px 12px; gap: 6px;
     display: grid; grid-template-columns: 1fr 1fr; align-items: center;
@@ -164,11 +164,11 @@
   body:has(#game-root:not([hidden])) footer { display: none; }
   body:has(#game-root:not([hidden])) header { padding: 4px 10px; }
   body:has(#game-root:not([hidden])) header h1 { font-size: 1rem; }
-  .pk-machine { width: min(96vw, calc((100dvh - 345px) * 0.6667)); }
+  .pk-machine { width: min(96vw, calc((100svh - 345px) * 0.6667)); }
 }
 
 @media (max-width: 640px) {
-  .pk-machine { width: min(96vw, calc((100dvh - 430px) * 0.6667)); }
+  .pk-machine { width: min(96vw, calc((100svh - 430px) * 0.6667)); }
   .pk-side .pk-power { order: -2; }
   .pk-side .pk-fire { order: -1; }
 }
@@ -208,7 +208,7 @@
   border: 1px solid rgba(255,255,255,.25); border-radius: 8px; padding: 4px 6px;
 }
 @media (max-width: 640px) {
-  .pk-machine { width: min(97vw, calc((100dvh - 395px) * 0.6667 + 24px)); padding: 7px 8px 9px; }
+  .pk-machine { width: min(97vw, calc((100svh - 395px) * 0.6667 + 24px)); padding: 7px 8px 9px; }
   .pk-console { padding: 7px 9px; gap: 5px 10px; }
   .pk-machine .pk-hud { font-size: .78rem; padding: 5px 8px; }
 }
@@ -227,7 +227,7 @@
   .pk-machine .pk-actions { display: flex; flex: 1 1 100%; gap: 6px; }
   .pk-machine .pk-actions button { flex: 1; padding: 3px 4px; white-space: nowrap; }
   /* 狀態列多一列的高度從機台高度扣回，維持一屏 */
-  .pk-machine { width: min(97vw, calc((100dvh - 423px) * 0.6667 + 24px)); }
+  .pk-machine { width: min(97vw, calc((100svh - 423px) * 0.6667 + 24px)); }
 }
 
 /* 雙滾輪操作台：左=發射速度、右=力道（全自動發射） */
@@ -331,7 +331,7 @@
 .pk-dial-value { font-size: .82rem; min-height: 1.05em; }
 .pk-dial-hint { font-size: .66rem; line-height: 1.3; }
 @media (max-width: 640px) {
-  .pk-machine { width: min(98vw, calc((100dvh - 292px) * 0.6667 + 16px)); padding: 5px 6px 6px; }
+  .pk-machine { width: min(98vw, calc((100svh - 292px) * 0.6667 + 16px)); padding: 5px 6px 6px; }
   .pk-machine .pk-hud { font-size: .64rem; padding: 2px 5px; gap: 2px 6px; margin-bottom: 3px; }
   .pk-machine .pk-actions { gap: 4px; }
   .pk-machine .pk-actions button { padding: 1px 4px; font-size: .64rem; }
@@ -413,7 +413,7 @@
   /* 一屏預算：站台標頭約52 + HUD兩列約47 + 技能列約61 + 雙滾輪約86
      + 設定鈕約26 + 間距/內距約48 ≈ 320px，盤面高度扣完這些才不捲動。
      先前扣 208px 會把技能/滾輪/設定鈕推到首屏外；扣 340px 留邊際。 */
-  .pk-machine { width: min(98vw, calc((100dvh - 340px) * 0.6667 + 16px)); }
+  .pk-machine { width: min(98vw, calc((100svh - 340px) * 0.6667 + 16px)); }
   #pk-settings-panel { grid-template-columns: 1fr 1fr; padding: 7px 8px; gap: 5px 9px; }
   #pk-custom-box { grid-template-columns: 1fr; }
   #pk-settings-btn { padding: 3px 15px; font-size: .74rem; }
@@ -475,10 +475,10 @@
   .pk-boss-track { height: 8px; flex: 1; }
   .pk-boss small { font-size: 10px; flex: none; }
   /* 無限模式：HUD 多模式列約 +25px，扣除 340→395（含每日任務高度） */
-  .pk-machine { width: min(98vw, calc((100dvh - 395px) * 0.6667 + 16px)); }
+  .pk-machine { width: min(98vw, calc((100svh - 395px) * 0.6667 + 16px)); }
   /* 闖關模式：再加單列血條約 +30px，扣除 395→425 */
   .pk-machine:has(.pk-boss:not([hidden])) {
-    width: min(98vw, calc((100dvh - 425px) * 0.6667 + 16px));
+    width: min(98vw, calc((100svh - 425px) * 0.6667 + 16px));
   }
   /* 每日任務（會員）手機壓縮：標題與三列縮小，避免把雙滾輪推到首屏外 */
   .pk-daily { margin-top: 4px; font-size: .68rem; line-height: 1.25; }
@@ -566,4 +566,65 @@
 .pk-mult button.active {
   background: linear-gradient(135deg, #ff9100, #ff5722); color: #fff;
   border-color: #e65100; box-shadow: 0 2px 8px rgba(255,87,34,.45);
+}
+
+/* === 設定 dialog + 倍率移至下方控制區 + 版面穩定（防抖動） === */
+/* 設定獨立 dialog：置中、遮罩、內容捲動，不擠壓機台版面 */
+.pk-settings-box { max-width: 520px; max-height: 88svh; overflow-y: auto; overscroll-behavior: contain; }
+.pk-settings-box #pk-settings-panel {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 8px 14px;
+  max-height: none; overflow: visible; padding: 0; background: none; border: none; width: auto;
+}
+.pk-settings-box #pk-settings-panel label { color: #d6ecff; font-size: .85rem; margin: 0; }
+.pk-settings-box #pk-settings-panel select {
+  width: 100%; margin-top: 4px; padding: 7px 8px; border-radius: 9px;
+  background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(127,216,255,.55);
+  font-family: inherit; font-size: .88rem;
+}
+.pk-settings-box #pk-settings-panel select option { color: #123; }
+.pk-settings-box #pk-up-reset {
+  grid-column: 1 / -1; justify-self: center; padding: 6px 18px; border-radius: 999px;
+  background: rgba(255,255,255,.1); color: #fff; border: 1px solid rgba(127,216,255,.55);
+  font-family: inherit; cursor: pointer;
+}
+@media (max-width: 480px) { .pk-settings-box #pk-settings-panel { grid-template-columns: 1fr; } }
+
+/* 倍率分段按鈕：夾在速度/力道旋鈕中間同一排，2x2 大觸控區 */
+.pk-console .pk-dials { align-items: flex-start; gap: 6px; }
+.pk-mult-wrap { display: flex; flex-direction: column; align-items: center; gap: 2px; flex: none; }
+.pk-mult {
+  display: grid; grid-template-columns: 1fr 1fr; gap: 3px; padding: 3px;
+  border-radius: 14px; background: rgba(4,10,26,.85);
+  border: 1.5px solid rgba(255,145,0,.65); box-shadow: inset 0 0 14px rgba(255,145,0,.18);
+}
+.pk-mult button {
+  border: 1.5px solid rgba(255,255,255,.25); background: rgba(255,255,255,.08); color: #fff;
+  border-radius: 10px; padding: 7px 0; min-width: 46px; cursor: pointer;
+  font-family: inherit; font-size: .95rem; font-weight: 800; touch-action: manipulation;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9);
+}
+.pk-mult button.active {
+  background: linear-gradient(135deg, #ffb300, #ff5722); color: #fff;
+  border-color: #ffe082; box-shadow: 0 0 14px rgba(255,145,0,.85);
+  transform: scale(1.06);
+}
+.pk-mult button.cant:not(.active) { opacity: .38; }
+.pk-mult button.cant.active { outline: 2px dashed #ff8fa3; outline-offset: 1px; }
+@media (max-width: 640px) {
+  .pk-mult button { min-width: 40px; padding: 6px 0; font-size: .88rem; }
+}
+
+/* 版面穩定：內容增減不改變機台尺寸（防突然放大縮小/抖動） */
+.pk-stage { aspect-ratio: 480 / 720; } /* 盤面高度先佔位，canvas/WebGL 載入前後不跳 */
+.pk-machine .pk-hud { min-height: 30px; align-content: center; }
+.pk-upgrades { min-height: 1.35em; }
+.pk-daily { min-height: 3.4em; } /* 每日任務列數固定佔位 */
+.pk-boss[hidden] { display: block; visibility: hidden; } /* 血條預留高度，切模式不縮放機台 */
+@media (max-width: 640px) {
+  .pk-machine .pk-hud { min-height: 52px; } /* 手機 HUD 兩列固定佔位，文字長短不撐高 */
+  .pk-boss[hidden] { display: flex; }
+  /* 闖關/無限共用同一寬度公式（血條已預留），不再因模式切換改變機台寬度 */
+  .pk-machine, .pk-machine:has(.pk-boss:not([hidden])) {
+    width: min(98vw, calc((100svh - 425px) * 0.6667 + 16px));
+  }
 }
