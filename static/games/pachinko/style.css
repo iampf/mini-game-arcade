@@ -628,3 +628,84 @@
     width: min(98vw, calc((100svh - 425px) * 0.6667 + 16px));
   }
 }
+
+/* === UI 壓縮：機台佔比最大（上方一列 + ☰ 選單，下方只留技能/升級/旋鈕） === */
+/* 上方 HUD 單列不換行：鋼珠/最高分/狀態/保底 + ☰，其餘全收進選單 dialog */
+.pk-machine .pk-hud {
+  flex-wrap: nowrap; white-space: nowrap; overflow: hidden;
+  justify-content: space-between; gap: 4px 8px;
+  min-height: 0; padding: 3px 6px 3px 10px; margin-bottom: 4px; font-size: .74rem;
+}
+.pk-machine .pk-hud .pk-stat { flex: none; }
+.pk-machine .pk-hud .pk-hud-state { flex: 0 1 auto; overflow: hidden; text-overflow: ellipsis; }
+#pk-menu-btn {
+  flex: none; width: 34px; height: 26px; padding: 0; cursor: pointer;
+  font-size: 1rem; line-height: 1; border-radius: 9px; font-family: inherit;
+  color: #fff; font-weight: 900; background: linear-gradient(180deg, #24507e, #12365e);
+  border: 1.5px solid #7fd8ff; text-shadow: 0 1px 3px rgba(0,0,0,.9);
+  box-shadow: 0 2px 8px rgba(0,0,0,.55), inset 0 1px 0 rgba(255,255,255,.35);
+  touch-action: manipulation;
+}
+/* ☰ 選單 dialog：模式/排行榜/補充/設定/帳號/每日任務全收這裡 */
+.pk-menu-box { max-width: 400px; max-height: 88svh; overflow-y: auto; overscroll-behavior: contain; }
+.pk-menu-player { text-align: center; margin: 0 0 12px; color: #d6ecff; }
+.pk-menu-modes { display: flex; gap: 8px; margin-bottom: 10px; }
+.pk-menu-modes button {
+  flex: 1; padding: 11px 4px; border-radius: 12px; cursor: pointer; font-family: inherit;
+  font-size: .95rem; color: #fff; font-weight: 800; opacity: .75;
+  background: linear-gradient(180deg, #24507e, #12365e); border: 1.5px solid #7fd8ff;
+}
+.pk-menu-modes button.active { opacity: 1; outline: 2px solid #ffd75e; background: linear-gradient(180deg, #8e24aa, #5e35b1); }
+.pk-menu-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.pk-menu-actions button {
+  padding: 12px 4px; border-radius: 12px; cursor: pointer; font-family: inherit;
+  font-size: .92rem; color: #fff; font-weight: 800;
+  background: linear-gradient(180deg, #24507e, #12365e); border: 1.5px solid #7fd8ff;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9); touch-action: manipulation;
+}
+.pk-menu-box #pk-refill:not(:disabled) { background: linear-gradient(180deg, #2e9e4f, #166b32); border-color: #8dffab; }
+.pk-menu-box #pk-refill:disabled { opacity: .5; }
+.pk-menu-box .pk-daily { margin-top: 14px; min-height: 0; font-size: .85rem; }
+/* 魔王血條改疊在盤面上緣，不再佔一列高度、切模式不縮放 */
+.pk-stage .pk-boss {
+  position: absolute; top: 4px; left: 6px; right: 6px; z-index: 6;
+  margin: 0; padding: 3px 9px 5px; pointer-events: none;
+}
+.pk-stage .pk-boss[hidden] { display: none; visibility: visible; }
+/* 下方控制台壓高：能量列+升級同列、技能單列、旋鈕縮小、標籤與數值同行 */
+.pk-console { margin-top: 4px; padding: 5px 8px 6px; gap: 3px; }
+.pk-skills { position: relative; }
+.pk-energy { margin-bottom: 3px; font-size: .7rem; }
+.pk-energy-track { height: 7px; }
+.pk-upgrades { margin: 2px 0 0; min-height: 0; font-size: .64rem; gap: 3px; flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+.pk-up-icon { padding: 0 5px; }
+.pk-skill-row { gap: 5px; }
+.pk-skill { padding: 4px 1px 3px; font-size: 1rem; border-radius: 10px; }
+.pk-skill small { display: inline; font-size: .62rem; margin-left: 2px; }
+.pk-console .pk-dials { padding: 2px 2px 0; }
+.pk-knob { width: 52px; height: 52px; }
+.pk-knob-cap { inset: 17px; }
+.pk-dial-label { display: inline; margin-top: 7px; font-size: .72rem; }
+.pk-dial-value { display: inline; font-size: .78rem; min-height: 0; margin-left: 4px; }
+.pk-mult button { min-width: 42px; padding: 6px 0; font-size: .9rem; }
+.pk-machine { width: min(640px, 98vw); padding: 5px 6px 6px; }
+@media (max-width: 640px) {
+  .pk-machine .pk-hud { min-height: 0; font-size: .68rem; padding: 2px 4px 2px 8px; margin-bottom: 3px; }
+  #pk-menu-btn { width: 32px; height: 24px; }
+  .pk-console { padding: 4px 6px 5px; gap: 2px; margin-top: 3px; }
+  .pk-skill { font-size: .92rem; padding: 3px 1px 2px; }
+  .pk-skill small { font-size: .58rem; }
+  .pk-knob { width: 46px; height: 46px; }
+  .pk-knob-cap { inset: 15px; }
+  .pk-knob-mark { height: 13px; }
+  .pk-dial-label { margin-top: 6px; font-size: .66rem; }
+  .pk-dial-value { font-size: .72rem; }
+  .pk-mult button { min-width: 38px; padding: 5px 0; font-size: .85rem; }
+  .pk-stage .pk-boss { display: flex; align-items: center; gap: 6px; padding: 2px 8px; }
+  .pk-stage .pk-boss[hidden] { display: none; }
+  /* 高度預算（手機）：站台標頭約52 + HUD單列約32 + 控制台約132（能量14+技能30+升級14+旋鈕列66+內距間距8）
+     + 機台內距/間距約14 ≈ 230px；扣 250 留邊際（舊扣425）。svh 恆定防抖不變。 */
+  .pk-machine, .pk-machine:has(.pk-boss:not([hidden])) {
+    width: min(98vw, calc((100svh - 250px) * 0.6667 + 12px));
+  }
+}
